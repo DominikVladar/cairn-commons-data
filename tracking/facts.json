@@ -6937,6 +6937,17 @@
    "value": "2 open, 11 solved"
   },
   {
+   "date": "2026-11-28",
+   "holder": "Liesegang",
+   "key": "proof",
+   "label": "Palomar: formal proof registered for `Erdos1182.erdos_1182.parts.i` (PALOMAR-2026-11-28-000021; trust high)",
+   "num": null,
+   "problem": "P-erdos-1182",
+   "source": "palomar",
+   "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000021",
+   "value": "formal proof registered"
+  },
+  {
    "date": "2026-03-07",
    "holder": null,
    "key": "erdos-1183",
