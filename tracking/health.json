@@ -1,8 +1,8 @@
 {
- "checkedAt": "2026-11-29T15:38:57.169Z",
+ "checkedAt": "2026-11-30T00:23:04.129Z",
  "sources": {
   "covering-repository": {
-   "checkedAt": "2026-11-29T15:38:57.169Z",
+   "checkedAt": "2026-11-30T00:23:04.129Z",
    "feed": {
     "blocked": true,
     "error": "https://www.coveringrepository.com/systems.aspx?li=2: blocked by the site's bot protection (HTTP 403); not retried",
@@ -20,44 +20,44 @@
    ]
   },
   "erdosproblems": {
-   "checkedAt": "2026-11-29T15:38:57.169Z",
+   "checkedAt": "2026-11-30T00:23:04.129Z",
    "ok": true,
    "parser": 1,
-   "rev": "566c08df0885b92646df3087f1268cc750be596e",
+   "rev": "dcb11dab7ef8f64278dd11980b3c5cbc6bea4013",
    "rows": 1221,
    "seconds": 1,
    "warnings": []
   },
   "formal-conjectures": {
-   "checkedAt": "2026-11-29T15:38:57.169Z",
+   "checkedAt": "2026-11-30T00:23:04.129Z",
    "ok": true,
    "parser": 4,
-   "rev": "a61ab09632df039ef8381b6ac8accc5ce4d954d7",
+   "rev": "d0fda0934a9d758a213534fe0c14936c4386f777",
    "rows": 1044,
    "seconds": 1,
    "warnings": []
   },
   "optimization-constants": {
-   "checkedAt": "2026-11-29T15:38:57.169Z",
+   "checkedAt": "2026-11-30T00:23:04.129Z",
    "ok": true,
    "parser": 3,
-   "rev": "c8c1c82f54f2d8e8a217c255bc04d4eb7639693b",
+   "rev": "c93863ab8aa326d4fa1562ab4586f6b9ff255bd1",
    "rows": 120,
-   "seconds": 9,
+   "seconds": 16,
    "warnings": [
     "76a: no bounds table found"
    ]
   },
   "palomar": {
-   "checkedAt": "2026-11-29T15:38:57.169Z",
+   "checkedAt": "2026-11-30T00:23:04.129Z",
    "ok": true,
    "parser": 1,
    "registry": {
-    "projects": 1299,
-    "results": 1710
+    "projects": 1340,
+    "results": 1771
    },
-   "rows": 1710,
-   "seconds": 3,
+   "rows": 1771,
+   "seconds": 9,
    "warnings": []
   }
  }
