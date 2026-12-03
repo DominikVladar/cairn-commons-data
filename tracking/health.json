@@ -1,8 +1,8 @@
 {
- "checkedAt": "2026-12-02T02:47:49.599Z",
+ "checkedAt": "2026-12-03T07:35:35.669Z",
  "sources": {
   "covering-repository": {
-   "checkedAt": "2026-12-02T02:47:49.599Z",
+   "checkedAt": "2026-12-03T07:35:35.669Z",
    "feed": {
     "blocked": true,
     "error": "https://www.coveringrepository.com/systems.aspx?li=2: blocked by the site's bot protection (HTTP 403); not retried",
@@ -20,7 +20,7 @@
    ]
   },
   "erdosproblems": {
-   "checkedAt": "2026-12-02T02:47:49.599Z",
+   "checkedAt": "2026-12-03T07:35:35.669Z",
    "ok": true,
    "parser": 1,
    "rev": "5b5a9d2e7a22f04d66590a1a666d89fa15043d7c",
@@ -29,16 +29,16 @@
    "warnings": []
   },
   "formal-conjectures": {
-   "checkedAt": "2026-12-02T02:47:49.599Z",
+   "checkedAt": "2026-12-03T07:35:35.669Z",
    "ok": true,
    "parser": 4,
-   "rev": "9870f42b191eef34b172f7f9da2e9c5ac23e771a",
+   "rev": "e07fe6ebb3c6ac6826aebbbd423635d95e03524c",
    "rows": 1044,
    "seconds": 1,
    "warnings": []
   },
   "optimization-constants": {
-   "checkedAt": "2026-12-02T02:47:49.599Z",
+   "checkedAt": "2026-12-03T07:35:35.669Z",
    "ok": true,
    "parser": 3,
    "rev": "8a8e5dcb30960214023bb6597c82504662cbc988",
@@ -49,14 +49,14 @@
    ]
   },
   "palomar": {
-   "checkedAt": "2026-12-02T02:47:49.599Z",
+   "checkedAt": "2026-12-03T07:35:35.669Z",
    "ok": true,
    "parser": 1,
    "registry": {
-    "projects": 1374,
-    "results": 1816
+    "projects": 1397,
+    "results": 1842
    },
-   "rows": 1816,
+   "rows": 1842,
    "seconds": 9,
    "warnings": []
   }
