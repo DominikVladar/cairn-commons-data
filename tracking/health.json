@@ -1,8 +1,8 @@
 {
- "checkedAt": "2026-12-03T07:35:35.669Z",
+ "checkedAt": "2026-12-04T09:43:46.596Z",
  "sources": {
   "covering-repository": {
-   "checkedAt": "2026-12-03T07:35:35.669Z",
+   "checkedAt": "2026-12-04T09:43:46.596Z",
    "feed": {
     "blocked": true,
     "error": "https://www.coveringrepository.com/systems.aspx?li=2: blocked by the site's bot protection (HTTP 403); not retried",
@@ -14,50 +14,50 @@
    "parser": 2,
    "rev": "24119701",
    "rows": 9482,
-   "seconds": 1,
+   "seconds": 29,
    "warnings": [
     "live improvements page not read: https://www.coveringrepository.com/systems.aspx?li=2: blocked by the site's bot protection (HTTP 403); not retried"
    ]
   },
   "erdosproblems": {
-   "checkedAt": "2026-12-03T07:35:35.669Z",
+   "checkedAt": "2026-12-04T09:43:46.596Z",
    "ok": true,
    "parser": 1,
-   "rev": "5b5a9d2e7a22f04d66590a1a666d89fa15043d7c",
+   "rev": "c1515ff370fa57e80c2122d72eeb4489f3529917",
    "rows": 1221,
    "seconds": 1,
    "warnings": []
   },
   "formal-conjectures": {
-   "checkedAt": "2026-12-03T07:35:35.669Z",
+   "checkedAt": "2026-12-04T09:43:46.596Z",
    "ok": true,
    "parser": 4,
-   "rev": "e07fe6ebb3c6ac6826aebbbd423635d95e03524c",
+   "rev": "9eff2f0c9a99a20a3509096edee655025c1c44f1",
    "rows": 1044,
    "seconds": 1,
    "warnings": []
   },
   "optimization-constants": {
-   "checkedAt": "2026-12-03T07:35:35.669Z",
+   "checkedAt": "2026-12-04T09:43:46.596Z",
    "ok": true,
    "parser": 3,
-   "rev": "8a8e5dcb30960214023bb6597c82504662cbc988",
+   "rev": "42eb84da5fe389cd8f5a5f2a7e5f797e2bd12f7d",
    "rows": 120,
-   "seconds": 16,
+   "seconds": 14,
    "warnings": [
     "76a: no bounds table found"
    ]
   },
   "palomar": {
-   "checkedAt": "2026-12-03T07:35:35.669Z",
+   "checkedAt": "2026-12-04T09:43:46.596Z",
    "ok": true,
    "parser": 1,
    "registry": {
-    "projects": 1397,
-    "results": 1842
+    "projects": 1505,
+    "results": 1984
    },
-   "rows": 1842,
-   "seconds": 9,
+   "rows": 1984,
+   "seconds": 11,
    "warnings": []
   }
  }
