@@ -2,8 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { bestBounds } from "../adapters/constants.mjs";
-import { applyFeed, cellsFromArchive, serializeCoveringState } from "../adapters/covering.mjs";
-import { parseCoveringGrid } from "../adapters/covering-parse.mjs";
+import { cellsFromArchive, serializeCoveringState } from "../adapters/covering.mjs";
 import { erdosStatuses } from "../adapters/erdos.mjs";
 import { leanCategories, mainStatement, summarize } from "../adapters/formal-conjectures.mjs";
 import { collectPalomar, palomarFacts } from "../adapters/palomar.mjs";
@@ -59,33 +58,14 @@ test("erdosproblems data file: state and date per problem", () => {
   assert.match(s["1"].updated, /^\d{4}-\d{2}-\d{2}$/);
 });
 
-test("covering repository: improvements page rows", () => {
-  const { rows, skipped, grid } = parseCoveringGrid(fixture("covering-improvements.html"));
-  assert.equal(grid, true);
-  assert.equal(skipped, 0);
-  assert.deepEqual(rows[0], {
-    v: 36, k: 6, t: 2, m: 2, blocks: 46, lowerBound: 42, author: "Arhan Canli (Quantavane)", notes: "", date: "2026-11-05", historyId: 109095,
-  });
-  assert.equal(rows[1].blocks, 7849); // "7.849": dots are thousands separators
-  assert.equal(rows[1].notes, "Dynamic programming construction\n(includes non-free components)");
-  assert.equal(rows[2].m, 7); // a (v,k,t,m) row: not a (v,k,t) covering
-  assert.equal(parseCoveringGrid("<html>Just a moment...</html>").grid, false);
-});
-
-test("covering repository: archive baseline and feed improvements", () => {
+test("covering repository: archive baseline", () => {
   const cells = cellsFromArchive({
     "C(36,6,2)": { size: 47, low_bd: 42, imps: [["47", "", "Anastasios Tampakis", "2008-11-15 06:00:32"]] },
     "C(70,10,4)": { size: 7800, low_bd: 4564, imps: [["7800", "", "LJCR", "2020-01-01 00:00:00"]] },
     junk: {},
   });
   assert.deepEqual(cells["C(36,6,2)"], [47, 42, "Anastasios Tampakis", "2008-11-15", "archive"]);
-  const { rows } = parseCoveringGrid(fixture("covering-improvements.html"));
-  const events = applyFeed(cells, rows);
-  // 46 < 47 improves; 7849 > 7800 does not; the (v,k,t,m) row is ignored.
-  assert.deepEqual(events, [{ key: "C(36,6,2)", from: 47, to: 46, holder: "Arhan Canli (Quantavane)", date: "2026-11-05", note: null }]);
-  assert.deepEqual(cells["C(36,6,2)"], [46, 42, "Arhan Canli (Quantavane)", "2026-11-05", "feed"]);
-  assert.deepEqual(applyFeed(cells, rows), []); // idempotent
-  const text = serializeCoveringState({ archive: { record: "1" }, feedSince: "2026-11-09", lastFeed: "2026-11-05", cells });
+  const text = serializeCoveringState({ archive: { record: "1" }, feedSince: "2026-11-09", cells });
   assert.deepEqual(JSON.parse(text).cells, cells);
   assert.equal(text.split("\n").filter((l) => l.startsWith('"C(')).length, 2);
 });
