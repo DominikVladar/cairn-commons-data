@@ -1,63 +1,54 @@
 {
- "checkedAt": "2026-12-05T15:42:31.774Z",
+ "checkedAt": "2026-12-06T00:10:31.594Z",
  "sources": {
   "covering-repository": {
-   "checkedAt": "2026-12-05T15:42:31.774Z",
-   "feed": {
-    "blocked": true,
-    "error": "https://www.coveringrepository.com/systems.aspx?li=2: blocked by the site's bot protection (HTTP 403); not retried",
-    "ok": false,
-    "readAt": null
-   },
-   "lastFeed": null,
+   "checkedAt": "2026-12-06T00:10:31.594Z",
    "ok": true,
-   "parser": 2,
+   "parser": 3,
    "rev": "24119701",
    "rows": 9482,
    "seconds": 1,
-   "warnings": [
-    "live improvements page not read: https://www.coveringrepository.com/systems.aspx?li=2: blocked by the site's bot protection (HTTP 403); not retried"
-   ]
+   "warnings": []
   },
   "erdosproblems": {
-   "checkedAt": "2026-12-05T15:42:31.774Z",
+   "checkedAt": "2026-12-06T00:10:31.594Z",
    "ok": true,
    "parser": 1,
-   "rev": "5525b0dc836dc3d62927bf5891be1475262bd70b",
+   "rev": "3c68f89625581208d3f2b47d754403d5893ee74b",
    "rows": 1221,
    "seconds": 1,
    "warnings": []
   },
   "formal-conjectures": {
-   "checkedAt": "2026-12-05T15:42:31.774Z",
+   "checkedAt": "2026-12-06T00:10:31.594Z",
    "ok": true,
    "parser": 4,
-   "rev": "4cd9f908559b43f5c381bd90efdee87d94377ad2",
+   "rev": "3c015386985e74819d9e30929dda3ed181f2d08e",
    "rows": 1044,
    "seconds": 1,
    "warnings": []
   },
   "optimization-constants": {
-   "checkedAt": "2026-12-05T15:42:31.774Z",
+   "checkedAt": "2026-12-06T00:10:31.594Z",
    "ok": true,
    "parser": 3,
-   "rev": "c767b97056e073aa43f03eeb82ca67ac9fbbb728",
+   "rev": "2a695eb012f04d60cea17b6eb5e5ce7431fb5230",
    "rows": 120,
-   "seconds": 13,
+   "seconds": 9,
    "warnings": [
     "76a: no bounds table found"
    ]
   },
   "palomar": {
-   "checkedAt": "2026-12-05T15:42:31.774Z",
+   "checkedAt": "2026-12-06T00:10:31.594Z",
    "ok": true,
    "parser": 1,
    "registry": {
-    "projects": 1591,
-    "results": 2108
+    "projects": 1616,
+    "results": 2141
    },
-   "rows": 2108,
-   "seconds": 9,
+   "rows": 2141,
+   "seconds": 3,
    "warnings": []
   }
  }
