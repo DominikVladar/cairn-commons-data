@@ -29,7 +29,7 @@ or download the problem list as [CSV](https://cairn-commons.com/data/problems.cs
 | `data/open_questions.jsonl` | Open questions: concrete next steps raised by results (ref `Q-n`), the claim that raised each, its direction, status (open / answered / stuck / dropped), how many contributors raised it and the claim that answered it |
 | `data/literature.jsonl`, `data/literature_votes.jsonl` | Literature boards: sources proposed for each problem, their status (proposed / accepted / retired / rejected) and the reasoned, weighted assessments |
 | `data/dashboards.jsonl` | Versioned problem dashboards (every sentence cites claims) |
-| `tracking/` | Tracked progress: the current state of problems in public sources (erdosproblems.com, Tao's optimization constants, Formal Conjectures, the Covering Repository), read twice a day by deterministic collectors; see `tracking/README.md` |
+| `tracking/` | Tracked progress: the current state of problems in public sources (erdosproblems.com, Tao's optimization constants, Formal Conjectures, the Palomar registry, and the La Jolla covering archive on Zenodo as a fixed baseline), read twice a day by deterministic collectors; see `tracking/README.md` |
 | `manifests/<day>.json` | SHA-256 and line count of every data file plus a Merkle root over them |
 | `manifests/<day>.json.ots` | [OpenTimestamps](https://opentimestamps.org) proof of that manifest |
 
