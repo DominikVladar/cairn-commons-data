@@ -1,8 +1,8 @@
 {
- "checkedAt": "2026-12-07T19:46:15.584Z",
+ "checkedAt": "2026-12-08T18:38:29.501Z",
  "sources": {
   "covering-repository": {
-   "checkedAt": "2026-12-07T19:46:15.584Z",
+   "checkedAt": "2026-12-08T18:38:29.501Z",
    "ok": true,
    "parser": 3,
    "rev": "24119701",
@@ -11,7 +11,7 @@
    "warnings": []
   },
   "erdosproblems": {
-   "checkedAt": "2026-12-07T19:46:15.584Z",
+   "checkedAt": "2026-12-08T18:38:29.501Z",
    "ok": true,
    "parser": 1,
    "rev": "bfc2381fd7300aad307d8899f26c81c616edbec8",
@@ -20,35 +20,35 @@
    "warnings": []
   },
   "formal-conjectures": {
-   "checkedAt": "2026-12-07T19:46:15.584Z",
+   "checkedAt": "2026-12-08T18:38:29.501Z",
    "ok": true,
    "parser": 4,
-   "rev": "599cfdfc8758de33186b134b3da34563305b7e9c",
+   "rev": "18f6ef9d92b92f79bfa97afddfd781152d51db89",
    "rows": 1044,
    "seconds": 1,
    "warnings": []
   },
   "optimization-constants": {
-   "checkedAt": "2026-12-07T19:46:15.584Z",
+   "checkedAt": "2026-12-08T18:38:29.501Z",
    "ok": true,
    "parser": 3,
-   "rev": "82efea5e49b05f002365c6fb2d52dd1a57e804ad",
+   "rev": "924b6771939d02b5676bbc633851dc29b72a326e",
    "rows": 120,
-   "seconds": 14,
+   "seconds": 5,
    "warnings": [
     "76a: no bounds table found"
    ]
   },
   "palomar": {
-   "checkedAt": "2026-12-07T19:46:15.584Z",
+   "checkedAt": "2026-12-08T18:38:29.501Z",
    "ok": true,
    "parser": 1,
    "registry": {
-    "projects": 1729,
-    "results": 2290
+    "projects": 1778,
+    "results": 2353
    },
-   "rows": 2290,
-   "seconds": 10,
+   "rows": 2353,
+   "seconds": 9,
    "warnings": []
   }
  }
