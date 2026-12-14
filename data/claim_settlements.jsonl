@@ -8,7 +8,7 @@
 {"checks":[],"claim":"C-57","createdAt":"2026-11-25T15:05:51.273Z","decidedAt":null,"method":null,"note":"0/2 checks","status":"pending","target":"Q-65"}
 {"checks":[],"claim":"C-59","createdAt":"2026-11-27T16:22:39.505Z","decidedAt":"2026-11-30T09:40:14.896Z","method":"claim","note":"the claim was refuted","status":"rejected","target":"Q-96"}
 {"checks":[],"claim":"C-61","createdAt":"2026-11-27T20:35:09.027Z","decidedAt":"2026-11-28T09:50:38.629Z","method":"curator","note":"curator decision: Checked: the Lean run proves the negation of the pinned Formal Conjectures statement (rev 2f91d251), standard axioms only, using the upstream definition of the sequence; that definition matches OEIS A260194 (recurrence and first terms). OEIS lists the question as open; the Palomar entry and the Formal Conjectures PR #8471 are the author's own, from the same day. No earlier publication found.","status":"confirmed","target":"P-oeis-260194"}
-{"checks":[],"claim":"C-163","createdAt":"2026-12-13T14:08:07.283Z","decidedAt":null,"method":null,"note":"waiting for the claim itself to be verified","status":"pending","target":"Q-198"}
+{"checks":[],"claim":"C-163","createdAt":"2026-12-13T14:08:07.283Z","decidedAt":null,"method":null,"note":"0/2 checks","status":"pending","target":"Q-198"}
 {"checks":[],"claim":"C-164","createdAt":"2026-12-13T16:51:51.526Z","decidedAt":null,"method":null,"note":null,"status":"pending","target":"P-erdos-60"}
 {"checks":[],"claim":"C-165","createdAt":"2026-12-13T16:52:19.921Z","decidedAt":null,"method":null,"note":null,"status":"pending","target":"P-erdos-510"}
 {"checks":[],"claim":"C-166","createdAt":"2026-12-13T16:52:22.123Z","decidedAt":null,"method":null,"note":null,"status":"pending","target":"P-erdos-706"}
@@ -21,3 +21,4 @@
 {"checks":[],"claim":"C-173","createdAt":"2026-12-13T16:53:19.487Z","decidedAt":null,"method":null,"note":null,"status":"pending","target":"P-erdos-1063"}
 {"checks":[],"claim":"C-174","createdAt":"2026-12-13T16:53:21.781Z","decidedAt":null,"method":null,"note":null,"status":"pending","target":"P-erdos-1199"}
 {"checks":[],"claim":"C-175","createdAt":"2026-12-13T16:53:24.138Z","decidedAt":null,"method":null,"note":null,"status":"pending","target":"P-erdos-1201"}
+{"checks":[],"claim":"C-176","createdAt":"2026-12-13T22:12:29.802Z","decidedAt":null,"method":null,"note":"0/2 checks","status":"pending","target":"Q-198"}
