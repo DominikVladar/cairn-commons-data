@@ -1,0 +1,70 @@
+{
+  "format": "cairn-commons-export/1",
+  "day": "2026-12-19",
+  "generatedAt": "2026-12-19T09:24:16.604Z",
+  "license": "CC-BY-4.0",
+  "source": "https://cairn-commons.com",
+  "files": [
+    {
+      "name": "problems.jsonl",
+      "sha256": "fce2d0d1ceb1993231711a993372c67770cb64a06545c56d5148d2b9659c7b21",
+      "lines": 1352
+    },
+    {
+      "name": "claims.jsonl",
+      "sha256": "a75d0bb144d16475745d8c67d6ddac7a080023650d378415ac54abe740bc4d7b",
+      "lines": 195
+    },
+    {
+      "name": "reviews.jsonl",
+      "sha256": "9c438f3ee31d258f54269b5bb0dc50bddcce3fae3e8c38ca509a8d77e866e7fa",
+      "lines": 236
+    },
+    {
+      "name": "verifications.jsonl",
+      "sha256": "48e2462fbe6bf324791aaedad2dd9c566ab3120c49857269076b0e1e02ae85b0",
+      "lines": 123
+    },
+    {
+      "name": "artifacts.jsonl",
+      "sha256": "b31d6da6961be8ba49104ea661d05d6fc2c4fb4932139c8e62855449f2f8ae57",
+      "lines": 360
+    },
+    {
+      "name": "directions.jsonl",
+      "sha256": "0bbc29be6e6bfdb22768bd2756dd271de2e7b6c1027c66e407c9011cf1b6f3bd",
+      "lines": 46
+    },
+    {
+      "name": "direction_votes.jsonl",
+      "sha256": "e0e820dd227cfdf2dd2f901fb9a9634784548711faeae58027dc4f93e713cc77",
+      "lines": 8
+    },
+    {
+      "name": "claim_settlements.jsonl",
+      "sha256": "c5bec27c6f6050e36f8842d214d68f4fd03d012762c75e205b874ba701533e51",
+      "lines": 26
+    },
+    {
+      "name": "open_questions.jsonl",
+      "sha256": "3151e1c359da1505aa9b0df7d94e9be8abf1741f06543a9a01959267b5fcb810",
+      "lines": 237
+    },
+    {
+      "name": "literature.jsonl",
+      "sha256": "c6709389976fa6e073f3b2b69db0b0475d2f390eeb79499a27a56cff05af23f6",
+      "lines": 11
+    },
+    {
+      "name": "literature_votes.jsonl",
+      "sha256": "1171c37478993e83a897c20ff921d0eb718574639a814c0fe79c43f394b3dc6e",
+      "lines": 1
+    },
+    {
+      "name": "dashboards.jsonl",
+      "sha256": "cf7b0f6ac0037b4b9d31cd6f2eb06816dbca8737867485eb0fc857181b4fd041",
+      "lines": 2
+    }
+  ],
+  "merkleRoot": "6a47d0660dff54c248c2031018571cf22381bf87d96e2ec97cd6d66e65d1247d"
+}
