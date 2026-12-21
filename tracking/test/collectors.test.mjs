@@ -139,3 +139,19 @@ test("palomar: a registered proof under a tracked theorem name becomes a fact, a
   assert.equal((await collectPalomar(targets, { fetchPage: flaky })).facts.length, 1);
   await assert.rejects(collectPalomar(targets, { fetchPage: async () => ({ entries: [], next: null }) }), /no entries/);
 });
+
+test("a bound given as a formula uses the value its comment states for the constant (76a)", () => {
+  const b = bestBounds(fixture("constant-76a.md"), "76a");
+  assert.equal(b.upper.num, 11);
+  assert.equal(b.lower.num, 3);
+  // Without the constant's number nothing is read from comments.
+  assert.equal(bestBounds(fixture("constant-76a.md")).upper, undefined);
+  // A fraction is read whole, a numerator alone or a power of ten never.
+  const md = (c) => `## Known lower bounds\n\n| Bound | Reference | Comments |\n| --- | --- | --- |\n| $f(n)$ | [X] | ${c} |\n`;
+  assert.equal(bestBounds(md("so $C_{9} \\ge 62458159/250000000$."), "9a").lower.num, 62458159 / 250000000);
+  assert.equal(bestBounds(md("so $C\\_{9} \\ge 3{,}200$."), "9a").lower, undefined);
+  assert.equal(bestBounds(md("so $C_{9} \\ge 25185883/10^8$."), "9a").lower, undefined);
+  assert.equal(bestBounds(md("hence C_{9} ≥ 7. Done"), "9a").lower.num, 7);
+  // An upper-bound statement does not fill the lower table.
+  assert.equal(bestBounds(md("so $C_{9} \\le 5$."), "9a").lower, undefined);
+});

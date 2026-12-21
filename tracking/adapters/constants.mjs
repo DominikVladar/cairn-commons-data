@@ -4,10 +4,25 @@ import { cellValue, get } from "../lib/util.mjs";
 import { headOf } from "../lib/git.mjs";
 
 const REPO = "https://github.com/teorth/optimizationproblems";
-export const VERSION = 3;
+export const VERSION = 4;
+
+/**
+ * A row whose bound is a formula (76a: "ℓ₀(d) ≤ d(11d−24)") may say in its comments what it gives for the constant
+ * itself ("it already implies $C_{76} \le 11$"): that explicit value is used, for the side of the table only.
+ */
+function valueFromComments(comments, constant, side) {
+  if (!constant) return null;
+  const rel = side === "upper" ? String.raw`(?:\\le(?:q)?|≤|<)` : String.raw`(?:\\ge(?:q)?|≥|>)`;
+  // A value or an integer fraction ("62458159/250000000"); never a numerator alone, nor "25185883/10^8".
+  const re = new RegExp(
+    String.raw`C\\?_\{?${constant}\}?\$?\s*${rel}\s*\$?\s*(-?\d+(?:\.\d+)?)(?:\s*/\s*(\d+))?(?![\d^/{},]|\.\d)`,
+  );
+  const m = re.exec(comments);
+  return m ? Number(m[1]) / (m[2] ? Number(m[2]) : 1) : null;
+}
 
 /** Rows of a "## Known upper bounds" / "## Known lower bounds" table: { bound, num, ref, comments, starred }. */
-function tableRows(md, heading) {
+function tableRows(md, heading, constant, side) {
   const sec = md.split(/^##\s+/m).find((s) => heading.test(s.split("\n")[0]));
   if (!sec) return [];
   const rows = [];
@@ -21,7 +36,7 @@ function tableRows(md, heading) {
     if (/^bound$/i.test(cells[0] ?? "")) continue;
     // "< (Krivine's bound) − 10^{-4}", "K_{DR} + 10^{-26}": an expression without a value is skipped.
     if (/^\$?\s*(<|>|\\l[et]|\\g[et])/.test(cells[0] ?? "")) continue;
-    const num = cellValue(cells[0] ?? "");
+    const num = cellValue(cells[0] ?? "") ?? valueFromComments(cells[2] ?? "", constant, side);
     if (num === null || !Number.isFinite(num)) continue;
     rows.push({
       bound: cells[0],
@@ -61,7 +76,8 @@ const firstSentence = (s) => {
  * value (the later row wins a tie); starred rows (not independently verified, by the repository's convention) are
  * reported, and the best unstarred value is reported next to them.
  */
-export function bestBounds(md) {
+export function bestBounds(md, id) {
+  const constant = /^(\d+)[a-z]$/.exec(id ?? "")?.[1] ?? null;
   const pick = (rows, better) => {
     let best = null;
     for (const r of rows) if (!best || better(r.num, best.num) || r.num === best.num) best = r;
@@ -72,7 +88,7 @@ export function bestBounds(md) {
     ["upper", /^Known upper bounds/i, (a, b) => a < b],
     ["lower", /^Known lower bounds/i, (a, b) => a > b],
   ]) {
-    const rows = tableRows(md, heading);
+    const rows = tableRows(md, heading, constant, side);
     const best = pick(rows, better);
     if (!best) continue;
     out[side] = best;
@@ -99,7 +115,7 @@ export async function collectConstants(targets) {
       warnings.push(`${id}: ${e.message}`);
       continue;
     }
-    const b = bestBounds(md);
+    const b = bestBounds(md, id);
     if (!b.upper && !b.lower) warnings.push(`${id}: no bounds table found`);
     for (const [key, r] of Object.entries(b))
       for (const problem of refs)
