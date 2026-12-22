@@ -1,29 +1,29 @@
 {
- "checkedAt": "2026-12-21T15:35:43.600Z",
+ "checkedAt": "2026-12-22T00:42:52.165Z",
  "sources": {
   "covering-repository": {
-   "checkedAt": "2026-12-21T15:35:43.600Z",
+   "checkedAt": "2026-12-22T00:42:52.165Z",
    "ok": true,
    "parser": 3,
    "rev": "24119701",
    "rows": 9482,
-   "seconds": 2,
+   "seconds": 1,
    "warnings": []
   },
   "erdosproblems": {
-   "checkedAt": "2026-12-21T15:35:43.600Z",
+   "checkedAt": "2026-12-22T00:42:52.165Z",
    "ok": true,
    "parser": 1,
-   "rev": "7525dcb9f1d9f40a42aee188498dee783cf15984",
+   "rev": "427829fb9ad195ea7f6bbb583f2010bf7f3d7023",
    "rows": 1221,
    "seconds": 1,
    "warnings": []
   },
   "formal-conjectures": {
-   "checkedAt": "2026-12-21T15:35:43.600Z",
+   "checkedAt": "2026-12-22T00:42:52.165Z",
    "ok": true,
    "parser": 4,
-   "rev": "0dbb250724a991143dc49864d8b88a216251a463",
+   "rev": "d4399c9755950c03b62b547218037120d8d73865",
    "rows": 1044,
    "seconds": 1,
    "warnings": [
@@ -31,24 +31,24 @@
    ]
   },
   "optimization-constants": {
-   "checkedAt": "2026-12-21T15:35:43.600Z",
+   "checkedAt": "2026-12-22T00:42:52.165Z",
    "ok": true,
    "parser": 4,
-   "rev": "5196f84308a2b310d3465a5ce19979576fbfdc22",
+   "rev": "6bea031e084b9550fbbbd6401fd12701be38f753",
    "rows": 120,
-   "seconds": 12,
+   "seconds": 11,
    "warnings": []
   },
   "palomar": {
-   "checkedAt": "2026-12-21T15:35:43.600Z",
+   "checkedAt": "2026-12-22T00:42:52.165Z",
    "ok": true,
    "parser": 1,
    "registry": {
-    "projects": 2786,
-    "results": 3683
+    "projects": 2823,
+    "results": 3732
    },
-   "rows": 3683,
-   "seconds": 13,
+   "rows": 3732,
+   "seconds": 15,
    "warnings": []
   }
  }
