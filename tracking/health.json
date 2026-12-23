@@ -1,8 +1,8 @@
 {
- "checkedAt": "2026-12-23T13:55:57.541Z",
+ "checkedAt": "2026-12-23T23:04:44.437Z",
  "sources": {
   "covering-repository": {
-   "checkedAt": "2026-12-23T13:55:57.541Z",
+   "checkedAt": "2026-12-23T23:04:44.437Z",
    "ok": true,
    "parser": 3,
    "rev": "24119701",
@@ -11,36 +11,36 @@
    "warnings": []
   },
   "erdosproblems": {
-   "checkedAt": "2026-12-23T13:55:57.541Z",
+   "checkedAt": "2026-12-23T23:04:44.437Z",
    "ok": true,
    "parser": 1,
-   "rev": "704768c7cd0dac1ad057a8eeb6a6b1bd4b196a0f",
+   "rev": "8ab563c18716080451da6900f0b2dc22d0f805b0",
    "rows": 1221,
    "seconds": 1,
    "warnings": []
   },
   "formal-conjectures": {
-   "checkedAt": "2026-12-23T13:55:57.541Z",
+   "checkedAt": "2026-12-23T23:04:44.437Z",
    "ok": true,
    "parser": 4,
-   "rev": "c92e9b90b5f9d2f433d49516ab938480f6260764",
+   "rev": "9c7f5d14305d340739b14278965bd0304c1b9f33",
    "rows": 1044,
-   "seconds": 2,
+   "seconds": 1,
    "warnings": [
     "FormalConjectures/ErdosProblems/1110.lean: Erdos1110.erdos_1110 not found among the categorised statements"
    ]
   },
   "optimization-constants": {
-   "checkedAt": "2026-12-23T13:55:57.541Z",
+   "checkedAt": "2026-12-23T23:04:44.437Z",
    "ok": true,
    "parser": 4,
    "rev": "7ff9fcd4966d3843f076be4083b03a1cf319efc3",
    "rows": 120,
-   "seconds": 20,
+   "seconds": 12,
    "warnings": []
   },
   "palomar": {
-   "checkedAt": "2026-12-23T13:55:57.541Z",
+   "checkedAt": "2026-12-23T23:04:44.437Z",
    "ok": true,
    "parser": 1,
    "registry": {
@@ -48,7 +48,7 @@
     "results": 4099
    },
    "rows": 4099,
-   "seconds": 20,
+   "seconds": 13,
    "warnings": []
   }
  }
