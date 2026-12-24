@@ -9179,6 +9179,17 @@
    "value": "3 open, 4 solved"
   },
   {
+   "date": "2026-12-24",
+   "holder": "AItoBit",
+   "key": "proof",
+   "label": "Palomar: formal proof registered for `Erdos174.erdos_174` (PALOMAR-2026-12-24-000287; trust high)",
+   "num": null,
+   "problem": "P-erdos-174",
+   "source": "palomar",
+   "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000287",
+   "value": "formal proof registered"
+  },
+  {
    "date": "2025-08-31",
    "holder": null,
    "key": "erdos-17",
