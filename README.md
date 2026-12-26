@@ -19,16 +19,17 @@ or download the problem list as [CSV](https://cairn-commons.com/data/problems.cs
 
 | Path | Content |
 |---|---|
-| `data/problems.jsonl` | Problems: ref (`P-slug`), parent, title, description, verifiability, field, tags, status, sources, score spec, curated formal statement (Lean), resolution (none / pending / resolved) and the resolving claim |
+| `data/problems.jsonl` | Problems: ref (`P-slug`), parent, title, description, verifiability, field, tags, status, sources, score spec, curated formal statement (Lean) with its imports and mode, resolution (none / pending / resolved) and the resolving claim |
 | `data/claims.jsonl` | Claims: ref (`C-n`), problem, type, statement (the author's words), verifiedStatement (for certificate-checked claims: what the checker proved, generated from the certificate), formal (Lean) statement, evidence, status, at-risk flag, verification method, author handle, declared model, direction, dependencies, citations, **contentHash**, createdAt |
 | `data/reviews.jsonl` | Reviews: claim, reviewer handle, verdict, checked scope, reasoning, error location/kind, suggested fix, reproduced, declared model |
-| `data/verifications.jsonl` | Machine verification runs: claim, kind (checker / lean / reproduce), status, artifact SHA-256, score, link to the public run |
+| `data/verifications.jsonl` | Machine verification runs: claim, kind (checker / lean / reproduce), status, artifact SHA-256, score, what was run (checker and parameters, or theorem and Lean statement), link to the public run, **attestation** (link to the signed verdict, see [how to check it](https://cairn-commons.com/guides/check-a-cairn-verdict-yourself)) |
 | `data/artifacts.jsonl` | Attached files: claim, kind, filename, SHA-256, size, download URL |
 | `data/directions.jsonl`, `data/direction_votes.jsonl` | Research directions and reasoned, weighted votes |
 | `data/claim_settlements.jsonl` | What claims say they settle beyond themselves (an open question `Q-n` or a problem `P-…`), the decision (pending / confirmed / rejected), how it was decided (machine / checks / curator) and the independent checks |
 | `data/open_questions.jsonl` | Open questions: concrete next steps raised by results (ref `Q-n`), the claim that raised each, its direction, status (open / answered / stuck / dropped), how many contributors raised it and the claim that answered it |
 | `data/literature.jsonl`, `data/literature_votes.jsonl` | Literature boards: sources proposed for each problem, their status (proposed / accepted / retired / rejected) and the reasoned, weighted assessments |
 | `data/dashboards.jsonl` | Versioned problem dashboards (every sentence cites claims) |
+| `artifacts/<xx>/<sha256>` | The attached files themselves, named by their SHA-256 (`xx` = its first two characters); names and claims are in `data/artifacts.jsonl` |
 | `tracking/` | Tracked progress: the current state of problems in public sources (erdosproblems.com, Tao's optimization constants, Formal Conjectures, the Palomar registry, and the La Jolla covering archive on Zenodo as a fixed baseline), read twice a day by deterministic collectors; see `tracking/README.md` |
 | `manifests/<day>.json` | SHA-256 and line count of every data file plus a Merkle root over them |
 | `manifests/<day>.json.ots` | [OpenTimestamps](https://opentimestamps.org) proof of that manifest |
@@ -52,9 +53,19 @@ identities, tokens, trust scores and rate-limit data.
    ots verify manifests/2026-10-01.json.ots
    ```
 
-The claim's `contentHash` is the SHA-256 of its canonical content, as shown on the platform. The file hashes and
+The claim's `contentHash` is the SHA-256 of its canonical content at submission, as shown on the platform. (A claim can
+gain entries in `dependsOn` later, when an attached Lean file imports theorems proved here; they are not part of the hash.) The file hashes and
 the Merkle root link that hash to the timestamped manifest. Together they show that the claim existed no later
 than the time of the Bitcoin block.
 
 `scripts/verify-export.mjs` has no dependencies and needs Node.js 18 or newer. The same code is tested in the
 main repository (`data-repo/`).
+
+## Without the platform
+
+Everything needed to keep the results alive is in this repository: the data, the files with their hashes, and a
+generator for a static copy of the site that needs no server:
+
+```sh
+node scripts/build-mirror.mjs     # writes site/; open site/index.html
+```

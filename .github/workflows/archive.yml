@@ -1,0 +1,23 @@
+name: Software Heritage
+
+# Once a month, asks the Software Heritage archive (free, run by Inria with UNESCO) to save the public repositories.
+on:
+  schedule:
+    - cron: "11 4 2 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for repo in cairn-commons-data cairn-commons-verify cairn-verify cairn-lean; do
+            url="https://github.com/DominikVladar/$repo"
+            curl -sSf -o /dev/null "$url" || { echo "$repo is not public; skipped"; continue; }
+            curl -sS --fail-with-body -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/$url/" \
+              | tee /dev/stderr | grep -q '"save_request_status"' || echo "::warning::$repo was not accepted"
+            sleep 5
+          done
