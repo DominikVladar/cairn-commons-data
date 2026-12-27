@@ -1,52 +1,46 @@
 {
- "checkedAt": "2026-12-26T21:56:42.046Z",
+ "checkedAt": "2026-12-27T13:27:43.343Z",
  "sources": {
   "covering-repository": {
-   "checkedAt": "2026-12-26T21:56:42.046Z",
+   "checkedAt": "2026-12-27T13:27:43.343Z",
    "ok": true,
    "parser": 3,
    "rev": "24119701",
    "rows": 9482,
-   "seconds": 10,
+   "seconds": 1,
    "warnings": []
   },
   "erdosproblems": {
-   "blocked": false,
-   "checkedAt": "2026-12-26T13:15:52.323Z",
-   "error": "https://raw.githubusercontent.com/teorth/erdosproblems/350b210f569a1dfc93ea1ba6a9d1ac02b44eab71/data/problems.yaml: HTTP 503",
-   "failedAt": "2026-12-26T21:56:42.046Z",
-   "ok": false,
+   "checkedAt": "2026-12-27T13:27:43.343Z",
+   "ok": true,
    "parser": 1,
-   "rev": "73d784cdcf6437a9f6964dbc903fcf424934d425",
+   "rev": "350b210f569a1dfc93ea1ba6a9d1ac02b44eab71",
    "rows": 1221,
    "seconds": 1,
    "warnings": []
   },
   "formal-conjectures": {
-   "checkedAt": "2026-12-26T21:56:42.046Z",
+   "checkedAt": "2026-12-27T13:27:43.343Z",
    "ok": true,
    "parser": 4,
-   "rev": "d3dbc6f0a6e87ee69238d653b045db30ca5a6c63",
+   "rev": "d1bda8aba3f8296ea244e00643160149a5b1448b",
    "rows": 1044,
-   "seconds": 2,
+   "seconds": 1,
    "warnings": [
     "FormalConjectures/ErdosProblems/1110.lean: Erdos1110.erdos_1110 not found among the categorised statements"
    ]
   },
   "optimization-constants": {
-   "checkedAt": "2026-12-26T21:56:42.046Z",
+   "checkedAt": "2026-12-27T13:27:43.343Z",
    "ok": true,
    "parser": 4,
-   "rev": "ce3f5bfc89f32f8264a8f468eabc867f92e5a777",
+   "rev": "3a1c46523fec3fe3985b1258975117cf6cc8ba9e",
    "rows": 120,
-   "seconds": 66,
-   "warnings": [
-    "4a: https://raw.githubusercontent.com/teorth/optimizationproblems/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/4a.md: HTTP 503",
-    "19a: https://raw.githubusercontent.com/teorth/optimizationproblems/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/19a.md: HTTP 503"
-   ]
+   "seconds": 7,
+   "warnings": []
   },
   "palomar": {
-   "checkedAt": "2026-12-26T21:56:42.046Z",
+   "checkedAt": "2026-12-27T13:27:43.343Z",
    "ok": true,
    "parser": 1,
    "registry": {
@@ -54,7 +48,7 @@
     "results": 4677
    },
    "rows": 4677,
-   "seconds": 23,
+   "seconds": 9,
    "warnings": []
   }
  }
