@@ -1,0 +1,35 @@
+population: 14,375 primes; exceptional 3054, non-exceptional 11321  (filed counts reproduced)
+(C1) exceptional primes satisfiable at >= 1 shift: 3047; at NO shift <= 59: 7  (filed: 3047 / 7  OK)
+     distribution of #failing shifts per exceptional prime:
+       fail at  3 of 15 shifts: 4 primes
+       fail at  4 of 15 shifts: 11 primes
+       fail at  5 of 15 shifts: 61 primes
+       fail at  6 of 15 shifts: 151 primes
+       fail at  7 of 15 shifts: 328 primes
+       fail at  8 of 15 shifts: 543 primes
+       fail at  9 of 15 shifts: 573 primes
+       fail at 10 of 15 shifts: 572 primes
+       fail at 11 of 15 shifts: 406 primes
+       fail at 12 of 15 shifts: 249 primes
+       fail at 13 of 15 shifts: 117 primes
+       fail at 14 of 15 shifts: 32 primes
+       fail at 15 of 15 shifts: 7 primes
+
+(C2) pairwise failure dependence, exceptional primes:
+     joint/marginal-product ratio over 105 pairs: min 0.875 (c=3,7), median 0.998, max 1.392 (c=7,15)
+     control (non-exceptional): min 0.840, median 0.997, max 1.632
+
+(C3) all-QR definition validation (filed: 3,481 total, 1,445 exceptional):
+     (the three Legendre-style candidate definitions above
+      give totals 5 / 3 / 3 — all wrong; the filed definition
+      is the K_7-factor one, wild7/check2: every prime factor
+      of K_7 = (n+7)/4 is a QR mod 7, residues {1, 2, 4}.)
+     K_7-factor definition: total 3481, exceptional 1445
+     filed counts reproduced — definition confirmed.
+
+     all-QR exceptional primes: 1445
+     of those, obligation-satisfiable at >= 1 shift <= 59: 1438
+     obligation-UNCOVERED at every shift <= 59: 7  -> [2521, 21841, 436801, 496609, 695689, 944329, 1430641]
+     the 7 nowhere-satisfiable exceptional primes: [2521, 21841, 436801, 496609, 695689, 944329, 1430641]
+     of those, all-QR: [2521, 21841, 436801, 496609, 695689, 944329, 1430641]
+done

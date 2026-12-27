@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Zero-dependency exhaustive verifier for C(91,15,3) <= 374."""
+import hashlib, itertools, math, pathlib, sys
+p = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "91.15.3.txt")
+raw = p.read_bytes()
+assert hashlib.sha256(raw).hexdigest() == "9ccf9d86806bcd28218199cf335a04b5cc86c78a1dfb529e0bdf9978b98ae279", "SHA-256 mismatch"
+blocks = [tuple(sorted(int(x) for x in ln.split())) for ln in raw.decode().splitlines() if ln.strip()]
+assert len(blocks) == 374 and len(set(blocks)) == 374, f"block count/dup err: {len(blocks)}"
+assert all(len(blk) == 15 and len(set(blk)) == 15 and 1 <= blk[0] and blk[-1] <= 91 for blk in blocks)
+cov = set()
+for blk in blocks:
+    cov.update(itertools.combinations(blk, 3))
+total = math.comb(91, 3)
+assert len(cov) == total, f"uncovered: {total - len(cov)}"
+print(f"PASS C(91,15,3) <= 374: {len(cov)}/{total} covered, 0 dups, sha=9ccf9d86806bcd28")

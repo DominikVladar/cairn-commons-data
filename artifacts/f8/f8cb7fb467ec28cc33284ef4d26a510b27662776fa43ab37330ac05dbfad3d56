@@ -1,0 +1,103 @@
+"""Clima: modello energetico 0-D con feedback albedo e isteresi neve-palla.
+
+Modello didattico a bilancio energetico: C dT/dt = (S/4)(1 - alpha(T)) - eps*sigma*T^4,
+con albedo alpha(T) = 0.3 (T>0) o 0.6 (T<=0) e capienza C. Si integra con RK4 fino
+all'equilibrio per due stati iniziali (caldo/freddo) al variare della costante
+solare S, misurando l'isteresi (transizione "snowball" e ritorno).
+
+E' un modello giocattolo 0-D, non una previsione climatica.
+
+Uso: python scripts/experiment_climate_ebm.py [--out PATH]
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except (AttributeError, OSError):  # pragma: no cover
+    pass
+
+SIGMA = 5.670374419e-8
+C_HEAT = 4.0e8
+EPS = 0.62
+
+
+def albedo(temp: float) -> float:
+    return 0.3 if temp > 263.0 else 0.6
+
+
+def derivative(temp: float, solar: float) -> float:
+    absorbed = (solar / 4.0) * (1.0 - albedo(temp))
+    emitted = EPS * SIGMA * temp ** 4
+    return (absorbed - emitted) / C_HEAT
+
+
+SECONDS_PER_YEAR = 365.25 * 24.0 * 3600.0
+
+
+def equilibrium(solar: float, initial: float, years: int = 800) -> float:
+    temp = initial
+    step = SECONDS_PER_YEAR
+    for _ in range(years):
+        k1 = derivative(temp, solar)
+        k2 = derivative(temp + 0.5 * step * k1, solar)
+        k3 = derivative(temp + 0.5 * step * k2, solar)
+        k4 = derivative(temp + step * k3, solar)
+        temp += step * (k1 + 2 * k2 + 2 * k3 + k4) / 6.0
+    return round(temp, 3)
+
+
+def run() -> dict:
+    rows = []
+    for solar in range(1000, 1801, 50):
+        warm = equilibrium(solar, 288.0)
+        cold = equilibrium(solar, 220.0)
+        rows.append({"solar": solar, "from_warm": warm, "from_cold": cold,
+                     "hysteresis": abs(warm - cold) > 1.0})
+    warm_branch = [row for row in rows if row["from_warm"] > 263.0]
+    cold_branch = [row for row in rows if row["from_cold"] <= 263.0]
+    hysteresis_rows = [row for row in rows
+                       if row["from_warm"] > 263.0 and row["from_cold"] <= 263.0]
+    return {
+        "solar_range": [1000, 1800],
+        "rows": rows,
+        "hysteresis_count": len(hysteresis_rows),
+        "hysteresis_interval": ([min(r["solar"] for r in hysteresis_rows),
+                                 max(r["solar"] for r in hysteresis_rows)]
+                                if hysteresis_rows else None),
+        "warm_equilibria": len(warm_branch),
+        "snowball_equilibria": len(cold_branch),
+    }
+
+
+def main() -> int:
+    summary = run()
+    payload = {
+        "experiment": "0-D energy-balance climate model: ice-albedo hysteresis",
+        "field": "climate science",
+        "taken_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "model": {"equation": "C dT/dt = (S/4)(1-alpha(T)) - eps*sigma*T^4",
+                  "albedo": {"warm": 0.3, "ice": 0.6}, "C_heat": C_HEAT, "eps": EPS},
+        "result": summary,
+        "caveat": ("toy 0-D energy-balance model with a step albedo: it shows the known "
+                   "mathematical hysteresis mechanism, it is NOT a climate prediction"),
+    }
+    target = pathlib.Path(ROOT / "benchmark" / "experiments" / "climate_ebm_20261208.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"isteresi={summary['hysteresis_count']} righe, intervallo={summary['hysteresis_interval']}, "
+          f"equilibri caldi={summary['warm_equilibria']}, neve-palla={summary['snowball_equilibria']}")
+    print("evidenza:", target)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

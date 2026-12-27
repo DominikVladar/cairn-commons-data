@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""Exhibit for Cairn claim R4B — SIEVE-beta existence on the
+decided-shift panel.
+
+Self-contained (pure stdlib, reads no file, writes no file).
+Definitions copied from the pilot's panel script
+cycle3528/wild7_idea2_panel/sieve_beta_panel.py, which in turn
+implements the Cycle 34 decision shape of
+cycle3526/wild7_idea2/SCOPING_AND_DECISION.md sec.1:
+
+SIEVE-beta(p, d) instance clauses (i)-(iv): a prime n with
+ (i) n = 1 (mod 24);  (ii) (n/p) = -1;
+ (iii) every distinct prime divisor q of K = (n+p)/4 has
+       d | log_g q (g a primitive root mod p);
+ (iv) gcd({log_g q} u {p-1}) = d exactly.
+The stratum of n at shift p is the gcd in (iv); clause (ii)
+forces it odd, and the genuine strata of a shift are the odd
+divisors of p-1 recorded for it (GENUINE below, as filed).
+
+The filed panel result (cycle3528/wild7_idea2_panel/
+PANEL_VERDICT.md, CHECKED, two independent paths in agreement
+at every shift): at bound X0 = 10^6 every genuine d > 1
+stratum at every one of the 18 panel shifts has a positive
+count — 31 (shift, stratum) pairs, each with a smallest
+witness prime. The (count, smallest witness) table is
+embedded below as filed (WITNESSES).
+
+This exhibit VERIFIES every filed smallest witness exactly,
+by two independent paths mirroring the panel script's:
+ path A — primality by trial division; Legendre by Euler's
+          criterion (pow); K factored by an spf sieve;
+          discrete logs from a full log table.
+ path B — primality by deterministic Miller-Rabin (bases
+          2,3,5,7,11,13, valid far beyond 10^6); Legendre by
+          quadratic reciprocity; K factored by trial
+          division; discrete logs by per-query walking.
+For each of the 31 witnesses both paths check: n prime,
+n = 1 (mod 24), n < 10^6, (n/p) = -1, and stratum(n) = d.
+It also checks the table's shape: exactly 18 shifts, exactly
+the 31 genuine d > 1 pairs, every filed count positive.
+
+Prints exactly one summary line; exits nonzero on any failure.
+"""
+import sys
+from math import gcd
+
+X0 = 1000000
+
+# Recorded genuine stratum sets (odd divisors of p-1), as filed.
+GENUINE = {
+    7: [1], 11: [1], 19: [1, 3, 9], 23: [1], 31: [1, 3],
+    43: [1, 3, 7, 21], 47: [1], 67: [1, 3, 11, 33], 83: [1],
+    139: [1, 3, 23, 69], 151: [1, 5], 163: [1, 3, 9, 27, 81],
+    167: [1], 199: [1], 211: [1, 3, 5, 7, 15, 21, 35, 105],
+    251: [1], 271: [1], 331: [1, 3, 5, 11, 15, 33, 55, 165],
+}
+
+# Filed (shift, stratum, count at 10^6, smallest witness) for
+# every genuine d > 1 pair (PANEL_VERDICT.md sec.3 / results JSON).
+WITNESSES = [
+    (19, 3, 566, 409), (19, 9, 131, 433), (31, 3, 584, 337),
+    (43, 3, 507, 409), (43, 7, 177, 673), (43, 21, 64, 3049),
+    (67, 3, 656, 433), (67, 11, 77, 6217), (67, 33, 33, 6361),
+    (139, 3, 436, 97), (139, 23, 30, 2473), (139, 69, 23, 6529),
+    (151, 5, 321, 1321),
+    (163, 3, 691, 337), (163, 9, 95, 7129), (163, 27, 30, 73),
+    (163, 81, 14, 54601),
+    (211, 3, 678, 1129), (211, 5, 180, 2521), (211, 7, 127, 2833),
+    (211, 15, 70, 3433), (211, 21, 44, 9697), (211, 35, 27, 577),
+    (211, 105, 9, 45361),
+    (331, 3, 447, 1201), (331, 5, 265, 2521), (331, 11, 70, 11833),
+    (331, 15, 73, 673), (331, 33, 21, 13633), (331, 55, 18, 91153),
+    (331, 165, 6, 94993),
+]
+
+FAIL = []
+
+
+def check(cond, label):
+    if not cond:
+        FAIL.append(label)
+
+
+def small_primes(limit):
+    is_c = bytearray(limit + 1)
+    out = []
+    for i in range(2, limit + 1):
+        if not is_c[i]:
+            out.append(i)
+            if i * i <= limit:
+                for j in range(i * i, limit + 1, i):
+                    is_c[j] = 1
+    return out
+
+
+SMALL = small_primes(40000)
+
+
+def least_primitive_root(p):
+    phi = p - 1
+    facs = []
+    m = phi
+    for q in SMALL:
+        if q * q > m:
+            break
+        if m % q == 0:
+            facs.append(q)
+            while m % q == 0:
+                m //= q
+    if m > 1:
+        facs.append(m)
+    g = 2
+    while any(pow(g, phi // q, p) == 1 for q in facs):
+        g += 1
+    return g
+
+
+# ---------------- path A primitives -------------------------------
+def is_prime_trial(n):
+    if n < 2:
+        return False
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 1 if i == 2 else 2
+    return True
+
+
+def spf_sieve(limit):
+    spf = list(range(limit + 1))
+    i = 2
+    while i * i <= limit:
+        if spf[i] == i:
+            for j in range(i * i, limit + 1, i):
+                if spf[j] == j:
+                    spf[j] = i
+        i += 1
+    return spf
+
+
+SPF = spf_sieve((X0 + max(GENUINE)) // 4 + 1)
+
+
+def distinct_factors_spf(m):
+    out = []
+    while m > 1:
+        q = SPF[m]
+        out.append(q)
+        while m % q == 0:
+            m //= q
+    return out
+
+
+def stratum_A(n, p, g, logtab):
+    if pow(n, (p - 1) // 2, p) != p - 1:
+        return None
+    K = (n + p) // 4
+    m = p - 1
+    for q in distinct_factors_spf(K):
+        if q % p == 0:
+            return None
+        m = gcd(m, logtab[q % p])
+    return m
+
+
+# ---------------- path B primitives -------------------------------
+def is_prime_mr(n):
+    if n < 2:
+        return False
+    for q in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29):
+        if n % q == 0:
+            return n == q
+    d = n - 1
+    r = 0
+    while d % 2 == 0:
+        d //= 2
+        r += 1
+    for a in (2, 3, 5, 7, 11, 13):
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(r - 1):
+            x = (x * x) % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+def legendre_recip(a, p):
+    """(a/p) by quadratic reciprocity; independent of Euler."""
+    a %= p
+    if a == 0:
+        return 0
+    r = 1
+    while a > 1:
+        if a % 2 == 0:
+            a //= 2
+            if p % 8 in (3, 5):
+                r = -r
+        else:
+            if a % 4 == 3 and p % 4 == 3:
+                r = -r
+            a, p = p % a, a
+            if p == 1:
+                break
+    return r
+
+
+def distinct_factors_trial(m):
+    out = []
+    for q in SMALL:
+        if q * q > m:
+            break
+        if m % q == 0:
+            out.append(q)
+            while m % q == 0:
+                m //= q
+    if m > 1:
+        out.append(m)
+    return out
+
+
+def dlog_walk(q, g, p):
+    cur = 1
+    for e in range(p - 1):
+        if cur == q % p:
+            return e
+        cur = (cur * g) % p
+    raise ValueError("no log")
+
+
+def stratum_B(n, p, g):
+    if legendre_recip(n, p) != -1:
+        return None
+    K = (n + p) // 4
+    m = p - 1
+    for q in distinct_factors_trial(K):
+        if q % p == 0:
+            return None
+        m = gcd(m, dlog_walk(q, g, p))
+    return m
+
+
+# ---------------- table shape --------------------------------------
+expected_pairs = {(p, d) for p, ds in GENUINE.items() for d in ds if d > 1}
+check(len(GENUINE) == 18, f"shifts {len(GENUINE)}")
+check(len(expected_pairs) == 31, f"pairs {len(expected_pairs)}")
+check({(p, d) for (p, d, c, n) in WITNESSES} == expected_pairs,
+      "witness table does not cover exactly the genuine d>1 pairs")
+check(all(c > 0 for (_, _, c, _) in WITNESSES), "nonpositive filed count")
+check(all(d % 2 == 1 and (p - 1) % d == 0 for (p, d, _, _) in WITNESSES),
+      "stratum not an odd divisor of p-1")
+
+# ---------------- witness verification, two paths -------------------
+max_wit = 0
+verified = 0
+for (p, d, cnt, n) in WITNESSES:
+    max_wit = max(max_wit, n)
+    g = least_primitive_root(p)
+    logtab = {}
+    cur = 1
+    for e in range(p - 1):
+        logtab[cur] = e
+        cur = (cur * g) % p
+    check(len(logtab) == p - 1, f"logtab p={p}")
+    check(is_prime_trial(n) and is_prime_mr(n), f"primality p={p} n={n}")
+    check(n % 24 == 1, f"clause(i) p={p} n={n}")
+    check(n < X0, f"bound p={p} n={n}")
+    check((n + p) % 4 == 0, f"K integral p={p} n={n}")
+    sA = stratum_A(n, p, g, logtab)
+    sB = stratum_B(n, p, g)
+    check(sA == d, f"pathA stratum p={p} d={d} n={n} got {sA}")
+    check(sB == d, f"pathB stratum p={p} d={d} n={n} got {sB}")
+    if sA == d and sB == d:
+        verified += 1
+
+if FAIL:
+    print(f"R4B EXHIBIT: FAILURES={len(FAIL)} first={FAIL[0]}")
+    sys.exit(1)
+print(f"R4B EXHIBIT: shifts=18 pairs=31 witnesses_verified={verified} "
+      f"pathA=exact pathB=exact max_witness={max_wit} FAILURES=0")

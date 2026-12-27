@@ -1,0 +1,73 @@
+# Esperimenti aperti — batch 4 (08/12/2026)
+
+Cinque esperimenti in cinque campi nuovi, ognuno con evidenza JSON in
+`benchmark/experiments/`, test in `tests/product/test_open_experiments_batch4.py`
+e comandi di riproduzione. Onestà: sono MISURE su campioni/modelli, non prove di
+congetture; ogni limite è dichiarato nella sezione "Limiti" di ciascuno.
+
+## 1. Teoria dei grafi — Erdos-Gyarfas su grafi cubici casuali
+
+- **Domanda**: ogni grafo con grado minimo >=3 ha un ciclo di lunghezza una
+  potenza di 2?
+- **Metodo**: 84 grafi 3-regolari casuali (n=8..20); ricerca ESATTA di cicli
+  semplici di lunghezza 4, 8, 16 con DFS e budget dichiarato.
+- **Risultato**: 84/84 grafi con risultato esatto, **84/84 con un ciclo di
+  lunghezza 4, 8 o 16**, 0 budget esauriti.
+- **Limiti**: campione finito, NON una prova della congettura; n<=20.
+- Riproduzione: `python scripts/experiment_erdos_gyarfas.py`.
+
+## 2. Algoritmi — sorting network 13 input, 45 comparatori
+
+- **Domanda**: la rete pubblicata per 13 input (45 comparatori, 10 layer,
+  bertdobbelaere.github.io/sorting_networks.html, aggiornata 20/11/2026)
+  ordina davvero ogni ingresso?
+- **Metodo**: principio 0-1, esaustivo su tutti i 2^13 = 8192 ingressi binari.
+- **Risultato**: **0 fallimenti**; profondita' verificata 10, dimensione 45.
+- **Limiti**: verifica della correttezza, non un miglioramento dei record né
+  una prova di ottimalita'.
+- Riproduzione: `python scripts/experiment_sorting_network.py`.
+
+## 3. Clima — modello energetico 0-D e isteresi neve-palla
+
+- **Domanda**: il feedback albedo-ghiaccio produce due stati stabili
+  (clima caldo / Terra a palla di neve) con isteresi?
+- **Metodo**: ODE `C dT/dt = (S/4)(1-alpha(T)) - eps*sigma*T^4`, albedo a
+  soglia 263 K, RK4 per 800 anni, due stati iniziali, S=1000..1800.
+- **Risultato**: **14 configurazioni con isteresi** nell'intervallo S=[1000,1650];
+  ramo caldo e ramo neve-palla coesistenti; a S alto il ramo freddo scompare.
+- **Limiti**: modello giocattolo 0-D, NON una previsione climatica.
+- Riproduzione: `python scripts/experiment_climate_ebm.py`.
+
+## 4. Neuroscienza — capacita' della rete di Hopfield
+
+- **Domanda**: qual e' la capacita' di memoria della regola di Hebb?
+- **Metodo**: N=200, pattern casuali, 20% bit invertiti, aggiornamento sincrono,
+  4 prove per alpha; soglia di richiamo 0,97.
+- **Risultato**: alpha critico (richiamo al 50%) = **0,1359**, coerente con il
+  valore teorico classico 0,138; alpha con richiamo >=90% = 0,10.
+- **Limiti**: simulazione finita; il valore dipende da N, prove e criterio.
+- Riproduzione: `python scripts/experiment_hopfield_capacity.py`.
+
+## 5. Probabilita'/statistica — soglia di percolazione di sito
+
+- **Domanda**: qual e' la soglia di percolazione del reticolo quadrato?
+- **Metodo**: Monte Carlo (L=40, 60 reticoli per p, 8 valori di p), union-find,
+  probabilita' di attraversamento sinistra-destra.
+- **Risultato**: p_c stimato **0,59** contro il valore noto 0,592746 (errore
+  0,0027, risoluzione della griglia).
+- **Limiti**: stima Monte Carlo grossolana, non una misura di precisione.
+- Riproduzione: `python scripts/experiment_percolation.py`.
+
+## File di evidenza
+
+- `benchmark/experiments/erdos_gyarfas_20261208.json`
+- `benchmark/experiments/sorting_network_13_20261208.json`
+- `benchmark/experiments/climate_ebm_20261208.json`
+- `benchmark/experiments/hopfield_capacity_20261208.json`
+- `benchmark/experiments/percolation_20261208.json`
+
+## Documentazione per i revisori
+
+Per chi revisiona senza accedere al repository privato: le stesse informazioni
+sono pubblicate come artefatti sui claim Cairn (vedi `docs/PUBLIC_EVIDENCE.md`).
+La guida dedicata e' `docs/reviewer/BATCH4_EXPERIMENTS.md`.

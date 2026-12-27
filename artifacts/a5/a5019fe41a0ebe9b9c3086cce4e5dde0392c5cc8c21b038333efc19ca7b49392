@@ -1,0 +1,124 @@
+"""Probabilita'/statistica: soglia di percolazione di sito sul reticolo quadrato.
+
+Monte Carlo sulla percolazione di sito: per ogni probabilita' p si generano
+reticoli LxL, si uniscono i siti occupati con union-find e si misura la
+frequenza di attraversamento sinistra-destra. La soglia stimata (p al 50% di
+attraversamento) si confronta con il valore noto p_c = 0.592746...
+
+Uso: python scripts/experiment_percolation.py [--l 40] [--trials 60]
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import pathlib
+import sys
+
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except (AttributeError, OSError):  # pragma: no cover
+    pass
+
+KNOWN_PC = 0.592746
+
+
+class UnionFind:
+    def __init__(self, size: int) -> None:
+        self.parent = list(range(size))
+        self.rank = [0] * size
+
+    def find(self, x: int) -> int:
+        while self.parent[x] != x:
+            self.parent[x] = self.parent[self.parent[x]]
+            x = self.parent[x]
+        return x
+
+    def union(self, a: int, b: int) -> None:
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb:
+            return
+        if self.rank[ra] < self.rank[rb]:
+            ra, rb = rb, ra
+        self.parent[rb] = ra
+        if self.rank[ra] == self.rank[rb]:
+            self.rank[ra] += 1
+
+
+def crossing(size: int, occupied: np.ndarray) -> bool:
+    uf = UnionFind(size * size)
+    for row in range(size):
+        for col in range(size):
+            if not occupied[row, col]:
+                continue
+            index = row * size + col
+            if col + 1 < size and occupied[row, col + 1]:
+                uf.union(index, index + 1)
+            if row + 1 < size and occupied[row + 1, col]:
+                uf.union(index, index + size)
+    left = {uf.find(row * size) for row in range(size) if occupied[row, 0]}
+    for row in range(size):
+        if occupied[row, size - 1] and uf.find(row * size + size - 1) in left:
+            return True
+    return False
+
+
+def run(size: int, trials: int, seed: int = 5) -> dict:
+    rng = np.random.default_rng(seed)
+    rows = []
+    for p in (0.50, 0.54, 0.56, 0.58, 0.60, 0.62, 0.64, 0.68):
+        hits = 0
+        for _ in range(trials):
+            occupied = rng.random((size, size)) < p
+            hits += crossing(size, occupied)
+        rows.append({"p": p, "crossing_probability": hits / trials})
+    below = [row for row in rows if row["crossing_probability"] < 0.5]
+    above = [row for row in rows if row["crossing_probability"] >= 0.5]
+    estimate = None
+    if below and above:
+        lo = max(below, key=lambda r: r["p"])
+        hi = min(above, key=lambda r: r["p"])
+        estimate = round((lo["p"] + hi["p"]) / 2, 4)
+    return {
+        "lattice_size": size,
+        "trials_per_p": trials,
+        "rows": rows,
+        "pc_estimate": estimate,
+        "known_pc": KNOWN_PC,
+        "absolute_error": (round(abs(estimate - KNOWN_PC), 4) if estimate is not None else None),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--l", type=int, default=40)
+    parser.add_argument("--trials", type=int, default=60)
+    parser.add_argument("--out", default="")
+    args = parser.parse_args()
+    summary = run(args.l, args.trials)
+    payload = {
+        "experiment": "site percolation threshold on the square lattice (Monte Carlo)",
+        "field": "probability / statistical physics",
+        "taken_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "result": summary,
+        "caveat": ("finite-size Monte Carlo estimate; the resolution is the p-grid step, so "
+                   "the estimate is coarse and NOT used to claim a new threshold"),
+    }
+    target = pathlib.Path(args.out or ROOT / "benchmark" / "experiments" /
+                          "percolation_20261208.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"L={summary['lattice_size']} p_c stimato={summary['pc_estimate']} "
+          f"noto={KNOWN_PC} errore={summary['absolute_error']}")
+    print("evidenza:", target)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

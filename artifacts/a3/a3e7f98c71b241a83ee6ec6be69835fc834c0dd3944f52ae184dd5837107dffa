@@ -1,0 +1,60 @@
+# RERUN — artefact hashes and exact re-run commands
+
+SHA-256 of every file in this evidence bundle. Files marked
+"copy" are byte-identical copies of pilot records (source
+path given, relative to the pilot working tree); their
+hashes were compared against the sources at package
+preparation and matched.
+
+```
+50c491e8506df8bb44f9779b27534373faec9fde76b6763ff5f90685bfb1481a  h3_exhibit.py            (written for this package)
+cdb5c8d045613e48a047122ee9217da849bfed18052f09fbb2c88445878975b6  H3_H1_PROOF.md           (copy of cycle1030/theory/H3_H1_PROOF.md)
+ca470f3e5477e93f0ff25ce7324a3a63dc7f115086cebe2c5576b4fb0062eaf8  CYCLE1030_FINDINGS.md    (copy of cycle1030/FINDINGS.md)
+8ac54ba99cfb9c3bdf6053828e0c4378d9209888f86593cb4d7b683e15f761ec  h3_check.py              (copy of cycle1030/h3check/h3_check.py)
+84a4c3d73a50bd45c9f00981c116e3189761fa2eeea8c2051b8a23a5dceb53ea  h3_results.json          (copy of cycle1030/h3check/h3_results.json)
+d3212ce173242bf9a5c59f04df99b82426c30d8aa817143fd8892d17411c222b  SMALL_SUBGROUP_SCOPING.md (copy of cycle1029/theory/SMALL_SUBGROUP_SCOPING.md)
+d45e0bb873ffd799b7583d678737b3e95c22aa92d2ed72c2e2b963cf6ce5b4c5  OGFPM2_PREREG.md         (copy of cycle1027/ogfpm2/PREREG.md)
+476edaddf6a880099000a5f2b64add18e99ebe0a195f9f663cea480afc1402a2  ogfpm2_rows.json         (copy of cycle1027/ogfpm2/ogfpm2_rows.json)
+a5e5424681ace80a97e56640d9f9614dfc54342880fe91e6f9b9c44d9f7d515a  NOVELTY_AUDIT_2.md       (copy of audit_bundle2/NOVELTY_AUDIT_2.md)
+```
+
+## Headline re-check (seconds, no inputs)
+
+```
+python3 h3_exhibit.py
+```
+
+Expected stdout (one line), exit code 0:
+
+```
+H3 EXHIBIT: tuples=1093 equality_cases=42 logtab_ok=1 FAILURES=0
+```
+
+SHA-256 of that stdout without the trailing newline:
+`b9a7372212b1f88461084588003d47f5637fc4ca2c07eb2910696724822f2344`
+(computed at package preparation by running the exhibit).
+
+## Full corroboration re-run
+
+h3_check.py uses pilot-relative paths: it reads
+`cycle1027/ogfpm2/ogfpm2_rows.json` and writes
+`cycle1030/h3check/h3_results.json`. To re-run it from
+this bundle, place the files in a tree mirroring the
+pilot layout:
+
+```
+mkdir -p cycle1027/ogfpm2 cycle1030/h3check
+cp ogfpm2_rows.json cycle1027/ogfpm2/
+cp h3_check.py cycle1030/h3check/
+python3 cycle1030/h3check/h3_check.py
+```
+
+Expected: the printed summary equals h3_results.json
+(tuples_exercised 1093, tuple_equality_cases 42,
+rows_at_19 3054, filed_value_disagreements 0,
+class_19_3_size 199, class_19_3_at_ratio_3_4 90,
+class_19_3_below_cap 109, class_19_1_size 34,
+failures []), followed by `TOTAL FAILURES: 0`; the
+regenerated cycle1030/h3check/h3_results.json is
+byte-identical to the bundled h3_results.json
+(verified at package preparation in a mirrored tree).

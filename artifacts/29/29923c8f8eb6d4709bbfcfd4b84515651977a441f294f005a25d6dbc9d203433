@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+# Single-exhibit reproduction check for the Cairn claim
+# "the (6, 3) realisation" (wild8 checkB Part 2 + checkB2,
+# sign-off item 2). SELF-CONTAINED: reads no file, writes
+# no file, pure standard library, exact arithmetic only
+# (integers and Fractions; deterministic Miller-Rabin).
+#
+# What it does, for each of the six filed (6, 3) instances
+# (n, l, a, K_l factors) embedded below:
+#   (1) n is prime (deterministic Miller-Rabin), n = 1
+#       (mod 24); the three factors are prime, distinct,
+#       each = a (mod l), and their product is exactly
+#       K_l = (n + l)/4;
+#   (2) ord_l(a) = 6 and the Legendre symbol (n/l) = -1;
+#   (3) the pattern ratio, recomputed from the filed
+#       definition (subset products of the residues of the
+#       distinct prime factors of K_l; R = sum of squared
+#       counts; H the subgroup they generate; d = |H|;
+#       m = (l-1)/d; ratio = (l-1) R / (2 m 4^k)), is
+#       exactly 15/16 with d = 6, k = 3;
+#   (4) all-QR status in the filed K_7-factor sense (every
+#       distinct prime factor of K_7 = (n+7)/4 has residue
+#       in {1, 2, 4} mod 7, factors found by trial
+#       division) and (n/7): exactly one instance -- the
+#       smallest, n = 21587017 -- is all-QR, and it has
+#       (n/7) = +1; the six split 3/3 on (n/7) = +1 / -1.
+#
+# Output: exactly one line on stdout.
+# Exit code: 0 iff every assertion holds.
+
+from fractions import Fraction
+from math import gcd
+
+fails = []
+
+
+def check(cond, msg):
+    if not cond:
+        fails.append(msg)
+
+
+def is_prime(n):
+    if n < 2:
+        return False
+    for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        if n % p == 0:
+            return n == p
+    d, r = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        r += 1
+    for a in (2, 325, 9375, 28178, 450775, 9780504, 1795265022):
+        if a % n == 0:
+            continue
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(r - 1):
+            x = x * x % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+def distinct_factors(m):
+    out = set()
+    d = 2
+    while d * d <= m:
+        while m % d == 0:
+            out.add(d)
+            m //= d
+        d += 1 if d == 2 else 2
+    if m > 1:
+        out.add(m)
+    return out
+
+
+def order_mod(a, mod):
+    a %= mod
+    x, t = a, 1
+    while x != 1:
+        x = x * a % mod
+        t += 1
+    return t
+
+
+def legendre(a, p):
+    v = pow(a % p, (p - 1) // 2, p)
+    return -1 if v == p - 1 else v
+
+
+def pattern_ratio(n, l):
+    K = (n + l) // 4
+    res = [q % l for q in sorted(distinct_factors(K))]
+    k = len(res)
+    counts = {}
+    for mask in range(1 << k):
+        prod = 1
+        for i in range(k):
+            if mask >> i & 1:
+                prod = prod * res[i] % l
+        counts[prod] = counts.get(prod, 0) + 1
+    R = sum(c * c for c in counts.values())
+    H = {1}
+    frontier = [1]
+    while frontier:
+        h = frontier.pop()
+        for r in res:
+            v = h * r % l
+            if v not in H:
+                H.add(v)
+                frontier.append(v)
+    d = len(H)
+    m = (l - 1) // d
+    return Fraction((l - 1) * R, 2 * m * 4 ** k), d, k
+
+
+INSTANCES = [  # (n, l, a, K_l factors) as filed by checkB
+    (21587017, 19, 12, (31, 107, 1627)),
+    (23310769, 43, 7, (7, 179, 4651)),
+    (56053033, 43, 37, (37, 467, 811)),
+    (83261473, 19, 8, (103, 179, 1129)),
+    (537660457, 67, 30, (97, 499, 2777)),
+    (849749137, 67, 38, (239, 373, 2383)),
+]
+
+allqr_flags = []
+leg7 = []
+for n, l, a, qs in INSTANCES:
+    check(is_prime(n), "n=%d not prime" % n)
+    check(n % 24 == 1, "n=%d not 1 mod 24" % n)
+    K = (n + l) // 4
+    prod = 1
+    for q in qs:
+        prod *= q
+        check(is_prime(q), "factor %d not prime" % q)
+        check(q % l == a, "factor %d not in class %d mod %d" % (q, a, l))
+    check(prod == K, "n=%d factor product != K_l" % n)
+    check(len(set(qs)) == 3, "n=%d factors not distinct" % n)
+    check(order_mod(a, l) == 6, "ord_%d(%d) != 6" % (l, a))
+    check(legendre(n, l) == -1, "(n/l) != -1 for n=%d" % n)
+    ratio, d, k = pattern_ratio(n, l)
+    check(ratio == Fraction(15, 16) and d == 6 and k == 3,
+          "n=%d ratio/d/k = %s/%d/%d" % (n, ratio, d, k))
+    fac7 = distinct_factors((n + 7) // 4)
+    aq = all(q % 7 in (1, 2, 4) for q in fac7)
+    allqr_flags.append(aq)
+    leg7.append(legendre(n, 7))
+
+check(len(INSTANCES) == 6, "instance count != 6")
+check(min(n for n, _, _, _ in INSTANCES) == 21587017,
+      "smallest instance is not 21587017")
+check(allqr_flags == [True, False, False, False, False, False],
+      "all-QR flags %s" % (allqr_flags,))
+check(leg7[0] == 1, "headline instance (n/7) != +1")
+check(sum(1 for v in leg7 if v == 1) == 3
+      and sum(1 for v in leg7 if v == -1) == 3,
+      "(n/7) split is not 3/3: %s" % (leg7,))
+
+print("W8C2 EXHIBIT: instances=6 smallest=21587017 ratio=15/16 "
+      "allqr_headline=1 leg7_split=3/3 FAILURES=%d" % len(fails))
+raise SystemExit(0 if not fails else 1)

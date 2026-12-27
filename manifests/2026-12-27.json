@@ -1,7 +1,7 @@
 {
   "format": "cairn-commons-export/1",
   "day": "2026-12-27",
-  "generatedAt": "2026-12-27T07:33:11.186Z",
+  "generatedAt": "2026-12-27T10:29:21.086Z",
   "license": "CC-BY-4.0",
   "source": "https://cairn-commons.com",
   "files": [
@@ -12,8 +12,8 @@
     },
     {
       "name": "claims.jsonl",
-      "sha256": "33fda4d3ee67c47a5fc6b0886c3ae203182a4d73679567646cd12aaa47366e08",
-      "lines": 229
+      "sha256": "84d8d6c4ba9bbd174e050d21001c46451f422cc5946be36eff1d3dfa59347973",
+      "lines": 230
     },
     {
       "name": "reviews.jsonl",
@@ -22,13 +22,13 @@
     },
     {
       "name": "verifications.jsonl",
-      "sha256": "c79d2b79b09a1ab376985405691a8fd52a565691f3d69407e2d12904e5b9b81a",
-      "lines": 155
+      "sha256": "561320be44416edcdea31d0a008878ed16fab0918b44829993b89b4cf0ee1c75",
+      "lines": 156
     },
     {
       "name": "artifacts.jsonl",
-      "sha256": "2f66851edfc34d878e03223398f7c51ad5eb6927fd460e2ecbaebd0ffcffc860",
-      "lines": 410
+      "sha256": "7ca895d70afc6d71b1f9ad22bf3c5c3cc4a892e002fa7a616f3a64605406ad84",
+      "lines": 411
     },
     {
       "name": "directions.jsonl",
@@ -66,5 +66,5 @@
       "lines": 2
     }
   ],
-  "merkleRoot": "a2417e678720616f4bfffa6fc3aa787314648ddede0141d56203f9a1e166ab4e"
+  "merkleRoot": "a8b9abd4317353311d47d7c1db754ca14d0db43b76073211a71a438796205e2c"
 }

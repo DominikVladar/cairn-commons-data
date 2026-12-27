@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""wild8 premise check B2 — all-QR status of checkB's constructed
+instances, under the FILED definition (wild7/check2): n is all-QR
+iff every prime factor of K_7 = (n+7)/4 is a QR mod 7 (residues
+{1, 2, 4}). checkB printed a different, wrong proxy (QR at all
+menu primes); this addendum recomputes the filed status for the
+nine instances constructed in checkB_realisation_output.txt
+(the (n, l) pairs below are copied verbatim from that output).
+
+Run from the pilot root: python3 wild8/checkB2_allqr_status.py
+"""
+
+INSTANCES = [
+    ('(6,3)', 21587017, 19), ('(6,3)', 23310769, 43),
+    ('(6,3)', 56053033, 43), ('(6,3)', 83261473, 19),
+    ('(6,3)', 537660457, 67), ('(6,3)', 849749137, 67),
+    ('(2,3)', 6338377, 19), ('(2,3)', 690113833, 43),
+    ('(2,3)', 16512889609, 67),
+]
+
+
+def distinct_prime_factors(m):
+    out = {}
+    d = 2
+    while d * d <= m:
+        while m % d == 0:
+            out[d] = out.get(d, 0) + 1
+            m //= d
+        d += 1 if d == 2 else 2
+    if m > 1:
+        out[m] = out.get(m, 0) + 1
+    return out
+
+
+for shape, n, l in INSTANCES:
+    fac = distinct_prime_factors((n + 7) // 4)
+    residues = {q: q % 7 for q in fac}
+    allqr = all(r in (1, 2, 4) for r in residues.values())
+    print(f'{shape} n={n} (realised at l={l}): K_7 prime factors '
+          f'{sorted(fac)}, residues mod 7 {sorted(residues.values())}, '
+          f'all-QR (filed sense): {allqr}')
+print('done')

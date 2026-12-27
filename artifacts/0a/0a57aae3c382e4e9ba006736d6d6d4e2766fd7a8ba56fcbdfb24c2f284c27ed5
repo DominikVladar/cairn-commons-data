@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Zero-dependency exhaustive verifier for C(35,15,5) <= 232."""
+import hashlib, itertools, math, pathlib, sys
+p = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "35.15.5.txt")
+raw = p.read_bytes()
+assert hashlib.sha256(raw).hexdigest() == "bcd28aeaa3dd047fc650b002891410c21a12ec83b8d7e1b31afde07e9ff82495", "SHA-256 mismatch"
+blocks = [tuple(sorted(int(x) for x in ln.split())) for ln in raw.decode().splitlines() if ln.strip()]
+assert len(blocks) == 232 and len(set(blocks)) == 232, f"block count/dup err: {len(blocks)}"
+assert all(len(blk) == 15 and len(set(blk)) == 15 and 1 <= blk[0] and blk[-1] <= 35 for blk in blocks)
+cov = set()
+for blk in blocks:
+    cov.update(itertools.combinations(blk, 5))
+total = math.comb(35, 5)
+assert len(cov) == total, f"uncovered: {total - len(cov)}"
+print(f"PASS C(35,15,5) <= 232: {len(cov)}/{total} covered, 0 dups, sha=bcd28aeaa3dd047f")

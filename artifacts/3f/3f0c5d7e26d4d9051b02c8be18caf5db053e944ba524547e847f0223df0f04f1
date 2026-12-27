@@ -1,0 +1,61 @@
+"""Riproduzione autoconsistente del claim Cairn (Erdos-Gyarfas n=22..40).
+Script pure stdlib: incorpora 50 grafi 3-regolari casuali e ripete la ricerca
+esatta di cicli semplici di lunghezza 4, 8, 16.  python main.py
+"""
+import base64
+import json
+import zlib
+
+DATA = """eNqNXL2S9DiOfJex2xAB/u6rTIy3E+etc+bFvvt2CwkygZL61ilG1aeqFkEgkUhA35//98e//viHyNcff//zf/7+3z/+8eef11fRv75+lmpL+17KV79fiy1yfS/ypfdrvV/L+l70a96vRb6X+lWue5HyvbSvcb+u+/X+qN8f9fujYd+ZX6XY8vNufZWfKwpuqeCeSjnrfT9qN1Qarsfvl/5Vfu6nDLu7Mvf6ff1f//562ny7N91t6/ev3tssdmPFbsw3Pe/X+4/pvRncSbUbq/au3T/X7qu7/cDwTU/b7WW7fdp0wU0XbEqxecXnFSdU9+b3OtkIHd9fv2y+3NuetvnCm+ddNzvwbkeNE1/3fu31vkE/8Pvu7JC7bbTbbw83xX0FzmbaXS6c7GXXsDEGn7hiU2QE3/Swk7fr8Oty/Vz/snnb9uKTr7b5YcuiMy9mhPvX9asfr4dF6o4BskKz32j2tW526rbVcf/wsH3CMdZ2jAUjFBhBsE54Qk/G6Lbae/y9H2O8bv7+xR3zAl9X3j+Cftj+Q9RX27gZ4/4yDqT6ju21dN4+XEJtmewSAhRQW+AgPXpGwzqTUSqHzdgYwG5fHze/ePNCHmCHvTjaO8OdxbxtWMT2qCfaEXp+xPf2h12IPS4/cDspAryeNteABddvGOBhAItzOCgAUIEF8maUYTZBLjAXWJwEEA+MhMCEEcJhnTjY1jE/KBcngxX84DLjGD4KwqCkMLhPR+xHf1blMFC8P8ax69rOFvbvbpxnjIhGkWCURi7St4HgIrgdtcvU/ojaPdSveRLktgNg8zbiQ24cdsH8Ak5qAkZhgHQPkYMR2TMWssLF2WHCSOtkC4VRXj2ltBA+V8AOEAazSDEIEWH7rAAeZp7BEHpft30GeIpkaslFYB+klUVmcj6xInYUGAceZEepiU+ccDJjO5YgSf3qKY1T6XyC00JwCmwFtgBVyH0OnBqvuH+x2SUnnVgcFfOcsk5yHfYhDveklXJoxwbSK/ENRPUOL8ouwsZ59pQejFKZXFXmFxZKZTLBMJs4wSghuSqjyWB6pccIgJEdOPAFqYFttZBiBdgiNXqIY8tmmI2xg8LoAGs0invMjZfFvv+dhL/XF2OVk43wtc3CB2diYegNxhLzmX6iqNpnza744CNXoCA95OB+uOlyP7K7ekvFspnqBxA3BuBD0sxoOCHGIPkMtyfPcvqiZKxx2Psm7O/44/ElTF4cmGfI7ICeRnRegp/BVjuVt+hhHlY7vJzRCtYWAdu+N85aYay2aX00Vn31rAjYh+N4SrV72qUdofY212QPi741OatPhiYYC4QXMSoaKj6JPKikLDdhLK+FWspuIdWf1E61j611Y9X3qr8YKxSEcmCqbKKoDFrlsy4AHaqc+FcIRjOS80INvhTDL5JFYZLonoVNERPeVGAwX8rk8aF6HmwsnLbUgFnziTRKSHty6KLjXqBIYh9u17JqQiprCE4fayBMwdM8/TU25gz4b7aUxrZ0DJPBYVnw/oTlpgKFset7dYbtfEoQno5lHUYc8LgO4Nc3I3p4TgYzLsKQnVyAcTjruRY7ebKFIhRVmBDP9ACtTBqEtJjDxfXJE93zWjKmk1FN2XSwlFHx/mRTMyaFa+Msir3+eGJ/M6JlgsFUA5ngOkCXqcbgah5u2JmQRgOOD8axjSXR1eRYaW3mLl7baartcjkzuGzpOzy3p9UkbklKDCUZsbIn3sZ/88SHujjkU5dBzJgyPlLpFsQGox+ovLBXujWFpRH4o1tTA3/TwEg6K4RERYJuBKjZWfbUhFska8z0yQMLG62cxHGHdfvFE11HHRzOjW0pFMxj85TtiEFakwcclHpK5038WV44FXQNicOz7A7XxlnWMZuMFjyywujtYGJPHooC2z4nKcY9sCUyfDxRr2jEwpnF7gcSDVeaTllkEhtGMha2IyoHYnS4+21GQR4ZBwrH9scRZNsr1JZm1E/Pi2qFHqoC0e6+v12YN9vDNuI4aw73+pRgin1fcHjfpOb791+MW1nVkM5y9yPHQb4J6boE+RuoKSPgZecE7WYeLIeX4LpyaPSB0ivyw0yqF1Md3eqHeKLx1Un1SNm7JH1swqhuzMpGhVP9hP+rcb0muR48t7Cw2h4kgBGoUD+uC3c5HOhTX+9202MDAny3HZl92vc2LkAlkZl45UhlnT558sHU3YBYUWeTwRWMU6N5jKybjDummue+w0JgSldgSoyqKUEp13qxPI7KZDRuZatCc0qIoOyyLuKXp+7OZgE1dXlakqY6S1PEPxt7MG6S+aZn/Z4ECMfaBWPP/w9zkbgmFdWoGe23vzrL47GcljfVZoND/9A+T2UIE1OTbDcDnEtdIftHGAAGskJcUyJDBeR638ZgT2w1sgIZCXv7Ez/VAw/kufJE8kU+jQuGihKpngrp25u5+eAEq4cKKUoWjZEXleU6HnuMG6i+wrgGuVpiLa5XYgfwVL2eWnPHyDvh1dSXrFwxAaHKPKpQpmKe4MZmDYTF+nMfb0avx9oX7gtYDFxep621y1LoRAAPLYQa3uGurKZp6O6JPmke8mB1CTW+O3iCCy2RXchimR+VUVEYreJ6ggt4tl5cRHS8p0MYzC5SMfGhZ14BRqLR+4OjO2ebXM2CwblC0AOQ1HMU3mmDx2thRdOxugXjt0Di+qHEu6iAyzuX04jVNWoDm2U05segnR+JsB5jl2TU8SLdFSTAYQnw/r4MuCeytt7O8ObpBt39FHBb4WsMK4WlPaA1LK9RebmYMMtH5ZvQxZlcY+lAI2bXVLGNyJ9lRg/3doTDzO7VZB49GLuPp2/MHglWOlM7bF8QQQKP+jb+ffeyfjG68gRBC2pDY0hfQSqsp8rbRUopr1MkQPZ4BFqeQKZ/8OcDMiNheonUbhcrK/Ln0hg2CKNB5fSitkdB7tjUzlmZFydePtdTRmM1j5/b4xnTU/cRYG4sRZX5NbUit73Lb76+DpwnORuZVIPWCOVRVmg2GT9UgDpc/wqub/CiXoanhltUxwhOemyfbH7tZTeKGC3cViFM77G4Ue9NjVgxmvHV7k/q1n3t+hkiIPXHDXDUih3lEaLJ6INGn+fZQBZxFitwReWjKA/65eA5C3SwnJQPbvRtiXKy8U9idfFcPRJWjIQ9gDS5+0mV5YjUcbMcwJAiclRiJ0I9QsBu4iGcyLCI6P/FYRgcNe5cxNp+forIakehypqT8lQXpvlccxKu4hn1D7WMMBTz7Iy6sVPLjfk9VZiLI+CwG48ElSg8adBMcEsMV2/DDr5iIkShO+9Vtv5suQEJWvUVpuoDTE2aqlENUrTycQCloGqpcIBcDwGioS8yzhHB/Y4mgFp28ZDE7oh0jpRyErNHiKQGZkmyQH2BK0iuWpLoD3VQE0sy41LrfH0UWZYzdAtdH+woHsYKrfUWgsLUA2X1AP12zZNfcchtHwLwSS1rqx4l+wTKFQZW5Kk9NaLQJXwYuYdHOaKxNAvMZg2mMt93OKLJFi++uAOzKWnZEbCLrsmRQLB0bbZk6xkK0acGq6dxxikXyzqfggOV1WaNBR1t1GoQVAeV4QohAbqEbKFBbkTSkPmh7X4KYy4zeDHm8KVpvGjr5/NlYtfhy2ELcoPWxLLqUzPCYcphKVTCtiofUmO48sP5tl/5+Xsvh8SDoRu+4uzOCqdk77QG/FpcvRWOGXAtr976U1JvjFx6BY0YRVw7NfNyzqWVu+IH1lS40Uta0RXbb4pI05BzKt5TAzjJGRvGrjSCENpwOacQJW6IJI+oCljT10OihK/XUUGdTHwFIgyl2QuPGvpLBm8qPHOnNWjM9eFwUANqDYpdbNu1J+FOWzqMFStrlUiJVZNgN1li7ieS6nPzxGFO/VBWpMRet2hjViZnnZyDBq4DoUi5pz/knhLaAWhQC6WgI4cU1qK8bBmHEGwFewYBsLGCrZ8jEnsa2QRsjW2Bxv2AHUF5VMKJQU9ySJ5kCpF0BgdjZU51ix8WJrg1FZuqdGj7kE4ERbjD7ypg62e9I+mO4LdIujgpqRDcQTW0v5k6YkoTGKG5EOZV1DiztjBtB1jTEDLCxSN3uteuW4qktuPiHER1TE+V/OJO2Kf0rVdkaTuSrpSbcmXfUjFZWFY5xeSWV8Zu8lgkOczdDi8B7ub7ZFZ4WsV4tfaP3g985HTWZhgyAuo1miqFmDt4fk0/H0v4PqRxavrlmUh7lFlEY67ZnTTAnQ5usFO9I7HI1Kzm1jSN+qjiHqHRYU9D8YnIkHIO1YtRYfhTu89djMJJPFfpdSKuvx2e0OGBc3emE4ivMB829pTYRzN0hnHWxvlKSfU9qUkY7rQHWaYxuzuwpyWN1dVYB+n1nKu8B61hmLztwU4dL3M9gEEvYjVT8xaleK+TNOSoA4P23lnfwHXrUHVngbedNbDB+U404uNxSh3BOJhW4jRGfEoKkXeFeYzGEmecjtQrnGYNcNk+GihHa9uCJ95rT9O4K+YwTfKOpofsXIHQxqMu1E9ZkQ1qGm32iPuoqyrDJZzkJ5cBJu0w5zlEwXpHYPsl8npIbYyb/iYoEY6bg/swWpnJT+7nDj47CSGYnveLz3jNh/lyveJgq+anoXqcBt7t3RZz3IZLSZQ9DO8jIki9jlPCcJoNi3pYoMOg4JAaRxpR+JEibqRc58Tk9fBoiMxJM/o6i6egXEWSM6XntbIQgzxnF7ijC0cSznBwi8G7CVC3lWEUwyQOo7tzOdJc1OKi+cCm5z6VJLDONGxWI1z68367Vx80PsACKxot5bzF6jfqvK1ogABl2LSi2dYO2Dw9//rrQMUK5fPgtDe5TzTDA1It9InCOLkuEgFRuym1/rsPAqiGPlEJA+cSDrHGSUFNY5WxZXGac1pSzpM4MbjZ5Xianj4q+W47V25VnENzYqIYHVJoggq26URFg2o+8D70l2ydOMyGdX5EZDrUzuNdqLr9qTfAanhQx5VFkqxwu2p/zadkYxfKHyvFiMEKAknnuQ6IWoW7fqpPk4r+ZIrDqgu7TmxiWxv3XHSr8lrT9Ex5Ksrbhl8/7F1KjERsPEeOBMOAZV18+NSnAtHZslbBKnSoP+siTfIHbl8PFTIXP8aAUl1LaCZ2nivz5kmn5Ihulispxmx0nDDsm6f286zCGc9ZpwKcTnc0TpWDta400xtG8mkUX7jUEHyPWizpSWI/vH2YJTUbW3qyuKYH4NLh+bDfht1cYsx0qGi1qBfzM+XWwsRn/Pz7y6EunmbX2J/v/Pwhng1A/ajhf7bop3z0QMVEkHILBm80UFgMpQB9uSAZtq0tNOuMxf0mPjW1YC7uk4FAMBFaL7ArMQIl/f8YO1fmpxcdfmcs9nXE8Vh1Abo8dZLbLkU2i62JEA3A701W+s/vvRyqBF16hodkhKeLOv+HBT3Ea3l4whYjXbGg7PRMNlpnoLZRt4GYhjN1FuszF5oIkYsC6mtNfbWWmqGhriTYrSwGUEkyE9xOHgNIrZ6yTh0pac5upcNFZ1pDfdnx7+OwXeGcipzsh/rXfwCR5t0n"""
+
+
+def has_cycle(n, adjacency, length, budget=2_000_000):
+    expansions = 0
+    for start in range(n):
+        stack = [[start]]
+        while stack:
+            path = stack.pop()
+            expansions += 1
+            if expansions > budget:
+                return None
+            if len(path) == length:
+                if start in adjacency[path[-1]]:
+                    return True
+                continue
+            if len(path) > length:
+                continue
+            for neighbor in adjacency[path[-1]]:
+                if neighbor == start or neighbor in path:
+                    continue
+                stack.append(path + [neighbor])
+    return False
+
+
+def main():
+    graphs = json.loads(zlib.decompress(base64.b64decode(DATA)).decode())
+    with_cycle = 0
+    unknown = 0
+    counts = {4: 0, 8: 0, 16: 0}
+    for graph in graphs:
+        n = graph["n"]
+        adjacency = {i: set() for i in range(n)}
+        for a, b in graph["edges"]:
+            adjacency[a].add(b); adjacency[b].add(a)
+        results = {length: has_cycle(n, adjacency, length) for length in (4, 8, 16)}
+        if any(v is None for v in results.values()):
+            unknown += 1
+        if any(v is True for v in results.values()):
+            with_cycle += 1
+        for length, value in results.items():
+            if value is True:
+                counts[length] += 1
+    print(f"graphs={len(graphs)}")
+    print(f"with_power_of_two_cycle={with_cycle}")
+    print(f"unknown={unknown}")
+    print(f"counts_4={counts[4]} counts_8={counts[8]} counts_16={counts[16]}")
+    ok = len(graphs) == 50 and with_cycle == 50 and unknown == 0
+    print("RESULT: CONVERGENT-ERDOS-GYARFAS-N22-40-VERIFIED" if ok else "RESULT: FAILED")
+    raise SystemExit(0 if ok else 1)
+
+
+main()

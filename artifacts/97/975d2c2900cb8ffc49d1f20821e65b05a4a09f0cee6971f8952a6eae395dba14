@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""SIGN-OFF item 3 — independent recomputation of the wild8
+checkC / checkC2 verdicts from the filed data:
+  cycle1037/divobl/sweep_rows.csv     (per-shift obl1/obl2 flags)
+  cycle1037/divobl/canonical_rows.csv (canonical diagnostics)
+  wild6/data/b5_data_reached.csv      (filed B5 population)
+Written fresh by the Rule-1 checker. Taken as filed data (NOT
+recomputed here): the obl1/obl2 flags themselves (Cycle 1037's
+divisor-image test) and the B5 exceptionality flag's origin.
+Everything derived FROM those flags is recomputed, and the
+population / exceptionality / all-QR layers are cross-verified
+between the three independent files plus a from-scratch sieve.
+"""
+import csv
+import statistics
+from collections import Counter
+
+ROOT = '/home/hatch/workspace/erdos-straus-pilot/'
+SHIFTS = [3, 7, 11, 15, 19, 23, 27, 31, 35, 39, 43, 47, 51, 55, 59]
+SEVEN = {2521, 21841, 436801, 496609, 695689, 944329, 1430641}
+
+# ---------- load with own parsing ----------------------------------
+sweep = {}
+with open(ROOT + 'cycle1037/divobl/sweep_rows.csv') as f:
+    for r in csv.DictReader(f):
+        n = int(r['n'])
+        sweep[n] = (int(r['exceptional']),
+                    {c: (r[f'obl1_{c}'] == '1' or r[f'obl2_{c}'] == '1')
+                     for c in SHIFTS})
+canon = {}
+with open(ROOT + 'cycle1037/divobl/canonical_rows.csv') as f:
+    for r in csv.DictReader(f):
+        canon[int(r['n'])] = r
+b5 = {}
+with open(ROOT + 'wild6/data/b5_data_reached.csv') as f:
+    for r in csv.DictReader(f):
+        b5[int(r['n'])] = r
+
+print('== population cross-verification ==')
+print(f'  rows: sweep {len(sweep)}, canonical {len(canon)}, B5 {len(b5)}')
+assert set(sweep) == set(canon) == set(b5), 'prime sets differ!'
+# from-scratch sieve: the population must be exactly the primes
+# = 1 (mod 24) up to the filed max
+mx = max(sweep)
+sieve = bytearray([1]) * (mx + 1)
+sieve[0:2] = b'\0\0'
+for i in range(2, int(mx ** 0.5) + 1):
+    if sieve[i]:
+        sieve[i * i::i] = b'\0' * len(sieve[i * i::i])
+expected = {p for p in range(2, mx + 1) if sieve[p] and p % 24 == 1}
+assert expected == set(sweep), 'population != primes = 1 mod 24'
+print(f'  all three files carry the identical prime set, and it is '
+      f'exactly the {len(expected)} primes = 1 (mod 24) up to {mx} '
+      f'(checker\'s own sieve)  OK')
+dis = [n for n in sweep if sweep[n][0] != int(canon[n]['exceptional'])]
+assert not dis
+exc = {n for n, (e, _) in sweep.items() if e == 1}
+non = set(sweep) - exc
+print(f'  exceptional flags agree sweep vs canonical on all rows; '
+      f'exceptional = {len(exc)}, non-exceptional = {len(non)}')
+
+print('\n== (C1) obligation coverage over the 15 shifts <= 59 ==')
+sat_any = {n for n in exc if any(sweep[n][1].values())}
+nowhere = exc - sat_any
+print(f'  exceptional satisfiable at >= 1 shift: {len(sat_any)}; '
+      f'nowhere-satisfiable: {len(nowhere)}')
+print(f'  nowhere set == filed 7: {nowhere == SEVEN}  {sorted(nowhere)}')
+dist = Counter(sum(1 for v in sweep[n][1].values() if not v)
+               for n in exc)
+print(f'  failure-count distribution: {dict(sorted(dist.items()))}')
+
+print('\n== (C2) pairwise failure dependence (exceptional) ==')
+ratios = []
+for i, c1 in enumerate(SHIFTS):
+    for c2 in SHIFTS[i + 1:]:
+        f1 = sum(1 for n in exc if not sweep[n][1][c1]) / len(exc)
+        f2 = sum(1 for n in exc if not sweep[n][1][c2]) / len(exc)
+        fb = sum(1 for n in exc
+                 if not sweep[n][1][c1] and not sweep[n][1][c2]) / len(exc)
+        if f1 * f2 > 0:
+            ratios.append(fb / (f1 * f2))
+ratios.sort()
+print(f'  {len(ratios)} pairs: min {ratios[0]:.3f}, '
+      f'median {statistics.median(ratios):.3f}, max {ratios[-1]:.3f}')
+ratios_n = []
+for i, c1 in enumerate(SHIFTS):
+    for c2 in SHIFTS[i + 1:]:
+        f1 = sum(1 for n in non if not sweep[n][1][c1]) / len(non)
+        f2 = sum(1 for n in non if not sweep[n][1][c2]) / len(non)
+        fb = sum(1 for n in non
+                 if not sweep[n][1][c1] and not sweep[n][1][c2]) / len(non)
+        if f1 * f2 > 0:
+            ratios_n.append(fb / (f1 * f2))
+ratios_n.sort()
+print(f'  control (non-exceptional): min {ratios_n[0]:.3f}, '
+      f'median {statistics.median(ratios_n):.3f}, '
+      f'max {ratios_n[-1]:.3f}')
+
+print('\n== (C3) all-QR cross-tab (filed K_7-factor definition) ==')
+def distinct_factors(m):
+    out = set()
+    d = 2
+    while d * d <= m:
+        while m % d == 0:
+            out.add(d)
+            m //= d
+        d += 1 if d == 2 else 2
+    if m > 1:
+        out.add(m)
+    return out
+
+def is_allqr(n):
+    return all(q % 7 in (1, 2, 4)
+               for q in distinct_factors((n + 7) // 4))
+
+allqr = {n for n in sweep if is_allqr(n)}
+allqr_exc = allqr & exc
+print(f'  all-QR total: {len(allqr)} (filed 3,481); '
+      f'all-QR exceptional: {len(allqr_exc)} (filed 1,445)')
+uncov = {n for n in allqr_exc if not any(sweep[n][1].values())}
+print(f'  all-QR exceptional covered at >= 1 shift: '
+      f'{len(allqr_exc) - len(uncov)}; uncovered: {len(uncov)}')
+print(f'  uncovered set == the 7: {uncov == SEVEN}')
+print(f'  nowhere-satisfiable set subset of all-QR: '
+      f'{nowhere <= allqr}  (so the two 7-element sets coincide: '
+      f'{nowhere == uncov == SEVEN})')
+
+print('\n== checkC2: canonical diagnostics of the 7 vs controls ==')
+ctrl = [n for n in allqr_exc if n not in SEVEN]
+print(f'  control population (all-QR exceptional minus the 7): '
+      f'{len(ctrl)}')
+seven_ratios = []
+for n in sorted(SEVEN):
+    r = canon[n]
+    ratio = int(r['i1_size']) / int(r['h_size'])
+    seven_ratios.append(ratio)
+    print(f'    n={n}: c={r["c"]}, img={r["img_size"]}, '
+          f'i1={r["i1_size"]}, h={r["h_size"]}, i1/h={ratio:.3f}, '
+          f'canon_obl_ok={r["canon_obl_ok"]}, '
+          f'img==i1: {r["img_size"] == r["i1_size"]}')
+ctrl_ratios = [int(canon[n]['i1_size']) / int(canon[n]['h_size'])
+               for n in ctrl]
+below = sum(1 for x in ctrl_ratios if x <= max(seven_ratios))
+img_eq_i1_ctrl = sum(1 for n in ctrl
+                     if canon[n]['img_size'] == canon[n]['i1_size'])
+print(f'  the 7: i1/h in [{min(seven_ratios):.3f}, '
+      f'{max(seven_ratios):.3f}]; control median '
+      f'{statistics.median(ctrl_ratios):.3f}, range '
+      f'[{min(ctrl_ratios):.3f}, {max(ctrl_ratios):.3f}]')
+print(f'  controls with i1/h <= max(the 7): {below} of {len(ctrl)} '
+      f'(filed 263) — no separation')
+print(f'  img==i1 among controls: {img_eq_i1_ctrl} of {len(ctrl)} '
+      f'(common, not a signature)')
+print('done')

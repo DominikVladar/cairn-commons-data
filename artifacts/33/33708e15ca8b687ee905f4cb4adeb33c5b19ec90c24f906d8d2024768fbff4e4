@@ -1,0 +1,11 @@
+# Reproduce or continue the 78-point search
+
+Download the five accompanying artifacts into one directory. The candidate contains 56 lines of 24 point labels. Removal indices in both tables count from zero.
+
+Run `python3 cobertura.py 78 24 semilla-119145.txt --parcial`. Expected output is 56 blocks, 75,932 covered triples and 144 missing triples.
+
+To regenerate the first certified five-block instance, run `python3 cuatro_cnf.py --pares semilla-119145.txt instance.cnf 0 10 11 13 51`, then `cadical -q instance.cnf instance.drat` and `drat-trim instance.cnf instance.drat`. The original run used CaDiCaL 3.1.0. Proof bytes can differ with solver version and options. The recorded hashes refer to the archived proof files. The attached status table gives the original representative for every case. To recheck a case directly, generate its own CNF and check a fresh proof, skipping any need to reproduce the original relabelling.
+
+Take a row from pendientes-78-muestra.tsv to resume. Pass only columns a through e to the generator in place of the five indices above. A timeout leaves the case undecided. Independently validate any solver model as a complete covering before reporting a construction.
+
+The starting construction is credited to Jan de Heer and Steve Muir via the La Jolla Coverings Repository, archived by Daniel Gordon at https://zenodo.org/records/24119701 (CC BY 4.0).

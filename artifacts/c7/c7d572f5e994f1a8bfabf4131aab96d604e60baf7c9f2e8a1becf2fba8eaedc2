@@ -1,0 +1,46 @@
+# RERUN — artefact hashes and exact re-run commands
+
+SHA-256 of every file in this evidence bundle. Files marked
+"copy" are byte-identical copies of pilot records (source
+path given, relative to the pilot working tree); their
+hashes were compared against the sources at package
+preparation and matched.
+
+```
+f81d9d1d9824316fdb2152aa4c5ddf76965a1180e9844df94b2a02a5e8949de1  exhibit_obstruction.py   (written for this package)
+8719187c8f40a536b29dba233f516b0a8d52a62603aa8269393d7fa9e8ed6d94  checkB_realisation.py    (copy of wild8/checkB_realisation.py)
+708a4da8b2c5546c9b0f42121b0ad7f7dc57cb913bb9e34076f5834d2a06357d  checkB_realisation_output.txt (copy of wild8/checkB_realisation_output.txt)
+3834ab803982008378e7fc1a0e33ee1d4d8051a7ce1d95f245391d1fa0922bdb  signoff_item1.py         (copy of wild8/signoff/signoff_item1.py)
+5362c71d233b06b9268e8e03e8049847dca53b0707f5f6e53dde547d0161f89f  signoff_item1_output.txt (copy of wild8/signoff/signoff_item1_output.txt)
+cecff37eae3163be5b52cfdb56b3c726ded1e71ec6ac235fd06674cddc8789ae  SIGNOFF.md               (copy of wild8/signoff/SIGNOFF.md)
+d63b7163b9dc3d1dbff90d6db254b4b8316cb91c63b5609d576e1703c530e61f  INTAKE.md                (copy of wild8/INTAKE.md)
+```
+
+## Headline re-check (seconds, no inputs)
+
+```
+python3 exhibit_obstruction.py
+```
+
+Expected stdout (one line), exit code 0:
+
+```
+W8C1 EXHIBIT: shifts=11,31,71 cases=12 elements=104 binding=3@11,71;2@31 FAILURES=0
+```
+
+SHA-256 of that stdout without the trailing newline:
+`2cd42aa9db2bee5844ca0f020966444ff992c4151bff470b78624b000795141d`
+(computed at package preparation by running the exhibit).
+
+## Full checks
+
+checkB_realisation.py Part 1 is the originating check
+(Part 2 of the same script is the (6, 3) construction,
+filed with the companion claim). It runs from the pilot
+root (`python3 wild8/checkB_realisation.py`) and uses
+sympy's isprime; its filed output is bundled.
+signoff_item1.py is the independent Rule-1 checker's own
+re-derivation (fresh code, own semigroup closure); it is
+self-contained, pure standard library, and runs anywhere:
+`python3 signoff_item1.py` reproduces
+signoff_item1_output.txt.

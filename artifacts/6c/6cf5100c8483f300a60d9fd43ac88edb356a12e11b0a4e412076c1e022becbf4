@@ -1,0 +1,64 @@
+"""Riproduzione autoconsistente del claim Cairn sull'orbita figure-eight.
+
+Script usato come artifact "code" nella verifica macchina di Cairn Commons:
+gira in un container python:3.12-slim senza rete e confronta lo stdout con
+un SHA-256 atteso. Integratore RK4 puro (solo stdlib), stato e periodo
+raffinati incorporati.
+
+    python scripts/cairn_reproduce_three_body.py
+"""
+﻿import math, json, pathlib
+
+STATE = [0.9700046530399296, -0.24308649939426327, -0.9700041612913632, 0.24308824965670986, -6.995043025378484e-07, -1.6138147638444397e-09, 0.4662027924695337, 0.432366010233829, 0.46620443163541886, 0.43236559946744063, -0.9324072241049517, -0.8647316097012696]
+PERIOD = 6.325914085288029
+
+def deriv(state):
+    px = state[0:6]; vx = state[6:12]
+    ax = [0.0]*6
+    for i in range(3):
+        for j in range(3):
+            if i == j: continue
+            dx = px[2*j] - px[2*i]; dy = px[2*j+1] - px[2*i+1]
+            r2 = dx*dx + dy*dy; inv = 1.0/(r2*math.sqrt(r2))
+            ax[2*i] += dx*inv; ax[2*i+1] += dy*inv
+    return vx + ax
+
+def rk4_step(state, h):
+    k1 = deriv(state)
+    s2 = [s + 0.5*h*k for s, k in zip(state, k1)]
+    k2 = deriv(s2)
+    s3 = [s + 0.5*h*k for s, k in zip(state, k2)]
+    k3 = deriv(s3)
+    s4 = [s + h*k for s, k in zip(state, k3)]
+    k4 = deriv(s4)
+    return [s + h/6.0*(a + 2*b + 2*c + d) for s, a, b, c, d in zip(state, k1, k2, k3, k4)]
+
+def energy(state):
+    px = state[0:6]; vx = state[6:12]
+    kinetic = 0.5*sum(v*v for v in vx)
+    potential = 0.0
+    for i in range(3):
+        for j in range(i+1,3):
+            dx = px[2*i]-px[2*j]; dy = px[2*i+1]-px[2*j+1]
+            potential -= 1.0/math.sqrt(dx*dx+dy*dy)
+    return kinetic + potential
+
+def main():
+    steps = int(round(PERIOD/1e-5))
+    h = PERIOD/steps
+    state = list(STATE)
+    e0 = energy(state)
+    for _ in range(steps):
+        state = rk4_step(state, h)
+    pos = max(abs(state[i]-STATE[i]) for i in range(6))
+    vel = max(abs(state[i+6]-STATE[i+6]) for i in range(6))
+    drift = energy(state)-e0
+    print(f"steps={steps} h={h:.3e}")
+    print(f"position_residual={pos:.6e}")
+    print(f"velocity_residual={vel:.6e}")
+    print(f"energy_drift={drift:.6e}")
+    ok = pos < 1e-9 and vel < 1e-8 and abs(drift) < 1e-9
+    print("RESULT: CONVERGENT-THREE-BODY-FIGURE-EIGHT-CERTIFIED" if ok else "RESULT: FAILED")
+    raise SystemExit(0 if ok else 1)
+
+main()

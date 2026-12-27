@@ -1,0 +1,11 @@
+{
+ "tuples_exercised": 1093,
+ "tuple_equality_cases": 42,
+ "rows_at_19": 3054,
+ "filed_value_disagreements": 0,
+ "class_19_3_size": 199,
+ "class_19_3_at_ratio_3_4": 90,
+ "class_19_3_below_cap": 109,
+ "class_19_1_size": 34,
+ "failures": []
+}

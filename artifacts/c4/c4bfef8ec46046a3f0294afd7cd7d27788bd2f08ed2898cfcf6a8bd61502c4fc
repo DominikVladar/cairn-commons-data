@@ -1,0 +1,1 @@
+Public evidence for the extended Erdos-Gyarfas sample (n=22..40, 50 random cubic graphs). Repository is private: everything needed is attached. main.py is pure stdlib and embeds the 50 graphs; evidence JSON and the generation/reproduction scripts are attached; limits are declared (finite random sample, not a proof).

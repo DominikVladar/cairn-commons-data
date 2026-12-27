@@ -1,0 +1,144 @@
+# WILD8 — Rule-1 SIGN-OFF (independent checker; not an author of wild8)
+
+Checker: independent sign-off agent, 2026-12-06. All code written
+fresh in this directory (wild8/signoff/); no wild8 check code was
+imported or re-run — every number below was recomputed by the
+checker's own implementations (own Miller–Rabin primality, own
+Pollard-rho factorisation, own subset-product ratio, own semigroup
+closure, own CSV recomputation).
+
+## Item 1 — (10, k) obstruction at menu shifts: **SIGN-OFF**
+
+Re-derived (signoff_item1.py / signoff_item1_output.txt), with
+the checker's own menu (primes ≡ 3 mod 4 in [11, 83], re-derived
+= the filed menu), own order computations, and own BFS semigroup
+closure in Z/24:
+
+- Only menu shifts with 10 | l−1 are l ∈ {11, 31, 71}; the
+  order-10 classes are {2, 6, 7, 8}, {15, 23, 27, 29},
+  {14, 17, 46, 66} respectively — 12 cases, all enumerated.
+- In every case, no element g of the applicable semigroup
+  (units mod 24, plus 2 only for the single class a = 2 at
+  l = 11, plus 3 never) satisfies 4g ≡ l+1 (mod 24). Hence no
+  (10, k) instance at a menu shift has n ≡ 1 (mod 24), for
+  any k ≥ 1 and any exponent pattern (the semigroup contains
+  every achievable K_l mod 24, so the avoidance is a sound
+  impossibility at this scope).
+- The prime-3 step verified class by class: no order-10 class
+  at any of the three shifts equals 3 (ord_l(3) = 5, 30, 35 —
+  never 10), so the prime 3 can never be a K_l factor in an
+  order-10 class. Cross-check by the mod-6 structure of the
+  target congruence: l = 11 needs 3 | g (impossible: no
+  semigroup element is divisible by 3); l = 71 needs 6 | g
+  (impossible: neither 2 nor 3 is available — ord_71(2) =
+  ord_71(3) = 35); l = 31 needs g ≡ 2 (mod 6), i.e. an even
+  non-multiple-of-3 (impossible: ord_31(2) = 5, so prime 2 is
+  also absent from every order-10 class at 31 and every
+  semigroup element is a unit). Precision note, not a gap:
+  the intake's headline names the prime-3 exclusion, which is
+  the binding step at l = 11 and l = 71; at l = 31 the binding
+  exclusion is the prime 2. checkB's semigroup enumeration
+  handles all three correctly, and the conclusion is unchanged.
+- Edge cases audited: a K_l factor equal to l is impossible
+  (l | K_l ⇒ l | n, against n prime > l, and the pattern
+  definition needs nonzero residues); k = 0 would give
+  n = 4 − l < 0. The over-approximation direction is sound
+  (real K_l residues form a subset of each semigroup).
+
+## Item 2 — (6, 3) realisation (and (2, 3)): **SIGN-OFF**
+
+Recomputed (signoff_item2.py / signoff_item2_output.txt):
+
+- All six claimed (6,3) instances and all three claimed (2,3)
+  instances verified directly from the definitions: n prime
+  (deterministic Miller–Rabin), n ≡ 1 (mod 24), K_l = (n+l)/4
+  factorises exactly as claimed, every K_l factor prime and
+  ≡ a (mod l), ord_l(a) = 6 (resp. 2, with a = l−1), (n/l) = −1,
+  and the pattern ratio recomputed from the subset-product
+  definition is exactly 15/16 (resp. 1/2) with d = 6 (resp. 2),
+  k = 3 in every case.
+- Headline instance: n = 21,587,017, l = 19, a = 12,
+  K_19 = 31 · 107 · 1627 = 5,396,759, ratio exactly 15/16.
+  K_7 = (n+7)/4 = 5,396,756 = 2² · 1,349,189 (1,349,189 prime,
+  checker's own factorisation); distinct prime factors {2,
+  1,349,189} have residues {2, 2} mod 7 ⊂ {1, 2, 4}: **all-QR in
+  the filed sense — confirmed**. (n/7) = +1 — confirmed
+  (n ≡ 4 mod 7). It is the ONLY all-QR instance of the nine;
+  the other (6,3) instances split 2 / 3 on (n/7) = +1 / −1 and
+  are not all-QR; all three (2,3) instances have (n/7) = −1 and
+  are not all-QR — exactly as checkB2 filed.
+- Count: the checker's own construction search over the same
+  filed box (shifts l ∈ {19, 31, 43, 67, 79} with 6 | l−1,
+  order-6 classes, first 26 primes per class, triples in lex
+  order, first hit per (l, a) class; for (2,3): all 11 menu
+  shifts, a = l−1, first 24 primes per class) found **exactly
+  the same six (6,3) and three (2,3) instances**, smallest
+  (6,3) = 21,587,017. The count "six" is a statement about
+  that construction box (first hit per class), and at that
+  scope it is exact.
+- Scope caveat (carried from the intake, confirmed as the
+  honest boundary): this prime's *detector exceptionality* was
+  not measured by checkB/B2 and was not measured here either
+  (n lies beyond the B5 range). The "(N7+-REMAIN)-population
+  prime" label is signed off in the intake's own sense —
+  all-QR (filed definition) with (n/7) = +1, carrying the
+  (6,3) pattern — not as a measured exceptional-population
+  membership.
+
+## Item 3 — the 7-prime hard core (checkC / checkC2): **SIGN-OFF**
+
+Recomputed (signoff_item3.py / signoff_item3_output.txt) from
+the filed data (cycle1037/divobl/sweep_rows.csv,
+canonical_rows.csv; wild6/data/b5_data_reached.csv):
+
+- Population layer independently verified: all three files
+  carry the identical 14,375-prime set, and the checker's own
+  sieve confirms it is exactly the primes ≡ 1 (mod 24) up to
+  1,521,937. Exceptional flags agree between the sweep and
+  canonical files on every row: 3,054 exceptional / 11,321 not.
+- (C1) From the filed per-shift obl1/obl2 flags: 3,047
+  exceptional primes are obligation-satisfiable at ≥ 1 of the
+  15 shifts ≤ 59; exactly 7 at none — and the nowhere set is
+  exactly {2521, 21841, 436801, 496609, 695689, 944329,
+  1430641}. The full failure-count distribution (3..15, mode
+  9–10, 7 primes at 15/15) reproduces digit for digit.
+- (C2) Pairwise dependence recomputed over all 105 shift
+  pairs: joint/marginal-product ratio min 0.875, median
+  0.998, max 1.392 on exceptional primes (control population:
+  0.840 / 0.997 / 1.632) — the filed near-independence
+  measurement stands (pairwise scope, as filed; higher-order
+  dependence untested there and here).
+- (C3) All-QR recomputed from the filed K_7-factor definition
+  with the checker's own factorisation: 3,481 total, 1,445
+  exceptional — the filed counts. Of the 1,445, exactly 1,438
+  are obligation-satisfiable at some shift ≤ 59, and the 7
+  uncovered ones are exactly the nowhere-satisfiable set:
+  the two 7-element sets coincide, as filed.
+- (checkC2) Canonical diagnostics recomputed: the 7's i1/h
+  ratios are 0.250–0.600; 263 of the 1,438 covered all-QR
+  exceptional controls sit at or below the 7's maximum — no
+  separating signature, as filed. Sharpening: img_size =
+  i1_size holds not only for the 7 but for all 1,438 controls
+  (the two filed columns coincide on this population), so
+  that diagnostic carries no separating information at all.
+- Scope: taken as filed data, NOT recomputed — the obl1/obl2
+  flags themselves (Cycle 1037's divisor-image obligation
+  test) and the B5 detector origin of the exceptional flag.
+  Everything derived from those flags, plus the population
+  and all-QR layers, was recomputed here. The "hard core"
+  statement is signed off at its filed scope: C59 (shifts
+  ≤ 59) and the filed population (primes ≤ 1,521,937).
+
+## Summary
+
+| Item | Verdict |
+|---|---|
+| 1. (10, k) obstruction, all menu shifts, all k | SIGN-OFF |
+| 2. (6, 3) realised (six instances; smallest 21,587,017 all-QR, (n/7) = +1); (2, 3) pattern-only | SIGN-OFF (scope caveat on unmeasured exceptionality, above) |
+| 3. 7-prime hard core; pairwise near-independence; no separating signature | SIGN-OFF (scope: filed obl flags taken as data, above) |
+
+No disagreements found. Two precision notes (item 1: the
+binding excluded prime at l = 31 is 2, not 3; item 3:
+img_size = i1_size on the whole control population) sharpen
+the filed statements without changing any conclusion.
+

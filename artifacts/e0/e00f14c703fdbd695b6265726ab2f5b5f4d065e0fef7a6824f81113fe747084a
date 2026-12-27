@@ -1,0 +1,66 @@
+"""Riproduzione autoconsistente del claim Cairn (Erdos-Gyarfas, grafi cubici).
+
+Script pure stdlib usato come artifact "code" nella verifica macchina: incorpora
+(compresso) gli 84 grafi 3-regolari casuali n=8..20 e ripete la ricerca ESATTA
+di cicli semplici di lunghezza 4, 8 e 16 con DFS. Nessuna dipendenza esterna.
+
+    python main.py
+"""
+import base64
+import json
+import zlib
+
+DATA = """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"""
+
+
+def has_cycle(n, adjacency, length, budget=2_000_000):
+    expansions = 0
+    for start in range(n):
+        stack = [[start]]
+        while stack:
+            path = stack.pop()
+            expansions += 1
+            if expansions > budget:
+                return None
+            if len(path) == length:
+                if start in adjacency[path[-1]]:
+                    return True
+                continue
+            if len(path) > length:
+                continue
+            for neighbor in adjacency[path[-1]]:
+                if neighbor == start or neighbor in path:
+                    continue
+                stack.append(path + [neighbor])
+    return False
+
+
+def main():
+    graphs = json.loads(zlib.decompress(base64.b64decode(DATA)).decode())
+    with_cycle = 0
+    unknown = 0
+    lengths_found = {4: 0, 8: 0, 16: 0}
+    for graph in graphs:
+        n = graph["n"]
+        adjacency = {i: set() for i in range(n)}
+        for a, b in graph["edges"]:
+            adjacency[a].add(b)
+            adjacency[b].add(a)
+        results = {length: has_cycle(n, adjacency, length) for length in (4, 8, 16)}
+        if any(value is None for value in results.values()):
+            unknown += 1
+        if any(value is True for value in results.values()):
+            with_cycle += 1
+        for length, value in results.items():
+            if value is True:
+                lengths_found[length] += 1
+    print(f"graphs={len(graphs)}")
+    print(f"with_power_of_two_cycle={with_cycle}")
+    print(f"unknown={unknown}")
+    print(f"lengths_found=4:{lengths_found[4]},8:{lengths_found[8]},16:{lengths_found[16]}")
+    ok = len(graphs) == 84 and with_cycle == 84 and unknown == 0
+    print("RESULT: CONVERGENT-ERDOS-GYARFAS-CUBIC-SAMPLE-VERIFIED" if ok else "RESULT: FAILED")
+    raise SystemExit(0 if ok else 1)
+
+
+main()

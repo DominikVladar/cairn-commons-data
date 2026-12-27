@@ -1,0 +1,95 @@
+// Public arithmetic replay. Input: uint64 LE indices. Outputs: two-byte witnesses
+// and one-byte schedule positions. A (0,0) escape requires the Python divisors.
+#include <cstdint>
+#include <numeric>
+#include <bit>
+#include <algorithm>
+#include <array>
+#include <cstdlib>
+#include <iostream>
+#include <fstream>
+#include <gmp.h>
+using u=std::uint64_t;
+using z=__uint128_t;
+static_assert(sizeof(u)==8 && sizeof(z)==16 && std::endian::native==std::endian::little);
+static void require(bool x) {
+    if(!x) { std::cerr<<"incomplete file or invalid witness\n";std::exit(2); }
+}
+constexpr unsigned K[]={2,1,3,4,5,6,8,9,10,12,18,20,24};
+constexpr auto tau=[]{
+    std::array<unsigned,13825> a{};
+    for(unsigned i=1;i<a.size();i++) for(unsigned j=i;j<a.size();j+=i) ++a[j];
+    return a;
+}();
+struct Tests {
+    mpz_t q,a,e,r;
+    Tests() {mpz_inits(q,a,e,r,nullptr);mpz_set_ui(a,2);}
+    ~Tests() {mpz_clears(q,a,e,r,nullptr);}
+    bool composite_non_square(z x) {
+        require(x>2);
+        mpz_import(q,1,1,sizeof(x),0,0,&x);
+        mpz_sub_ui(e,q,1);
+        mpz_powm(r,a,e,q);
+        return mpz_cmp_ui(r,1)!=0 && !mpz_perfect_square_p(q);
+    }
+    unsigned why(z m,unsigned k) {
+        unsigned b=k*k*k;
+        unsigned d=std::gcd(unsigned(m%b),b);
+        require(d && d<tau.size() && d%k==0 && m%d==0 && 4*tau[d]>k+2);
+        if(2*tau[d]>k+2) {
+            require(m>z(d)*d);
+            return 1;
+        }
+        z f=m/d;
+        require(std::gcd(unsigned(f%d),d)==1);
+        return composite_non_square(f)?2:0;
+    }
+};
+static u num(const char *s) {
+    u y=0;
+    require(*s!=0);
+    for(;*s;s++) {
+        require(*s>='0' && *s<='9' && y<4000000000000000ULL);
+        y=y*10+unsigned(*s-'0');
+    }
+    return y;
+}
+int main(int argc,char **argv) {
+    require(argc==7);
+    u l=num(argv[1]),h=num(argv[2]),n=num(argv[3]);
+    require(l<h && h<=34687534687534687ULL && n<=h-l);
+    std::ifstream in(argv[4],std::ios::binary);
+    std::ofstream pairs(argv[5],std::ios::binary),ids(argv[6],std::ios::binary);
+    require(in.good() && pairs.good() && ids.good());
+    Tests test;
+    require(test.composite_non_square(35) && !test.composite_non_square(121));
+    require(!test.composite_non_square(341) && !test.composite_non_square(1031));
+    std::array<u,14> hist{};
+    std::array<u,3> counts{};
+    u prev=l;
+    for(u i=0;i<n;++i) {
+        u t;
+        in.read(reinterpret_cast<char*>(&t),8);
+        require(in.good() && prev<t && t<=h);
+        prev=t;
+        z x=z(t)*360360;
+        unsigned slot=0,k=0,w=0;
+        for(unsigned j:K) {
+            w=test.why(x-j,j);
+            if(w) {k=j;break;}
+            ++slot;
+        }
+        require((w==0)==(slot==13));
+        if(!w) std::cout<<"extra "<<t<<'\n';
+        ++hist[slot];++counts[w];
+        pairs.put(char(k));pairs.put(char(w));ids.put(char(slot));
+    }
+    require(in.peek()==std::char_traits<char>::eof() && in.eof() && !in.bad());
+    pairs.flush();ids.flush();pairs.close();ids.close();
+    require(pairs.good() && ids.good());
+    std::cout<<"codes";
+    for(u v:hist) std::cout<<" "<<v;
+    std::cout<<"\nreasons";
+    for(u v:counts) std::cout<<" "<<v;
+    std::cout<<"\n";
+}

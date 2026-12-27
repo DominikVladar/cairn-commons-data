@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+# Single-exhibit reproduction check for the Cairn claim
+# (OGF-PM2-19H3) / (OGF-PM2-19H1) — the (19, |H_0| = 3)
+# identity 3R = 4^k + 2 * 4^{z_f}, its cap 3/4 with the
+# equality characterisation, and the (19, {1}) constant
+# ratio 1/2.
+#
+# Provenance: this exhibit is Part A of the pilot's filed
+# corroboration script cycle1030/h3check/h3_check.py,
+# extracted unchanged in substance (same enumeration, same
+# assertions), together with the discrete-log-table
+# construction from that script's Part B preamble. It is
+# SELF-CONTAINED: it reads no file and writes no file, so
+# it can be executed alone by a reproduction runner.
+#
+# What it does, in exact integer / Fraction arithmetic
+# (no float is constructed anywhere):
+#   (1) constructs the discrete log table base 2 mod 19 by
+#       repeated multiplication, asserts 2 is a primitive
+#       root mod 19 and that the order-3 subgroup
+#       {1, 7, 11} has log set {0, 6, 12} = 6 * Z/18;
+#   (2) exercises the identity 3R = 4^k + 2 * 4^{z_f}, the
+#       cap ratio <= 3/4, and the equality characterisation
+#       (equality iff m_red = 1 and z_f = k - 1) on ALL
+#       1,093 ordered tuples (f_i in Z/3) of lengths 0..6,
+#       subset-sum counts by direct enumeration; the
+#       m_red = 3 tuples are checked to be exactly the
+#       all-zero tuples, each at ratio exactly 1/2 (the
+#       reduced form of the (19, {1}) constant ratio).
+#
+# Output: exactly one line on stdout.
+# Exit code: 0 iff every assertion holds.
+
+from fractions import Fraction
+from math import gcd
+from itertools import product as cart
+
+fails = []
+
+
+def check(cond, msg):
+    if not cond:
+        fails.append(msg)
+
+
+def subset_counts_mod(f, mod):
+    d = [0] * mod
+    k = len(f)
+    for mask in range(1 << k):
+        s = 0
+        for i in range(k):
+            if (mask >> i) & 1:
+                s = (s + f[i]) % mod
+        d[s] += 1
+    return d
+
+
+# (1) Log table base 2 mod 19, by repeated multiplication.
+logtab = {}
+v = 1
+for e in range(18):
+    logtab[v] = e
+    v = (v * 2) % 19
+check(len(logtab) == 18, "base 2 not primitive mod 19")
+check(logtab[1] == 0 and logtab[7] == 6 and logtab[11] == 12,
+      "order-3 subgroup log values wrong")
+logtab_ok = 1 if not fails else 0
+
+# (2) Tuple-level exercise of the identity, cap, and
+# equality characterisation.
+tuple_count = 0
+tuple_eq_cases = 0
+for k in range(0, 7):
+    for f in cart(range(3), repeat=k):
+        tuple_count += 1
+        d = subset_counts_mod(f, 3)
+        R = sum(x * x for x in d)
+        z = sum(1 for x in f if x == 0)
+        check(3 * R == 4 ** k + 2 * 4 ** z,
+              "tuple identity fail f=%s" % (f,))
+        g = 3
+        for x in f:
+            g = gcd(g, x)
+        m_red = g
+        ratio = Fraction(3 * R, 2 * m_red * 4 ** k)
+        check(ratio <= Fraction(3, 4),
+              "tuple cap fail f=%s" % (f,))
+        is_eq = (ratio == Fraction(3, 4))
+        char = (m_red == 1 and z == k - 1)
+        check(is_eq == char,
+              "tuple equality char fail f=%s" % (f,))
+        if is_eq:
+            tuple_eq_cases += 1
+        if m_red == 3:
+            check(all(x == 0 for x in f),
+                  "m_red=3 with nonzero entry f=%s" % (f,))
+            check(ratio == Fraction(1, 2),
+                  "m_red=3 ratio fail f=%s" % (f,))
+
+check(tuple_count == 1093,
+      "tuple count %d != 1093" % tuple_count)
+
+print("H3 EXHIBIT: tuples=%d equality_cases=%d logtab_ok=%d FAILURES=%d"
+      % (tuple_count, tuple_eq_cases, logtab_ok, len(fails)))
+raise SystemExit(0 if not fails else 1)

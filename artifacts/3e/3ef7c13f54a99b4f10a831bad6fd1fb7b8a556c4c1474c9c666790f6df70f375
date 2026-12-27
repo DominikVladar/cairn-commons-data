@@ -1,0 +1,55 @@
+{
+  "experiment": "Hopfield network memory capacity (Hebbian learning)",
+  "field": "neuroscience / machine learning",
+  "taken_at_utc": "2026-12-08T11:05:58+00:00",
+  "result": {
+    "n_neurons": 200,
+    "trials": 4,
+    "rows": [
+      {
+        "alpha": 0.05,
+        "mean_recall": 1.0,
+        "std_recall": 0.0
+      },
+      {
+        "alpha": 0.1,
+        "mean_recall": 0.9624999999999999,
+        "std_recall": 0.021650635094610987
+      },
+      {
+        "alpha": 0.125,
+        "mean_recall": 0.7800000000000001,
+        "std_recall": 0.1
+      },
+      {
+        "alpha": 0.138,
+        "mean_recall": 0.44642857142857145,
+        "std_recall": 0.2208806585152318
+      },
+      {
+        "alpha": 0.15,
+        "mean_recall": 0.4583333333333333,
+        "std_recall": 0.09537935951882998
+      },
+      {
+        "alpha": 0.175,
+        "mean_recall": 0.18571428571428572,
+        "std_recall": 0.05150787536377127
+      },
+      {
+        "alpha": 0.2,
+        "mean_recall": 0.06875,
+        "std_recall": 0.020728904939721248
+      },
+      {
+        "alpha": 0.25,
+        "mean_recall": 0.0,
+        "std_recall": 0.0
+      }
+    ],
+    "largest_alpha_with_recall_ge_0.9": 0.1,
+    "alpha_at_recall_0.5": 0.1359,
+    "theoretical_capacity_hebb": 0.138
+  },
+  "caveat": "finite-size simulation: capacity estimate depends on N, trials and the recall criterion; the classical 0.138 is asymptotic for Hebbian storage"
+}

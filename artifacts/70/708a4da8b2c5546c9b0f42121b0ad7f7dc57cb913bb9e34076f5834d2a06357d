@@ -1,0 +1,43 @@
+== Part 1: (10, k) obstruction at menu shifts, exact ==
+  l=11: ord_l(2)=10, ord_l(3)=5, order-10 classes a=[2, 6, 7, 8]
+    a= 2: generators [1, 2, 5, 7, 11, 13, 17, 19, 23], semigroup size 16, no element gives n = 1 (mod 24)  OK
+    a= 6: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+    a= 7: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+    a= 8: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+  l=31: ord_l(2)=5, ord_l(3)=30, order-10 classes a=[15, 23, 27, 29]
+    a=15: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+    a=23: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+    a=27: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+    a=29: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+  l=71: ord_l(2)=35, ord_l(3)=35, order-10 classes a=[14, 17, 46, 66]
+    a=14: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+    a=17: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+    a=46: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+    a=66: generators [1, 5, 7, 11, 13, 17, 19, 23], semigroup size 8, no element gives n = 1 (mod 24)  OK
+  => (10, k) for ANY k>=1, any exponent pattern: no instance
+     at a menu shift with n = 1 (mod 24). OBSTRUCTED.
+
+== Part 2a: (6, 3) construction ==
+  (6,3) realised: n=21587017 (>10^6: True), l=19, a=12, K_l factors (31, 107, 1627), ratio 15/16 verified
+  (6,3) realised: n=23310769 (>10^6: True), l=43, a=7, K_l factors (7, 179, 4651), ratio 15/16 verified
+  (6,3) realised: n=56053033 (>10^6: True), l=43, a=37, K_l factors (37, 467, 811), ratio 15/16 verified
+  (6,3) realised: n=83261473 (>10^6: True), l=19, a=8, K_l factors (103, 179, 1129), ratio 15/16 verified
+  (6,3) realised: n=537660457 (>10^6: True), l=67, a=30, K_l factors (97, 499, 2777), ratio 15/16 verified
+  (6,3) realised: n=849749137 (>10^6: True), l=67, a=38, K_l factors (239, 373, 2383), ratio 15/16 verified
+
+== Part 2b: (2, 3) construction ==
+  (2,3) realised: n=6338377 (>10^6: True), l=19, K_l factors (37, 113, 379), ratio 1/2 verified
+  (2,3) realised: n=690113833 (>10^6: True), l=43, K_l factors (257, 601, 1117), ratio 1/2 verified
+  (2,3) realised: n=16512889609 (>10^6: True), l=67, K_l factors (401, 937, 10987), ratio 1/2 verified
+
+== all-QR status of the constructed instances ==
+  n=21587017: (n/7)=1, QR at all menu primes: False, (N7+) case: True
+  n=23310769: (n/7)=-1, QR at all menu primes: False, (N7+) case: False
+  n=56053033: (n/7)=1, QR at all menu primes: False, (N7+) case: True
+  n=83261473: (n/7)=1, QR at all menu primes: False, (N7+) case: True
+  n=537660457: (n/7)=-1, QR at all menu primes: False, (N7+) case: False
+  n=849749137: (n/7)=-1, QR at all menu primes: False, (N7+) case: False
+  n=6338377: (n/7)=-1, QR at all menu primes: False
+  n=690113833: (n/7)=-1, QR at all menu primes: False
+  n=16512889609: (n/7)=-1, QR at all menu primes: False
+done

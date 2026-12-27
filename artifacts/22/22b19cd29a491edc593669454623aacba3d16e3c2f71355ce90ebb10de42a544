@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Exhibit for Cairn claim R4C — the mod-7 shadow (wild7 check 1).
+
+Self-contained (pure stdlib, reads no file, writes no file).
+
+Population: the filed B5 population of wild6 — the primes
+n = 1 (mod 24) with n <= 1,521,937 (14,375 primes), each with
+its filed exceptionality flag (exceptional :=
+best_ratio >= 1 in wild6/data/b5_data_reached.csv).
+
+Why the data is embedded: exceptionality is the output of
+the pilot's B5 detector run, not a closed-form predicate, so
+it cannot be recomputed from scratch inside an exhibit of
+this size; it is taken as filed data, exactly as in the
+pilot's own check and in the programme's C-108 filing. The
+population itself IS recomputed here from scratch (sieve),
+and the exhibit asserts it has exactly 14,375 primes with
+largest element 1,521,937; at preparation this sieve was
+verified to reproduce the CSV's n column exactly, in order
+(CSV SHA-256
+a3419ca195e9cef25f1cf084dcd0941f39890f49c777a0d1e854670672306811).
+The exceptionality flags are embedded below as a bitmask
+over the sieved population in increasing order (bit i, MSB
+first, = flag of the i-th prime), zlib-compressed and
+base85-encoded (1,453 compressed bytes).
+
+The check itself (wild7/check1_legendre_shadows.py) is then
+pure exact recomputation: for each l in {7, 11, 19, 23, 31,
+43}, count exceptional primes among (n/l) = -1 and among
+(n/l) = +1 (Legendre by Euler's criterion, as filed).
+Output is byte-identical to the filed check1_output.txt.
+"""
+import base64
+import sys
+import zlib
+
+BOUND = 1521937
+SHIFTS = (7, 11, 19, 23, 31, 43)
+
+_FLAGS_B85 = (
+    "c-j?|&rcl57016-Q$4Qv0jX&kG9gw}JswXQ#74cyiP#*X*W+f>W?5_S5(!0n7%UFNr;W9T9CCQw4D5h5QA2)+buI&9"
+    "S0tzWQk3H`=3q;!h)BLfxj2#!Ip$AD@1;(!s^0s)&-dFt4(1;w@2qy^T^fD*X0!E5Y@D{zDrMGth15QJOYo)?<h=1N"
+    "Q<Vj@MqT^63-=TFowU8+%$HQO1cxv04*pW1R8svQ_byIFE88>OyFI>YO?nGQe3gg$^#z?cm~*<JH1`D0>e=~6lV(Ho"
+    "kl@&TYF*uXX*=rn?`_)MvC-o&{-Mu;=NvoGzK{E}5w_D2R*l*rxT#Dm@xSeRv~8$%hfu3-(BX&Pl6W3%)!~rsS@!??"
+    "?Sb(mAsESbb?>05fPnH3&>xE<tITC&KWln#n-^?l+YU9nX+_CR9WT|vIYL!B&q$lm<jz_7>`Q7QqyE*@8mjfs@#`ne"
+    "-gmaK*AB3eNu#gl$ahd4d{@s=t&jSHli6BV0&+^S>G{Cw42>n&9nR|K;k=)X&@o|d|8|)aWqSJVqMbMP3`dWVOQE3n"
+    "f(TDX{RoFZjqF*Z_I>tIN3DFjLDW6}8dv&M4G=7BeK9|=pDQ-_*|lwI)$K^B(yE2?u2x2GUVdC^{9#$ERO`7iOKf$F"
+    "sMwEBS2SI1SZQ2TYC`7n&$h1E9}0l2#)m&Yw{x(o$KWILty~9gtW!2BY5vK9{Cb98K#qDYsAxBO2labE#=csA|1c_A"
+    "vG@<k2urKCe7~wH9q_ydU|g5q)Dm*6`M$l80fuCC+2F{>vXG0gxw7k>9mKZ?RQbTN(eMdv(cKT*rRt1aHIDDb{eAj@"
+    "GXDC#Nh%~p>L;+!GCnW$%b_KK5)5>4^3ZY39$Vuq1L+&2vO8*Iu7LwYGHP9WAK@P;2Cj=cZmEO)z9?!)SJ<sFuz_y<"
+    "**;4~RU{>dtlxvg`S;=Du+`QToCj9!;HaVco22-1Am~D~A*0GmBb6LlSlWKl=aL0i3XbvAJY<XRNl=<-{N0YHMvJWq"
+    "jHc63-beJSR2@P|?3sfWP-s})kvt=qbpb@eiH)vbrv)Brc?E4!Azg@s#Y9tHj^X#J9vV8xvaqsf4WO_YpfdVRlhgI)"
+    "Yrc}zMd@M9)oJjcqNK`5kVd83p2h<nrd4cBXnGDTs&HnEhwInP;tlm&DEU*3hKRBk^IvHtuOH=6Mo2q^oQsm)#+{*G"
+    "v_<uB_m_qGIpyM0z7cGTxsx@_hW1BeU$TD0+&#BH7O~KN!uIopkfwTHmQJ*#vu>*JPhGC4L99XZO=~iRv1<pQB^zh0"
+    "l(a>nIj;{2>+EteYGWLl!LA5J$A&{uAp2X^z0_hWjGtMZUD6a}x+D|C?BXV<0iIF=49Mh?eYxJ_C(%PStVqrMi*mP!"
+    "idc0@ws|PA3(%t7F5p683U}xfV!>Nk(M2BRc|exOZhxh`46S7v5@g(Jb-Yy&vl_8FPz~F((`vcQCZSp3esqM^h{a3s"
+    "ue3kWW4ssDSDM6Nls<c~u5Oam+ft9I_%(obzLAht@1wN0tvaXNKp`$rYSneUXI~xn244{dVWX1^W4qkU2@S|j7n+7?"
+    "D>J&MZbi`uYQ~2&;V$>4AjTvAUa>1&Q*qIRSHZIRUlm^nQPQRp6IHg!*dk58x59Q(aLdN=ZYae#z??4sQE_%s_%roj"
+    "gqqR%0QcVln)cVa6r1*Tqc5aVB0eDnstWe5IZ<nj12e43N1WSAX;wOg%}k)AQ7J<<2W074?ZljGG<Vz=7($krj$@HG"
+    "+AeRmr5t+Y0AXQeQstGtSLgQd(okzh6{&V6s<DX8lL2Qkg<I8zw9^zTvz!|mA~V8Vxs_8ft(4M%EFW6q>c1*n(kI0T"
+    "`Z35y?`=^0f5z2==K"
+)
+
+
+def population(bound):
+    is_c = bytearray(bound + 1)
+    pop = []
+    for i in range(2, bound + 1):
+        if not is_c[i]:
+            if i % 24 == 1:
+                pop.append(i)
+            if i * i <= bound:
+                for j in range(i * i, bound + 1, i):
+                    is_c[j] = 1
+    return pop
+
+
+def leg(a, p):
+    a %= p
+    if a == 0:
+        return 0
+    return 1 if pow(a, (p - 1) // 2, p) == 1 else -1
+
+
+def main():
+    pop = population(BOUND)
+    bits = zlib.decompress(base64.b85decode(_FLAGS_B85))
+    if len(pop) != 14375 or pop[-1] != BOUND or len(bits) != (len(pop) + 7) // 8:
+        print("R4C EXHIBIT: POPULATION/DATA MISMATCH")
+        sys.exit(1)
+    exc = [n for i, n in enumerate(pop)
+           if bits[i // 8] >> (7 - i % 8) & 1]
+    if len(exc) != 3054:
+        print("R4C EXHIBIT: EXCEPTIONAL COUNT MISMATCH")
+        sys.exit(1)
+    exc_set = set(exc)
+    print(f"population {len(pop)}  exceptional {len(exc)}")
+    for l in SHIFTS:
+        neg = [n for n in pop if leg(n, l) == -1]
+        pos = [n for n in pop if leg(n, l) == 1]
+        en = sum(1 for n in exc if leg(n, l) == -1)
+        ep = sum(1 for n in exc_set if leg(n, l) == 1)
+        print(f"l={l:3d}  (n/l)=-1: {len(neg):6d} primes, {en:5d} exceptional | "
+              f"(n/l)=+1: {len(pos):6d} primes, {ep:5d} exceptional")
+
+
+if __name__ == "__main__":
+    main()

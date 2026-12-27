@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""wild8 premise check B — (T2) open item (ii): realisability of the
+genuinely new menu sub-1 shapes (6, k>=3) and (10, k>=8).
+
+Part 1 (exact finite verification): the (10, k>=8) shapes are
+OBSTRUCTED at every menu shift for n = 1 (mod 24). Menu shifts
+l = 3 (mod 4) with 10 | l-1 are l in {11, 31, 71}. A (10, k) instance
+needs K_l = (n+l)/4 with >= 8 distinct prime factors, all in one
+residue class a (mod l) with ord_l(a) = 10. Every prime factor
+q != 2, 3 is a unit mod 24; q = 3 can occur only if a = 3 (as a
+residue mod l) and q = 2 only if a = 2. So K_l mod 24 lies in the
+multiplicative semigroup generated mod 24 by the units, plus 2
+and/or 3 when available. The check enumerates, for every (l, a),
+that semigroup and verifies (4g - l) mod 24 != 1 for every element
+g: no (10, k) instance at a menu shift can have n = 1 (mod 24),
+for ANY k and ANY exponent pattern. (Over-approximation: the
+semigroup contains every achievable K_l mod 24, so avoidance is a
+sound impossibility at this scope.)
+
+Part 2 (construction): (6, 3) and (2, 3) instances beyond the filed
+tabulation bound (primes <= 10^6). Directed construction: choose
+distinct primes q_i in the required class a (mod l), K = prod q_i,
+n = 4K - l; test n prime, n = 1 (mod 24), (n/l) = -1; verify the
+pattern ratio from the definition (the cycle3535 implementation,
+re-typed) equals the (T1) value (15/16 for (6,3), 1/2 for (2,3)).
+
+Run from the pilot root: python3 wild8/checkB_realisation.py
+"""
+from collections import Counter
+from fractions import Fraction
+from math import comb
+
+from sympy import isprime
+
+MENU = [11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83]
+UNITS24 = [1, 5, 7, 11, 13, 17, 19, 23]
+
+
+def ord_mod(a, l):
+    v, x = 1, a % l
+    while x != 1:
+        x = (x * a) % l
+        v += 1
+    return v
+
+
+def legendre(n, l):
+    v = pow(n % l, (l - 1) // 2, l)
+    return -1 if v == l - 1 else v
+
+
+def factor(n):
+    out = {}
+    d = 2
+    while d * d <= n:
+        while n % d == 0:
+            out[d] = out.get(d, 0) + 1
+            n //= d
+        d += 1 if d == 2 else 2
+    if n > 1:
+        out[n] = out.get(n, 0) + 1
+    return out
+
+
+def ratio_from_definition(n, p):
+    """Filed framework pattern ratio at shift p (cycle3535 form)."""
+    fac = factor((n + p) // 4)
+    res = [q % p for q in fac]
+    assert all(r != 0 for r in res)
+    k = len(res)
+    cnt = Counter()
+    for mask in range(1 << k):
+        prod = 1
+        for i in range(k):
+            if mask >> i & 1:
+                prod = (prod * res[i]) % p
+        cnt[prod] += 1
+    R = sum(c * c for c in cnt.values())
+    H = {1}
+    changed = True
+    while changed:
+        changed = False
+        for h in list(H):
+            for r in res:
+                v = (h * r) % p
+                if v not in H:
+                    H.add(v)
+                    changed = True
+    m = (p - 1) // len(H)
+    return Fraction((p - 1) * R, 2 * m * 4 ** k), (p - 1) // m, k
+
+
+def primes_in_class(a, l, count, cap=100000):
+    out = []
+    q = 2
+    while len(out) < count and q <= cap:
+        if isprime(q) and q % l == a:
+            out.append(q)
+        q += 1 if q == 2 else 2
+    return out
+
+
+print('== Part 1: (10, k) obstruction at menu shifts, exact ==')
+for l in [11, 31, 71]:
+    assert l in MENU and (l - 1) % 10 == 0
+    o2, o3 = ord_mod(2, l), ord_mod(3, l)
+    a_list = [a for a in range(1, l) if ord_mod(a, l) == 10]
+    print(f'  l={l}: ord_l(2)={o2}, ord_l(3)={o3}, '
+          f'order-10 classes a={a_list}')
+    assert o3 != 10  # the prime 3 is never in an order-10 class here
+    for a in a_list:
+        gens = list(UNITS24)
+        if a == 2 % l:
+            gens.append(2)   # prime 2 available in this class
+        if a == 3 % l:
+            gens.append(3)   # (never happens given ord check above)
+        closure = set(gens)
+        changed = True
+        while changed:
+            changed = False
+            for g in list(closure):
+                for h in gens:
+                    v = (g * h) % 24
+                    if v not in closure:
+                        closure.add(v)
+                        changed = True
+        bad = [g for g in closure if (4 * g - l) % 24 == 1]
+        assert not bad, (l, a, bad)
+        print(f'    a={a:2d}: generators {sorted(set(gens))}, '
+              f'semigroup size {len(closure)}, '
+              f'no element gives n = 1 (mod 24)  OK')
+print('  => (10, k) for ANY k>=1, any exponent pattern: no instance')
+print('     at a menu shift with n = 1 (mod 24). OBSTRUCTED.')
+
+print('\n== Part 2a: (6, 3) construction ==')
+found63 = []
+for l in [19, 31, 43, 67, 79]:
+    if (l - 1) % 6 != 0:
+        continue
+    for a in [x for x in range(1, l) if ord_mod(x, l) == 6]:
+        qs = primes_in_class(a, l, 26)
+        done = False
+        for i in range(len(qs)):
+            for j in range(i + 1, len(qs)):
+                for m_ in range(j + 1, len(qs)):
+                    K = qs[i] * qs[j] * qs[m_]
+                    n = 4 * K - l
+                    if n % 24 != 1 or not isprime(n):
+                        continue
+                    assert legendre(n, l) == -1
+                    ratio, d, k = ratio_from_definition(n, l)
+                    assert ratio == Fraction(15, 16) and d == 6 and k == 3
+                    found63.append((n, l, a, (qs[i], qs[j], qs[m_])))
+                    done = True
+                    break
+                if done:
+                    break
+            if done:
+                break
+for n, l, a, qs in sorted(found63):
+    print(f'  (6,3) realised: n={n} (>10^6: {n > 10**6}), l={l}, '
+          f'a={a}, K_l factors {qs}, ratio 15/16 verified')
+if not found63:
+    print('  no (6,3) instance found in the searched box')
+
+print('\n== Part 2b: (2, 3) construction ==')
+found23 = []
+for l in MENU:
+    a = l - 1
+    qs = primes_in_class(a, l, 24)
+    done = False
+    for i in range(len(qs)):
+        for j in range(i + 1, len(qs)):
+            for m_ in range(j + 1, len(qs)):
+                K = qs[i] * qs[j] * qs[m_]
+                n = 4 * K - l
+                if n % 24 != 1 or not isprime(n):
+                    continue
+                assert legendre(n, l) == -1
+                ratio, d, k = ratio_from_definition(n, l)
+                assert ratio == Fraction(1, 2) and d == 2 and k == 3
+                found23.append((n, l, (qs[i], qs[j], qs[m_])))
+                done = True
+                break
+            if done:
+                break
+        if done:
+            break
+for n, l, qs in sorted(found23):
+    print(f'  (2,3) realised: n={n} (>10^6: {n > 10**6}), l={l}, '
+          f'K_l factors {qs}, ratio 1/2 verified')
+if not found23:
+    print('  no (2,3) instance found in the searched box')
+
+print('\n== all-QR status of the constructed instances ==')
+for n, l, a, qs in sorted(found63):
+    qr_menu = all(legendre(n, p) == 1 for p in MENU)
+    qr_7 = legendre(n, 7) == 1
+    print(f'  n={n}: (n/7)={legendre(n, 7)}, QR at all menu primes: '
+          f'{qr_menu}, (N7+) case: {qr_7}')
+for n, l, qs in sorted(found23):
+    qr_menu = all(legendre(n, p) == 1 for p in MENU)
+    print(f'  n={n}: (n/7)={legendre(n, 7)}, QR at all menu primes: '
+          f'{qr_menu}')
+print('done')

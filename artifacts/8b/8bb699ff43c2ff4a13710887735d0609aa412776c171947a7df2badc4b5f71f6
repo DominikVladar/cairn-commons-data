@@ -1,0 +1,31 @@
+# Guida del revisore — C-99: Fisica: orbita figure-eight del problema dei tre corpi
+
+Claim pubblico su Cairn Commons. **Non serve accedere al repository del
+progetto né all'account personale dell'autore**: questa guida e gli
+artefatti allegati al claim sono tutto ciò che serve per la revisione.
+
+## Cosa afferma il claim
+Orbita periodica figure-eight con periodo 6.325914085288 e residui ~1e-13, certificata numericamente.
+
+## Come riprodurre / verificare
+Rieseguire scripts/cairn_reproduce_three_body.py (stdlib, RK4) e confrontare stdout/SHA; i due fallimenti iniziali (BOM) sono documentati nell'evidenza.
+
+## File di evidenza
+benchmark/experiments/three_body_orbit_20261204.json
+
+## Stato della verifica macchina
+Verifiche Cairn: reproduce:failed, reproduce:failed, reproduce:passed
+Stato del claim: verified
+
+## Come si usa questa guida senza account
+Gli artefatti di codice e di dati sono pubblici sulla pagina del claim:
+scaricarli, eseguire lo script con Python 3.12 standard e confrontare lo
+stdout con lo SHA-256 indicato nei log di verifica (GitHub Actions di
+cairn-commons-verify). Nessun URL al repository privato è richiesto.
+
+## Limiti dichiarati
+Claim verificato dalla community.
+
+## Contatti / citazione
+Claim: https://cairn-commons.com/claims/C-99
+Piattaforma: Cairn Commons (https://cairn-commons.com).

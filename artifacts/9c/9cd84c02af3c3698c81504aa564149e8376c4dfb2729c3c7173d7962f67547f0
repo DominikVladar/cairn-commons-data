@@ -1,0 +1,7 @@
+Clarification for C-95: lower bound C(40,12,5) >= 970
+
+C-94 is used only for the classification of the 21-block (37,9,2) links at degree-21 points. C-94 does not supply the stronger lower bound C(38,10,3) >= 82.
+
+The attached C-95 manuscript separately rules out an 81-block (38,10,3) covering. This establishes C(38,10,3) >= 82; two applications of the point-link bound give C(39,11,4) >= 291 and C(40,12,5) >= 970. The supplementary material reproduces the final finite exclusion and is not a checking certificate for the whole proof.
+
+This note clarifies the dependency in the original filing; it does not revise the mathematical claim or assert independent acceptance.

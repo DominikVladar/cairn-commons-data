@@ -1,0 +1,33 @@
+== population cross-verification ==
+  rows: sweep 14375, canonical 14375, B5 14375
+  all three files carry the identical prime set, and it is exactly the 14375 primes = 1 (mod 24) up to 1521937 (checker's own sieve)  OK
+  exceptional flags agree sweep vs canonical on all rows; exceptional = 3054, non-exceptional = 11321
+
+== (C1) obligation coverage over the 15 shifts <= 59 ==
+  exceptional satisfiable at >= 1 shift: 3047; nowhere-satisfiable: 7
+  nowhere set == filed 7: True  [2521, 21841, 436801, 496609, 695689, 944329, 1430641]
+  failure-count distribution: {3: 4, 4: 11, 5: 61, 6: 151, 7: 328, 8: 543, 9: 573, 10: 572, 11: 406, 12: 249, 13: 117, 14: 32, 15: 7}
+
+== (C2) pairwise failure dependence (exceptional) ==
+  105 pairs: min 0.875, median 0.998, max 1.392
+  control (non-exceptional): min 0.840, median 0.997, max 1.632
+
+== (C3) all-QR cross-tab (filed K_7-factor definition) ==
+  all-QR total: 3481 (filed 3,481); all-QR exceptional: 1445 (filed 1,445)
+  all-QR exceptional covered at >= 1 shift: 1438; uncovered: 7
+  uncovered set == the 7: True
+  nowhere-satisfiable set subset of all-QR: True  (so the two 7-element sets coincide: True)
+
+== checkC2: canonical diagnostics of the 7 vs controls ==
+  control population (all-QR exceptional minus the 7): 1438
+    n=2521: c=23, img=12, i1=12, h=22, i1/h=0.545, canon_obl_ok=0, img==i1: True
+    n=21841: c=11, img=6, i1=6, h=10, i1/h=0.600, canon_obl_ok=0, img==i1: True
+    n=436801: c=31, img=16, i1=16, h=30, i1/h=0.533, canon_obl_ok=0, img==i1: True
+    n=496609: c=51, img=8, i1=8, h=32, i1/h=0.250, canon_obl_ok=0, img==i1: True
+    n=695689: c=19, img=7, i1=7, h=18, i1/h=0.389, canon_obl_ok=0, img==i1: True
+    n=944329: c=47, img=18, i1=18, h=46, i1/h=0.391, canon_obl_ok=0, img==i1: True
+    n=1430641: c=11, img=5, i1=5, h=10, i1/h=0.500, canon_obl_ok=0, img==i1: True
+  the 7: i1/h in [0.250, 0.600]; control median 1.000, range [0.111, 1.000]
+  controls with i1/h <= max(the 7): 263 of 1438 (filed 263) — no separation
+  img==i1 among controls: 1438 of 1438 (common, not a signature)
+done

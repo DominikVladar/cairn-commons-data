@@ -1,0 +1,102 @@
+"""Neuroscienza: capacita' di memoria della rete di Hopfield.
+
+Rete di Hopfield con N neuroni e regola di Hebb; si memorizzano p = alpha*N
+pattern casuali e si misura la frazione di pattern recuperati partendo da una
+versione con il 20% di bit invertiti (aggiornamento sincrono). Si stima la
+capacita' empirica e la si confronta con il valore teorico classico
+alpha_c ~ 0.138 per la regola di Hebb.
+
+Uso: python scripts/experiment_hopfield_capacity.py [--n 200] [--trials 4]
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import pathlib
+import sys
+
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except (AttributeError, OSError):  # pragma: no cover
+    pass
+
+
+def recall_fraction(n: int, alpha: float, trials: int, rng: np.random.Generator) -> float:
+    patterns = np.where(rng.random((n, n)) < 0.5, -1.0, 1.0)[: max(1, int(round(alpha * n)))]
+    weights = patterns.T @ patterns
+    np.fill_diagonal(weights, 0.0)
+    hits = 0
+    for pattern in patterns:
+        state = pattern.copy()
+        flips = rng.choice(n, size=max(1, n // 5), replace=False)
+        state[flips] *= -1
+        for _ in range(20):
+            updated = np.sign(weights @ state)
+            updated[updated == 0] = 1.0
+            if np.array_equal(updated, state):
+                break
+            state = updated
+        if np.mean(state == pattern) > 0.97:
+            hits += 1
+    return hits / len(patterns) if len(patterns) else 0.0
+
+
+def run(n: int, trials: int, seed: int = 11) -> dict:
+    rng = np.random.default_rng(seed)
+    rows = []
+    for alpha in (0.05, 0.10, 0.125, 0.138, 0.15, 0.175, 0.20, 0.25):
+        recalls = [recall_fraction(n, alpha, trials, rng) for _ in range(trials)]
+        rows.append({"alpha": alpha, "mean_recall": float(np.mean(recalls)),
+                     "std_recall": float(np.std(recalls))})
+    good = [row["alpha"] for row in rows if row["mean_recall"] >= 0.9]
+    crossing = None
+    for previous, current in zip(rows, rows[1:], strict=False):
+        if previous["mean_recall"] >= 0.5 > current["mean_recall"]:
+            span = previous["mean_recall"] - current["mean_recall"]
+            frac = (previous["mean_recall"] - 0.5) / span if span else 0.0
+            crossing = round(previous["alpha"] + frac * (current["alpha"] - previous["alpha"]), 4)
+            break
+    return {
+        "n_neurons": n,
+        "trials": trials,
+        "rows": rows,
+        "largest_alpha_with_recall_ge_0.9": max(good) if good else None,
+        "alpha_at_recall_0.5": crossing,
+        "theoretical_capacity_hebb": 0.138,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--n", type=int, default=200)
+    parser.add_argument("--trials", type=int, default=4)
+    parser.add_argument("--out", default="")
+    args = parser.parse_args()
+    summary = run(args.n, args.trials)
+    payload = {
+        "experiment": "Hopfield network memory capacity (Hebbian learning)",
+        "field": "neuroscience / machine learning",
+        "taken_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "result": summary,
+        "caveat": ("finite-size simulation: capacity estimate depends on N, trials and the "
+                   "recall criterion; the classical 0.138 is asymptotic for Hebbian storage"),
+    }
+    target = pathlib.Path(args.out or ROOT / "benchmark" / "experiments" /
+                          "hopfield_capacity_20261208.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print("capacità empirica (alpha max con recall>=0.9):",
+          summary["largest_alpha_with_recall_ge_0.9"], "| teorica 0.138")
+    print("evidenza:", target)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

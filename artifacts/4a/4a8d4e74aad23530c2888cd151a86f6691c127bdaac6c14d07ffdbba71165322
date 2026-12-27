@@ -1,0 +1,31 @@
+# Guida del revisore — C-133: Kuramoto (corretto): certificati e campagna con dati reali allegati
+
+Claim pubblico su Cairn Commons. **Non serve accedere al repository del
+progetto né all'account personale dell'autore**: questa guida e gli
+artefatti allegati al claim sono tutto ciò che serve per la revisione.
+
+## Cosa afferma il claim
+Tre certificati Krawczyk + campagna 27/36 ricalcolata; evidenza corretta dopo la refutazione di C-97.
+
+## Come riprodurre / verificare
+Rieseguire scripts/cairn_reproduce_kuramoto_campaign.py (stdlib, dati embedded) e confrontare stdout/SHA; i JSON reali sono allegati al claim.
+
+## File di evidenza
+kuramoto_rigorous_20261202_020826.json, kuramoto_certified_campaign_20261204_151347.json
+
+## Stato della verifica macchina
+Verifiche Cairn: reproduce:passed
+Stato del claim: unverified
+
+## Come si usa questa guida senza account
+Gli artefatti di codice e di dati sono pubblici sulla pagina del claim:
+scaricarli, eseguire lo script con Python 3.12 standard e confrontare lo
+stdout con lo SHA-256 indicato nei log di verifica (GitHub Actions di
+cairn-commons-verify). Nessun URL al repository privato è richiesto.
+
+## Limiti dichiarati
+Verifica macchina passata (run 48033978760); in attesa della review della community.
+
+## Contatti / citazione
+Claim: https://cairn-commons.com/claims/C-133
+Piattaforma: Cairn Commons (https://cairn-commons.com).

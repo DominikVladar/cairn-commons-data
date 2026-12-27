@@ -1,0 +1,68 @@
+{
+ "partA": {
+  "cap_failures": 0,
+  "identity_failures": 0,
+  "max_ratio": "5/4",
+  "max_ratio_s_ge_2": "15/16",
+  "ratio_5_4_iff_s1_failures": 0,
+  "tuples": 19531
+ },
+ "partB": {
+  "allqr_primes": 3947,
+  "exc": {
+   "allqr": 1363,
+   "covered_ratio_lt_1": 1174,
+   "max_ratio": "5/4",
+   "max_ratio_s_ge_2": "15/16",
+   "own_subgroup_QR_exact": 1363,
+   "own_subgroup_trivial": 0,
+   "s1_count": 189,
+   "s1_first": [
+    2377,
+    2473,
+    7393,
+    9601,
+    14281,
+    15073,
+    15313,
+    18481,
+    19273,
+    26161
+   ]
+  },
+  "factorisation_failures": 0,
+  "identity_failures": 0,
+  "max_ratio": "5/4",
+  "path_disagreements": 0,
+  "population": 14375,
+  "ratio_values": {
+   "135/256": 53,
+   "15/16": 1018,
+   "175/256": 1,
+   "25/32": 116,
+   "35/64": 1075,
+   "5/4": 478,
+   "5/8": 1161,
+   "65/128": 45
+  },
+  "s1_count": 478,
+  "s1_first10": [
+   97,
+   313,
+   2377,
+   2473,
+   6337,
+   7393,
+   8713,
+   8737,
+   9601,
+   11353
+  ],
+  "s_values": {
+   "1": 478,
+   "2": 2179,
+   "3": 1191,
+   "4": 99
+  }
+ }
+}

@@ -1,0 +1,153 @@
+# (OGF-PM2) promotion measurement — PREREG
+# Frozen 2026-11-29T04:56Z, BEFORE the measurement
+# script was written. No quantity below may be
+# changed after the run; a failed control voids
+# the affected numbers, it does not move a bar.
+
+## 0. What this is
+
+The measurement named in cycle1025/theory/
+OGF_SCOPING.md sec.3 (OGF-PM2), charged as
+Cycle 1027 target 2. It is an exact per-prime
+tabulation, NOT a learned rule; FP-1's VOID
+(Cycle 1026) does not touch it. MEASUREMENT
+ONLY: everything produced is COMPUTED-grade.
+A formal ratio < 1 is not a certificate and
+decides nothing about any prime; the output
+only names which (l, H_0) instances, if any,
+are worth a future proof target.
+
+## 1. Definitions (framework: lens1/
+## CYCLE2_LEMMA.md secs.0, 3)
+
+Population: primes n = 1 (mod 24), n <=
+1,521,937 (the B5 population; 14,375 primes).
+Exceptional set: the 3,054 primes with
+first_good_p = 0 in wild6/data/
+b5_data_reached.csv. Measurement population:
+the exceptional primes only.
+
+Shifts: admissible l in {11, 19, 23, 31}.
+For prime n and shift l: K_l = (n + l)/4;
+q_1, ..., q_k its DISTINCT prime factors;
+residues r_i = q_i mod l in (Z/l)x (no r_i = 0
+for prime n > l: l | K_l would force l | n);
+logs e_i in Z/(l-1) under a discrete log base
+the smallest primitive root mod l, so
+(q_i/l) = +1 iff e_i even; c_g = subset-product
+counts; R = sum_g c_g^2; m = gcd(e_1, ..., e_k,
+l-1); PhiS = (l-1) R / 4^k; formal ratio =
+PhiS / (2m), an exact Fraction.
+
+H_0(n, l) = the smallest subgroup of (Z/l)x
+containing every r_i (equivalently the
+subgroup the r_i generate). (Z/l)x is cyclic,
+so H_0 is named by its order h; the index
+[G : H_0] = (l-1)/h = m identically.
+
+REDUCED FILTER (Cycle 1024 type): every e_i
+lies in m * Z/(l-1); write e_i = m f_i with
+f_i in Z/h. Subset sums of the e_i lie in
+m * Z/(l-1) and c_{m j} equals d_j, the
+subset-sum counts of the f_i over Z/h, with
+c_g = 0 off the multiples of m; hence
+R = sum_j d_j^2. The formal ratio above is
+the ratio this reduced filter gives.
+
+COVERAGE: an instance (l, H_0), H_0 a PROPER
+subgroup of (Z/l)x, formally covers an
+exceptional prime n iff every r_i lies in
+H_0 (equivalently H_0(n, l) <= H_0) AND the
+formal ratio at (n, l) is < 1. The deliverable
+table lists every proper-subgroup instance
+with coverage >= 1, ranked by coverage
+(descending), each with: coverage count, the
+max formal ratio among covered primes, and
+the (n/l) sign split of the covered primes.
+The full-group row (H_0 = (Z/l)x) is reported
+as context only; it is not an (OGF-PM2)
+instance. The exact distribution of primes by
+their own H_0(n, l) is filed as support.
+
+## 2. Two independent paths (agreement on
+## EVERY pair is required, not a sample)
+
+Path A (multiplicative, no logs): subset
+products mod l give c over (Z/l)x directly,
+R_A = sum c^2; H_0 by closure generation from
+the residues, m_A = (l-1) / |H_0|.
+Path B (logs + reduced filter): R_B =
+sum_j d_j^2 over Z/h as above; m_B =
+gcd(e_1, ..., e_k, l-1); h_B = (l-1)/m_B.
+Required: R_A = R_B, m_A = m_B, |H_0| = h_B
+on all 12,216 (exceptional n, l) pairs and on
+every full-population pair used by control
+(P2). Any disagreement voids the run.
+
+## 3. Controls (all must PASS, exactly)
+
+(P0) Population: tested = 14,375 primes;
+CSV rows = 14,375; exceptional = 3,054;
+every CSV n in the tested set. (Cycle 1026
+(C1) values.)
+(P1) Factorisation: prod_i q_i^{a_i} = K_l
+reconstructed on every pair computed
+(exceptional pairs and the (P2) census
+pairs), 0 failures; l does not divide K_l
+on any pair.
+(P2) (OGF-PM1) census reproduction, exactly
+the Cycle 1026 census grammar over the full
+population at l in {11, 19, 23, 31}: class =
+(n/l) = -1 primes with every distinct factor
+of K_l = +-1 (mod l) and at least one factor
+= -1 (mod l). Expected: l = 19: 201 members,
+every ratio exactly 1/2, ZERO overlap with
+the exceptional set; l = 11: 0 members;
+l = 23 and l = 31: 0 members, AND 2 | K_l
+on every full-population pair at those l
+(the structural forcing). Also the
+(n/l) = -1 counts over the full population
+reproduce Cycle 1026 exactly: l = 11: 7,226;
+19: 7,229; 23: 7,206; 31: 7,241.
+(P3) Path agreement (sec.2): 0 disagreements.
+(P4) Structural falsifier — registered
+expectation ZERO, a contradiction if hit,
+never a data point: no (exceptional n, l)
+with (n/l) = -1 and formal ratio < 1. (Such
+a prime would satisfy (L1) — some e_i is
+odd, so (l-1)/2 lies in H_log — and (L2),
+with l <= 31 <= (ln n)^6 on this population,
+i.e. it would be good at l, contradicting
+exceptionality in the B5 grammar, whose
+consistency with this framework is the
+standing Cycle 1022/1026 control record.)
+
+## 4. Verdict language (frozen)
+
+- If at least one proper-subgroup instance
+  has coverage >= 1: the deliverable table
+  is the verdict; the top instances are
+  NAMED as candidate (OGF-PM2) proof targets
+  for a future cycle. Nothing is proved;
+  no prime is certified.
+- If no proper-subgroup instance covers any
+  exceptional prime: the (OGF-PM2) line
+  CLOSES at this measurement — no instance
+  is worth a proof target — filed plainly.
+Either way the measurement is DECIDED and
+the full per-pair table is filed.
+
+## 5. Fences
+
+Exact integer / Fraction arithmetic only on
+every claim path. The script is scanned
+under Rule 2 before the run; every hit is
+fixed or named in the findings. Progress is
+checkpointed per block of 500 tested primes
+to an fsynced JSON; output written
+atomically. The run is executed ONCE as
+registered; a control failure stops the
+cycle's target and is reported, not
+repaired-and-rerun silently (a corrected
+script requires the fix and its reason to
+be filed in the findings, as in Cycle 1026).

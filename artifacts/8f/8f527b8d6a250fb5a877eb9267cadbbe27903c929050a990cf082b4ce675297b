@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""wild8 premise check C2 — do the 7 hard-core primes share a
+signature? The 7 primes named by checkC (all-QR exceptional,
+obligation-unsatisfiable at every c <= 59) vs the 1,438 all-QR
+exceptional primes that ARE obligation-covered: compare the
+canonical-shift diagnostics filed in cycle1037/divobl/
+canonical_rows.csv (img_size = |divisor-residue image| of K_c,
+i1_size = |I1 reached set|, h_size = |H target set| at the
+canonical c). A separating signature would seed a certificate
+kind aimed at the core; no separation = the 7 are the tail of
+the reach distribution.
+
+Run from the pilot root: python3 wild8/checkC2_seven.py
+"""
+import csv
+import statistics
+
+SEVEN = [2521, 21841, 436801, 496609, 695689, 944329, 1430641]
+
+
+def distinct_prime_factors(m):
+    out = set()
+    d = 2
+    while d * d <= m:
+        while m % d == 0:
+            out.add(d)
+            m //= d
+        d += 1 if d == 2 else 2
+    if m > 1:
+        out.add(m)
+    return out
+
+
+def is_allqr(n):
+    return all(q % 7 in (1, 2, 4)
+               for q in distinct_prime_factors((n + 7) // 4))
+
+
+rows = {}
+with open('cycle1037/divobl/canonical_rows.csv') as f:
+    for r in csv.DictReader(f):
+        rows[int(r['n'])] = r
+
+print('the 7 hard-core primes, canonical-shift diagnostics:')
+print('  n        c   img_size  i1_size  h_size  i1/h     canon_ok')
+for n in SEVEN:
+    r = rows[n]
+    print(f"  {n:<8} {r['c']:>3} {r['img_size']:>8} {r['i1_size']:>8} "
+          f"{r['h_size']:>7} {int(r['i1_size']) / int(r['h_size']):.3f} "
+          f"   {r['canon_obl_ok']}")
+
+ctrl = [r for n, r in rows.items()
+        if int(r['exceptional']) == 1 and is_allqr(n) and n not in SEVEN]
+print(f'\ncontrol: {len(ctrl)} all-QR exceptional primes outside the 7')
+for key in ('img_size', 'i1_size', 'h_size'):
+    vals = [int(r[key]) for r in ctrl]
+    print(f'  {key}: median {statistics.median(vals)}, '
+          f'min {min(vals)}, max {max(vals)}')
+ratios = [int(r['i1_size']) / int(r['h_size']) for r in ctrl]
+print(f'  i1/h ratio: median {statistics.median(ratios):.3f}, '
+      f'min {min(ratios):.3f}, max {max(ratios):.3f}')
+seven_ratios = [int(rows[n]['i1_size']) / int(rows[n]['h_size'])
+                for n in SEVEN]
+print(f'  the 7: i1/h ratios '
+      f'{[round(x, 3) for x in seven_ratios]}')
+below = sum(1 for x in ratios if x <= max(seven_ratios))
+print(f'  control primes with i1/h <= max(the 7): {below} of '
+      f'{len(ctrl)} — separation would need this to be ~0')
+print('done')

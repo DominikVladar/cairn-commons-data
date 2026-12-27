@@ -1,0 +1,31 @@
+# Guida del revisore — C-100: Geometria: packing di cerchi ottimi nel quadrato (n=10..20)
+
+Claim pubblico su Cairn Commons. **Non serve accedere al repository del
+progetto né all'account personale dell'autore**: questa guida e gli
+artefatti allegati al claim sono tutto ciò che serve per la revisione.
+
+## Cosa afferma il claim
+Verifica indipendente dei packing ottimi pubblicati (Packomania) per n=10..20; 11/11 certificati.
+
+## Come riprodurre / verificare
+Rieseguire scripts/cairn_reproduce_circle_packing.py (stdlib, dati embedded) e confrontare stdout/SHA.
+
+## File di evidenza
+benchmark/experiments/circle_packing_verification_20261204.json
+
+## Stato della verifica macchina
+Verifiche Cairn: reproduce:passed
+Stato del claim: verified
+
+## Come si usa questa guida senza account
+Gli artefatti di codice e di dati sono pubblici sulla pagina del claim:
+scaricarli, eseguire lo script con Python 3.12 standard e confrontare lo
+stdout con lo SHA-256 indicato nei log di verifica (GitHub Actions di
+cairn-commons-verify). Nessun URL al repository privato è richiesto.
+
+## Limiti dichiarati
+Claim verificato dalla community.
+
+## Contatti / citazione
+Claim: https://cairn-commons.com/claims/C-100
+Piattaforma: Cairn Commons (https://cairn-commons.com).

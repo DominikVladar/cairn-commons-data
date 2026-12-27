@@ -1,0 +1,94 @@
+# RERUN — how an independent checker reproduces the shift-11 identity corroboration
+
+The claim itself is the paper proof in `QR11_PROOF.md`;
+this document covers only the corroborating computation
+(`qr11_check.py`), which exercises the identity and the
+ratio classification exhaustively on finite tuples and on
+every realised pattern in the population. Python 3,
+standard library only; exact integer/Fraction arithmetic
+throughout (no floats anywhere). Expected wall time:
+seconds (about 15 s on the preparing machine).
+
+## Artefacts and integrity
+
+All files are byte-identical copies of the originating
+programme's records; source paths are relative to the
+programme's pilot root (the bundle2 copies are themselves
+byte-identical to the pilot sources listed in
+`publication/bundle2/MANIFEST.md`). Verify with
+`sha256sum *` and compare with this table (hashes matched
+against the sources at preparation; the same table is
+filed as `../MANIFEST.md`).
+
+| File | Bytes | SHA-256 | Source |
+|---|---|---|---|
+| `QR11_PROOF.md` (the proof: identity, classification, cap verdict; Rule 2 scan in §6, status in §7) | 19,071 | `303589e7cf05aa6bf69d19407ca96b66c871f5e2e6dd3c2f87d00a4aa2d777bd` | `publication/bundle2/proofs/QR11_PROOF.md` (= `cycle1028/theory/QR11_PROOF.md`) |
+| `qr11_check.py` (the corroboration script: Part A exhaustive tuples, Part B realised patterns) | 8,459 | `769ff03ab2793e0d1527c01835521f776464ef3640fdd050ec307e5beff23d00` | `publication/bundle2/data/qr11_check.py` (= `cycle1028/qr11/qr11_check.py`) |
+| `qr11_results.json` (the filed corroboration output) | 1,031 | `b25951d5b9d9998b8dc46aff538243f745fce14b7b8f676b16acd76e976b73b0` | `publication/bundle2/data/qr11_results.json` (= `cycle1028/qr11/qr11_results.json`) |
+| `b5_data_reached.csv` (the population table: all 14,375 primes n ≡ 1 (mod 24), n ≤ 1,521,937, with their filed pattern data) | 747,538 | `a3419ca195e9cef25f1cf084dcd0941f39890f49c777a0d1e854670672306811` | `wild6/data/b5_data_reached.csv` |
+| `bundle2_README.md` (the published bundle2 package README: Statement D in context, with its attribution, fences, and the 15/16 correction) | 20,512 | `26fc5dc3e785d3cfaf49fa06a88ff01542305a0250a7e83ccb8732db3ee7e0e0` | `publication/bundle2/README.md` |
+| `NOVELTY_AUDIT_2.md` (novelty audit #2 in full: verdicts, evidence trails, limits, wording fences) | 20,796 | `a5e5424681ace80a97e56640d9f9614dfc54342880fe91e6f9b9c44d9f7d515a` | `publication/bundle2/audit/NOVELTY_AUDIT_2.md` (= `audit_bundle2/NOVELTY_AUDIT_2.md`) |
+
+## The re-run
+
+The script uses paths relative to the working directory:
+it reads the population table at
+`wild6/data/b5_data_reached.csv` and writes its output to
+`cycle1028/qr11/qr11_results.json`. Stage the bundled
+files in that layout (run from this `evidence/`
+directory):
+
+    mkdir -p /tmp/qr11_check/wild6/data /tmp/qr11_check/cycle1028/qr11
+    cp b5_data_reached.csv /tmp/qr11_check/wild6/data/
+    cp qr11_check.py /tmp/qr11_check/cycle1028/qr11/
+    cd /tmp/qr11_check && python3 cycle1028/qr11/qr11_check.py
+
+Expected (exit code 0): the full results JSON printed on
+stdout, and the same JSON written to
+`cycle1028/qr11/qr11_results.json`. The headline entries:
+Part A — `tuples` 19531, `identity_failures` 0,
+`cap_failures` 0, `ratio_5_4_iff_s1_failures` 0,
+`max_ratio` `"5/4"`, `max_ratio_s_ge_2` `"15/16"`.
+Part B — `population` 14375, `allqr_primes` 3947,
+`identity_failures` 0, `factorisation_failures` 0,
+`path_disagreements` 0, `max_ratio` `"5/4"`, realised
+ratio values exactly {5/4: 478, 15/16: 1018, 5/8: 1161,
+35/64: 1075, 25/32: 116, 135/256: 53, 65/128: 45,
+175/256: 1}, and in the exceptional split `s1_count`
+189 with `covered_ratio_lt_1` 1174. Compare the written
+file with the filed output:
+
+    python3 -c "import json; a=json.load(open('/tmp/qr11_check/cycle1028/qr11/qr11_results.json')); b=json.load(open('qr11_results.json')); print(a == b)"
+
+(run from this `evidence/` directory). Expected: `True`.
+
+## What a successful re-run establishes — and what it does not
+
+The re-run establishes that the filed corroboration
+output is reproduced exactly from the bundled script and
+population table: the identity 5R = 4^k + 2·4^z·L_d and
+the ratio classification hold on every ordered all-even
+tuple of lengths 0–6 and on every realised all-QR pattern
+at shift 11 in the population, with the two independent
+R computations in agreement — including 478 realised
+patterns at ratio exactly 5/4 (189 of them on exceptional
+primes), which is the realised content of the cap
+verdict. It does not by itself prove the identity or the
+classification — the proof is `QR11_PROOF.md` — and it
+establishes nothing about any prime outside the
+population, about (N7+-REMAIN), or about the Erdős–Straus
+conjecture; see the scope section of `../CLAIM.md`. Note
+the fence carried in `../CLAIM.md`: the value 5/4 here is
+the sharp cap of the *all-QR class at shift 11*, never to
+be stated without that qualifier.
+
+## Preparation check (performed on the bundle copies)
+
+During package preparation (2026-12-01) the check was
+re-run from copies of the bundled files in exactly the
+layout above: exit code 0, all failure counts 0, and the
+written JSON identical to the filed `qr11_results.json`
+(parsed-equality check `True`). All six evidence files'
+SHA-256 hashes were matched against their sources at
+preparation (table above). A checker's run should produce
+the same.

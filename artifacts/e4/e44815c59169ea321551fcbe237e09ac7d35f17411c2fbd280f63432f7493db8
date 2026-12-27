@@ -1,0 +1,132 @@
+{
+  "experiment": "0-D energy-balance climate model: ice-albedo hysteresis",
+  "field": "climate science",
+  "taken_at_utc": "2026-12-08T11:05:57+00:00",
+  "model": {
+    "equation": "C dT/dt = (S/4)(1-alpha(T)) - eps*sigma*T^4",
+    "albedo": {
+      "warm": 0.3,
+      "ice": 0.6
+    },
+    "C_heat": 400000000.0,
+    "eps": 0.62
+  },
+  "result": {
+    "solar_range": [
+      1000,
+      1800
+    ],
+    "rows": [
+      {
+        "solar": 1000,
+        "from_warm": 265.619,
+        "from_cold": 230.94,
+        "hysteresis": true
+      },
+      {
+        "solar": 1050,
+        "from_warm": 268.878,
+        "from_cold": 233.774,
+        "hysteresis": true
+      },
+      {
+        "solar": 1100,
+        "from_warm": 272.024,
+        "from_cold": 236.509,
+        "hysteresis": true
+      },
+      {
+        "solar": 1150,
+        "from_warm": 275.064,
+        "from_cold": 239.152,
+        "hysteresis": true
+      },
+      {
+        "solar": 1200,
+        "from_warm": 278.006,
+        "from_cold": 241.71,
+        "hysteresis": true
+      },
+      {
+        "solar": 1250,
+        "from_warm": 280.858,
+        "from_cold": 244.189,
+        "hysteresis": true
+      },
+      {
+        "solar": 1300,
+        "from_warm": 283.625,
+        "from_cold": 246.595,
+        "hysteresis": true
+      },
+      {
+        "solar": 1350,
+        "from_warm": 286.314,
+        "from_cold": 248.933,
+        "hysteresis": true
+      },
+      {
+        "solar": 1400,
+        "from_warm": 288.929,
+        "from_cold": 251.207,
+        "hysteresis": true
+      },
+      {
+        "solar": 1450,
+        "from_warm": 291.475,
+        "from_cold": 253.42,
+        "hysteresis": true
+      },
+      {
+        "solar": 1500,
+        "from_warm": 293.955,
+        "from_cold": 255.577,
+        "hysteresis": true
+      },
+      {
+        "solar": 1550,
+        "from_warm": 296.375,
+        "from_cold": 257.681,
+        "hysteresis": true
+      },
+      {
+        "solar": 1600,
+        "from_warm": 298.737,
+        "from_cold": 259.734,
+        "hysteresis": true
+      },
+      {
+        "solar": 1650,
+        "from_warm": 301.044,
+        "from_cold": 261.74,
+        "hysteresis": true
+      },
+      {
+        "solar": 1700,
+        "from_warm": 303.299,
+        "from_cold": 303.299,
+        "hysteresis": false
+      },
+      {
+        "solar": 1750,
+        "from_warm": 305.505,
+        "from_cold": 305.505,
+        "hysteresis": false
+      },
+      {
+        "solar": 1800,
+        "from_warm": 307.664,
+        "from_cold": 307.664,
+        "hysteresis": false
+      }
+    ],
+    "hysteresis_count": 14,
+    "hysteresis_interval": [
+      1000,
+      1650
+    ],
+    "warm_equilibria": 17,
+    "snowball_equilibria": 14
+  },
+  "caveat": "toy 0-D energy-balance model with a step albedo: it shows the known mathematical hysteresis mechanism, it is NOT a climate prediction"
+}

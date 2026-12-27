@@ -1,0 +1,66 @@
+# MANIFEST — package7_qr11_identity
+
+Prepared 2026-12-01. **NOT FILED** — prepared for the
+parent agent to file; no Cairn submission has been made
+from this package.
+
+Claim: the shift-11 all-QR identity
+5R = 4^k + 2·4^z·L_d (L_j = α^j + α^{−j},
+α = (3 + √5)/2), with m ∈ {2, 10}, ratio exactly 5/4 iff
+s = 1 and ≤ 15/16 for s ≥ 2 at m = 2, ratio 1/2 at
+m = 10 — so the sharp cap of the all-QR class at
+shift 11 is 5/4 and a cap < 1 for that class is false
+(Cycle 1028; bundle2 Statement D, published as v1.2.0,
+Zenodo DOI 10.5281/zenodo.24644801). Pattern level only;
+certifies no prime; (N7+-REMAIN) untouched. Wording
+fence honoured in CLAIM.md: "5/4 at shift 11" is never
+printed without its all-QR class qualifier.
+
+## Package files written for this package (not copies)
+
+| File | Role |
+|---|---|
+| `CLAIM.md` | The claim text: distilled filed statement (3 sentences, 466 characters), setting and definitions, the full statement (identity, classification, cap), evidence with exact statuses, the 15/16 correction on the record, scope/limits/wording fences, reproduction summary, disclosure |
+| `MANIFEST.md` | This file |
+| `evidence/RERUN.md` | Artefact table with hashes and source paths, exact re-run commands, expected outputs, and the preparation check |
+
+## Copied evidence files — byte-identical, SHA-256 verified against sources at preparation
+
+| File (in `evidence/`) | Bytes | SHA-256 | Source (pilot root) |
+|---|---|---|---|
+| `QR11_PROOF.md` | 19,071 | `303589e7cf05aa6bf69d19407ca96b66c871f5e2e6dd3c2f87d00a4aa2d777bd` | `publication/bundle2/proofs/QR11_PROOF.md` (= `cycle1028/theory/QR11_PROOF.md`) |
+| `qr11_check.py` | 8,459 | `769ff03ab2793e0d1527c01835521f776464ef3640fdd050ec307e5beff23d00` | `publication/bundle2/data/qr11_check.py` (= `cycle1028/qr11/qr11_check.py`) |
+| `qr11_results.json` | 1,031 | `b25951d5b9d9998b8dc46aff538243f745fce14b7b8f676b16acd76e976b73b0` | `publication/bundle2/data/qr11_results.json` (= `cycle1028/qr11/qr11_results.json`) |
+| `b5_data_reached.csv` | 747,538 | `a3419ca195e9cef25f1cf084dcd0941f39890f49c777a0d1e854670672306811` | `wild6/data/b5_data_reached.csv` |
+| `bundle2_README.md` | 20,512 | `26fc5dc3e785d3cfaf49fa06a88ff01542305a0250a7e83ccb8732db3ee7e0e0` | `publication/bundle2/README.md` |
+| `NOVELTY_AUDIT_2.md` | 20,796 | `a5e5424681ace80a97e56640d9f9614dfc54342880fe91e6f9b9c44d9f7d515a` | `publication/bundle2/audit/NOVELTY_AUDIT_2.md` (= `audit_bundle2/NOVELTY_AUDIT_2.md`) |
+
+Verification at preparation: every copied file's SHA-256
+was computed on both the source and the bundle copy and
+matched exactly (6/6); the five files that also appear in
+`publication/bundle2/MANIFEST.md` match that manifest's
+hashes as well. The corroboration script was re-run from
+the bundle copies in the layout `evidence/RERUN.md`
+specifies and reproduced the filed `qr11_results.json`
+exactly (parsed-equality `True`; Part A 19,531 tuples
+with 0 failures of any kind, Part B 3,947 realised
+all-QR patterns with 0 failures) — see
+`evidence/RERUN.md`.
+
+Note on `b5_data_reached.csv`: the check script's input
+population table is not part of the published bundle2
+package (bundle2 carries the script and its output, not
+the table), so the table is bundled here from the pilot
+tree to make the package self-contained for re-running.
+
+There is no Lean formalisation of this result, and none
+is claimed in CLAIM.md: the filing rests on the paper
+proof plus the exact-arithmetic corroboration script.
+
+Disclosure (verbatim, as in the prior packages):
+"Disclosure: this is AI-driven analysis. The claim, its
+proof, and this text were produced by an AI system and are
+submitted for independent machine checking; no human author
+is claimed." No personal name, agent name, or platform name
+appears in the package texts or the copied evidence files
+(verified by scan at preparation).

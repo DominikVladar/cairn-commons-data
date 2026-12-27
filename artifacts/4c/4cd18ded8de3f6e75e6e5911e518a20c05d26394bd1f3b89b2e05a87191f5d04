@@ -1,0 +1,557 @@
+// Ordinary sieve, replay edition. Unknown n outside the stated interval are out of scope.
+// Integer arithmetic only. Compile with overflow checks. All indices written little endian.
+use std::sync::atomic::{AtomicUsize, Ordering};
+const M: u64 = 360360;
+const W: u64 = 16 * 17 * 19 * 23;
+const MOD: u64 = M * W;
+const CUT: u128 = 10_000_000_000_000;
+const B: [u64; 13] = [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 18, 20, 24];
+const PS: [u64; 3] = [17, 19, 23];
+const BAD: [u64; 7] = [11, 13, 14, 15, 16, 30, 45];
+const SMALL: [u64; 9] = [2, 3, 5, 7, 11, 13, 17, 19, 23];
+const MAXP: u64 = 1021;
+const FAST: usize = 120;
+const STEPS: [u64; 7] = [31, 43, 61, 97, 199, 499, 1021];
+#[inline]
+fn gcd(mut a: u64, mut b: u64) -> u64 {
+    while b != 0 {
+        (a, b) = (b, a % b)
+    }
+    a
+}
+fn tau_small(mut h: u64) -> u64 {
+    assert!(h > 0);
+    let mut v = 1;
+    for p in SMALL {
+        let mut f = 1;
+        while h % p == 0 {
+            h /= p;
+            f += 1
+        }
+        v *= f;
+        if h == 1 {
+            break;
+        }
+    }
+    assert_eq!(h, 1);
+    v
+}
+fn primes(limit: usize) -> Vec<u32> {
+    if limit < 2 {
+        return vec![];
+    }
+    let mut c = vec![false; limit / 2 + 1];
+    let mut out = vec![2u32];
+    for j in (3..=limit).step_by(2) {
+        if c[j / 2] {
+            continue;
+        }
+        out.push(j as u32);
+        if j * j <= limit {
+            for k in (j * j..=limit).step_by(2 * j) {
+                c[k / 2] = true
+            }
+        }
+    }
+    out
+}
+fn kbit(k: u64) -> u128 {
+    debug_assert!(k > 0 && k <= 120);
+    1u128 << (k - 1)
+}
+fn bits(ks: &[u64]) -> u128 {
+    ks.iter().fold(0, |m, &k| m | kbit(k))
+}
+fn n_of(t: u64) -> u128 {
+    (M as u128) * (t as u128)
+}
+// t=n/M. Una clase r fija t módulo W, por tanto n módulo M W.
+// Omitir restos a la izquierda usando (L,H]; L y H medidos en t.
+fn count_to(h: u64, r: u64, w: u64) -> u64 {
+    h / w + u64::from(r != 0 && r <= h % w)
+}
+fn count_range(l: u64, h: u64, r: u64, w: u64) -> u64 {
+    if h <= l {
+        0
+    } else {
+        count_to(h, r, w) - count_to(l, r, w)
+    }
+}
+fn first_after(l: u64, r: u64, w: u64) -> u64 {
+    let x = l - l % w + r;
+    if x <= l { x + w } else { x }
+}
+fn branch(n: u64) -> Option<(u64, u64)> {
+    if n % 16 == 0 {
+        Some((16, 16))
+    } else {
+        match n % 128 {
+            56 => Some((56, 896)),
+            120 => Some((120, 1920)),
+            _ => None,
+        }
+    }
+}
+fn hughes(n: u64) -> bool {
+    B.iter().all(|&k| n % 17 != k % 17 && n % 19 != k % 19)
+        && BAD.iter().all(|&k| n % (17 * 19) != k % (17 * 19))
+}
+fn hits_u() -> Vec<u64> {
+    (1..=256)
+        .filter(|&k| 8 * tau_small(gcd(k, M)) > k + 2)
+        .collect()
+}
+#[derive(Clone, Debug)]
+struct Class {
+    r: u64,
+    fourteenth: (u64, u64),
+    extra: Vec<(u64, u64)>,
+    fixed: u128,
+    forced: u128,
+    mask: u128,
+    // n>kill descarta. Cada entrada activa si n>umbral.
+    kill: u64,
+    activate: Vec<(u64, u128)>,
+}
+impl Class {
+    fn cap_t(&self) -> u64 {
+        if self.kill == u64::MAX {
+            u64::MAX
+        } else {
+            self.kill / M
+        }
+    }
+    fn mask_at(&self, n: u128) -> u128 {
+        let active = if n >= CUT {
+            self.mask
+        } else {
+            let mut b = 0;
+            for &(bound, bit) in &self.activate {
+                if n > bound as u128 {
+                    b |= bit
+                }
+            }
+            b
+        };
+        active
+    }
+}
+fn class_data(r: u64, fourteenth: (u64, u64), extra: Vec<(u64, u64)>) -> Class {
+    let n = M * r;
+    let fixed = bits(&B) | kbit(fourteenth.0);
+    let forced = extra.iter().fold(fixed, |m, &(k, _)| m | kbit(k));
+    assert_eq!(forced.count_ones() as usize, 14 + extra.len());
+    // Colisiones del auditor en k=32 y k=168 (solo para Good).
+    let mut kill = if (fourteenth.0 == 16 && n % 323 == 32) || n % (17 * 19 * 23) == 168 {
+        0
+    } else {
+        u64::MAX
+    };
+    let mut mask = 0;
+    let mut activate = Vec::new();
+    for k in 1..=FAST as u64 {
+        let g = gcd(n + MOD - k, MOD);
+        let cost = tau_small(g);
+        let mut v = u64::MAX;
+        if 2 * cost > k + 2 && g <= 3_000_000 {
+            kill = kill.min(k + g * g);
+        }
+        if 4 * cost > k + 2 && g <= 3072 {
+            v = k + (g * MAXP).pow(2);
+        }
+        // h dividiendo n-k es suficiente para progression_kill.
+        // Los cofatores únicos de B y la rama 14 también usan single_cofactor_kill.
+        if fixed & kbit(k) != 0 {
+            let h = if k == fourteenth.0 { fourteenth.1 } else { k };
+            assert!(g % h == 0 && 4 * tau_small(h) > k + 2);
+            v = v.min(k + h * h * MAXP);
+        }
+        for &(j, h) in &extra {
+            if k == j {
+                assert!(g % h == 0 && h <= 2070 && 4 * tau_small(h) > k + 2);
+                v = v.min(k + (h * MAXP).pow(2));
+            }
+        }
+        if v != u64::MAX {
+            assert!((v as u128) < CUT);
+            mask |= kbit(k);
+            activate.push((v, kbit(k)));
+        }
+    }
+    assert_eq!(mask & forced, forced);
+    assert!(kill == u64::MAX || (kill as u128) < CUT);
+    Class {
+        r,
+        fourteenth,
+        extra,
+        fixed,
+        forced,
+        mask,
+        kill,
+        activate,
+    }
+}
+struct Wheel {
+    classes: Vec<Class>,
+    // Un byte por clase inicial con la última etapa aceptada, índice 0..5.
+    status: Vec<u8>,
+}
+impl Wheel {
+    fn build() -> Self {
+        let u = hits_u();
+        assert!(u.len() == 36 && u.last() == Some(&120));
+        let mut classes = Vec::new();
+        let mut status = vec![0u8; W as usize];
+        assert_eq!((0..323).filter(|t| hughes(t * M)).count(), 41);
+        'rows: for r in 0..W {
+            let n = M * r;
+            let v = &mut status[r as usize];
+            if !hughes(n) {
+                continue;
+            }
+            *v = 1;
+            if B.iter().any(|&k| n % 23 == k % 23) {
+                continue;
+            }
+            *v = 2;
+            let Some(fo) = branch(n) else { continue };
+            *v = 3;
+            if PS.iter().any(|&p| n % p == fo.0 % p) {
+                continue;
+            }
+            *v = 4;
+            let mut extra = Vec::new();
+            for &k in &u {
+                let mut add = false;
+                for &p in &PS {
+                    if n % p != k % p {
+                        continue;
+                    }
+                    if add {
+                        continue 'rows;
+                    }
+                    assert!(!B.contains(&k) && k != fo.0 && k % p != 0 && k <= 90);
+                    extra.push((k, gcd(k, M) * p));
+                    add = true;
+                }
+            }
+            *v = 5;
+            classes.push(class_data(r, fo, extra));
+        }
+        assert_eq!(status.iter().filter(|&&b| b >= 2).count(), 451 * 16);
+        Self { classes, status }
+    }
+}
+
+#[derive(Default)]
+struct Outcome {
+    c: [u64; 14],
+    kept: Vec<u64>,
+}
+impl Outcome {
+    fn late(&mut self, t: u64, _: &Class) { self.kept.push(t); }
+}
+// Para p>=29, hit[t mod p] enumera los k<=120 con p | M t-k.
+struct SievePrime {
+    p: u64,
+    rp: u64,
+    hit: Vec<u128>,
+}
+impl SievePrime {
+    fn new(p: u64) -> Self {
+        assert!((29..=MAXP).contains(&p) && MOD % p != 0);
+        let mut hit = vec![0u128; p as usize];
+        for t in 0..p {
+            let mut k = (M * t) % p;
+            if k == 0 {
+                k = p
+            }
+            while k <= FAST as u64 {
+                hit[t as usize] |= kbit(k);
+                k += p
+            }
+        }
+        Self {
+            p,
+            rp: u64::MAX / p,
+            hit,
+        }
+    }
+    #[inline(always)]
+    fn rem(&self, t: u64) -> usize {
+        let q = (((t as u128) * (self.rp as u128)) >> 64) as u64;
+        let v = t - q * self.p;
+        (if v >= self.p { v - self.p } else { v }) as usize
+    }
+}
+struct Sieves {
+    ps: Vec<SievePrime>,
+    ends: [usize; 7],
+}
+impl Sieves {
+    fn new() -> Self {
+        let ps = primes(MAXP as usize)
+            .into_iter()
+            .filter(|&p| p >= 29)
+            .map(|p| SievePrime::new(p as u64))
+            .collect::<Vec<_>>();
+        let ends = STEPS.map(|p| ps.partition_point(|x| x.p <= p));
+        assert_eq!(ends[3], 16);
+        Self { ps, ends }
+    }
+    #[inline]
+    fn scalar(&self, t: u64, mask: u128, group: usize, o: &mut Outcome, a: &Class) {
+        let mut start = if group == 0 { 0 } else { self.ends[group - 1] };
+        for (j, &end) in self.ends.iter().enumerate().skip(group) {
+            for p in &self.ps[start..end] {
+                if p.hit[p.rem(t)] & mask != 0 {
+                    return;
+                }
+            }
+            o.c[j + 7] += 1;
+            start = end;
+        }
+        o.late(t, a);
+    }
+}
+fn inverse(x: u64, p: u64) -> u64 {
+    let x = x % p;
+    (1..p)
+        .find(|u| (x * u) % p == 1)
+        .expect("paso no invertible")
+}
+const TILE: usize = 256;
+// Entrada j = máscara de los 64 residuos stride*(64*j..64*j+63).
+// Con t inicial arbitrario basta desplazar por t/(64*stride) mod p.
+struct Pattern {
+    p: usize,
+    inv: u64,
+    words: Vec<u64>,
+}
+impl Pattern {
+    fn new(q: &SievePrime, mask: u128, stride: u64) -> Self {
+        let p = q.p;
+        let d = stride % p;
+        let inv = inverse(64 * d, p);
+        let permitted: Vec<_> = (0..p)
+            .map(|i| q.hit[(d * i % p) as usize] & mask == 0)
+            .collect();
+        let i64mod = inverse64(p);
+        let mut words = vec![0u64; p as usize + TILE];
+        let mut u = 0u64;
+        for j in (0..p as usize + 63).rev() {
+            u = (u << 1) | (permitted[j % p as usize] as u64);
+            if j < p as usize {
+                words[(j as u64 * i64mod % p) as usize] = u
+            }
+        }
+        for j in p as usize..words.len() {
+            words[j] = words[j - p as usize]
+        }
+        Self {
+            p: p as usize,
+            inv,
+            words,
+        }
+    }
+    #[inline(always)]
+    fn offset(&self, t: u64) -> usize {
+        let p = self.p as u64;
+        ((t % p) * self.inv % p) as usize
+    }
+}
+fn inverse64(p: u64) -> u64 {
+    inverse(64, p)
+}
+struct Block {
+    start: usize,
+    patterns: Vec<Pattern>,
+    stride: u64,
+    mask: u128,
+}
+impl Block {
+    fn new(ss: &Sieves, mask: u128, stride: u64, start: usize) -> Self {
+        let patterns = ss.ps[start..ss.ends[4]]
+            .iter()
+            .map(|q| Pattern::new(q, mask, stride))
+            .collect();
+        Self {
+            start,
+            patterns,
+            stride,
+            mask,
+        }
+    }
+    fn run(&self, t0: u64, amount: u64, o: &mut Outcome, ss: &Sieves, a: &Class) {
+        if amount == 0 {
+            return;
+        }
+        let mut pos = [0usize; 64];
+        for (i, p) in self.patterns.iter().enumerate() {
+            pos[i] = p.offset(t0)
+        }
+        let mut temp = [u64::MAX; TILE];
+        let mut used = 0;
+        let sg = ss.ends.partition_point(|&e| e <= self.start);
+        while used < amount {
+            let n = (amount - used).min((64 * TILE) as u64);
+            let count = n.div_ceil(64) as usize;
+            let v = &mut temp[..count];
+            v.fill(!0);
+            if n % 64 != 0 {
+                v[count - 1] = (1u64 << (n % 64)) - 1
+            }
+            let mut last = 0;
+            for group in sg..5 {
+                let end = ss.ends[group] - self.start;
+                for (p, idx) in self.patterns[last..end].iter().zip(&mut pos[last..end]) {
+                    let pat = &p.words[*idx..*idx + count];
+                    for (w, &u) in v.iter_mut().zip(pat) {
+                        *w &= u
+                    }
+                    *idx = (*idx + count) % p.p;
+                }
+                o.c[7 + group] += v.iter().map(|w| w.count_ones() as u64).sum::<u64>();
+                last = end;
+            }
+            for (i, &word) in v.iter().enumerate() {
+                let mut z = word;
+                while z != 0 {
+                    let j = used + 64 * i as u64 + z.trailing_zeros() as u64;
+                    let t = t0 + j * self.stride;
+                    ss.scalar(t, self.mask, 5, o, a);
+                    z &= z - 1;
+                }
+            }
+            used += n;
+        }
+    }
+}
+// Enumeración por CRT de los restos permitidos, sin almacenar su producto.
+struct Layer {
+    p: u64,
+    step: u64,
+    inv: u64,
+    ok: Vec<u64>,
+    stage: usize,
+}
+struct Plan {
+    layers: Vec<Layer>,
+    block: Block,
+}
+impl Plan {
+    fn new(ss: &Sieves, mask: u128, crt: u64) -> Self {
+        Self::at(ss, mask, crt, 0, W)
+    }
+    fn at(ss: &Sieves, mask: u128, crt: u64, from: usize, stride: u64) -> Self {
+        let mut step = stride;
+        let mut layers = Vec::new();
+        for q in ss.ps.iter().skip(from).take_while(|q| q.p <= crt) {
+            let p = q.p;
+            let inv = inverse(step, p);
+            let ok: Vec<u64> = (0..p)
+                .filter(|&i| q.hit[i as usize] & mask == 0)
+                .map(|i| (i * inv) % p)
+                .collect();
+            let stage = STEPS.iter().position(|&x| x == p).map_or(0, |i| 7 + i);
+            layers.push(Layer {
+                p,
+                step,
+                inv,
+                ok,
+                stage,
+            });
+            step = step.checked_mul(p).unwrap();
+        }
+        let block = Block::new(ss, mask, step, from + layers.len());
+        Self { layers, block }
+    }
+    fn visit(&self, d: usize, t: u64, l: u64, h: u64, ss: &Sieves, o: &mut Outcome, a: &Class) {
+        if d == self.layers.len() {
+            let s = self.block.stride;
+            let first = first_after(l, t, s);
+            if first <= h {
+                self.block.run(first, 1 + (h - first) / s, o, ss, a)
+            }
+            return;
+        }
+        let q = &self.layers[d];
+        let adj = (t % q.p) * q.inv % q.p;
+        let stride = q.step * q.p;
+        for &x in &q.ok {
+            let b = if x >= adj { x - adj } else { x + q.p - adj };
+            let u = t + q.step * b;
+            if u > h {
+                continue;
+            }
+            if q.stage != 0 {
+                o.c[q.stage] += count_range(l, h, u, stride);
+            }
+            self.visit(d + 1, u, l, h, ss, o, a);
+        }
+    }
+}
+
+fn collect(l: u64,h: u64,crt: u64, wheel: &Wheel, ss: &Sieves, next: &AtomicUsize) -> Vec<u64> {
+    let mut o=Outcome::default();
+    while let Some(a)=wheel.classes.get(next.fetch_add(1,Ordering::Relaxed)) {
+        let top=h.min(a.cap_t());
+        if top<=l {continue}
+        let small=top.min((CUT/M as u128) as u64);
+        let mut t=first_after(l,a.r,W);
+        while t<=small {
+            ss.scalar(t,a.mask_at(n_of(t)),0,&mut o,a);
+            t+=W;
+        }
+        let start=small.max(l);
+        if top>start && first_after(start,a.r,W)<=top {
+            Plan::new(ss,a.mask,crt).visit(0,a.r,start,top,ss,&mut o,a);
+        }
+    }
+    assert_eq!(o.c[13] as usize,o.kept.len());
+    o.kept
+}
+
+fn main() {
+    use std::io::Write;
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    assert_eq!(args.len(),5);
+    let lo: u128=args[0].parse().unwrap();
+    let hi: u128=args[1].parse().unwrap();
+    let crt: u64=args[2].parse().unwrap();
+    assert!(24<=lo && lo<hi && hi<=125*10u128.pow(20) && hi-lo<=4*10u128.pow(20));
+    assert!(matches!(crt,31|37|41));
+    let l=(lo/M as u128) as u64;
+    let h=(hi/M as u128) as u64;
+    let wheel=Wheel::build();
+    let ss=Sieves::new();
+    assert_eq!(wheel.status.len(),W as usize);
+    assert_eq!(ss.ps.len(),163);
+    // Compare the surviving classes and mature masks with the separate gcd construction.
+    let mut text=String::new();
+    let mut id=0;
+    for a in &wheel.classes {
+        assert!(a.extra.len()<=120 && (a.fixed & kbit(a.fourteenth.0))!=0);
+        assert!(a.fixed & !a.forced==0 && a.forced & !a.mask==0);
+        if a.kill!=u64::MAX { assert!((a.kill as u128)<CUT); continue }
+        text.push_str(&format!("{} {} {} {} {}\n",id,a.r*M,MOD,a.mask as u64,a.mask>>64));
+        id+=1;
+    }
+    assert_eq!(id,2346);
+    assert_eq!(text,std::fs::read_to_string(&args[3]).unwrap());
+    let next=AtomicUsize::new(0);
+    let mut list=std::thread::scope(|s| {
+        let f=s.spawn(|| collect(l,h,crt,&wheel,&ss,&next));
+        let mut x=collect(l,h,crt,&wheel,&ss,&next);
+        x.append(&mut f.join().unwrap());
+        x
+    });
+    list.sort_unstable();
+    assert!(list.windows(2).all(|s|s[0]<s[1]));
+    let mut out=std::io::BufWriter::new(std::fs::File::create_new(&args[4]).unwrap());
+    for x in list {
+        assert!(l<x && x<=h);
+        out.write_all(&x.to_le_bytes()).unwrap();
+    }
+    out.flush().unwrap();
+}

@@ -1,0 +1,13 @@
+Convergent evidence manifest for claim C-97 (Kuramoto spurious local minima)
+Repository: https://github.com/saitama-90/Convergent-Intelligence (public)
+Commit: 6af6e78de9e40019c8718be6e69c3b38ceaaf2a0
+Files:
+- benchmark/discovery/kuramoto_rigorous_20261202_020826.json : sha256 18429e14e1f4cc58a2d090738dfce2823886cb303997cf23009324f1b91f53dc (size 27325)
+- benchmark/discovery/kuramoto_certified_campaign_20261202_035436.json : sha256 23b0757b740b8d7af52f603585d07c3df6a87c4b172b35356d9b557b3a7271ec (size 63973)
+Raw URLs:
+https://raw.githubusercontent.com/saitama-90/Convergent-Intelligence/6af6e78de9e40019c8718be6e69c3b38ceaaf2a0/benchmark/discovery/kuramoto_rigorous_20261202_020826.json
+https://raw.githubusercontent.com/saitama-90/Convergent-Intelligence/6af6e78de9e40019c8718be6e69c3b38ceaaf2a0/benchmark/discovery/kuramoto_certified_campaign_20261202_035436.json
+Verification commands:
+python scripts/build_kuramoto_rigorous_certificate.py --verify benchmark/discovery/kuramoto_rigorous_20261202_020826.json
+python scripts/register_open_experiment_candidates.py --verify-only
+Certificates: Krawczyk existence/uniqueness, positive-definite projected Hessian, order parameter < 1.

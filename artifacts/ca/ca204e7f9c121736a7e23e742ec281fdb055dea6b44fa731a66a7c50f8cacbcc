@@ -1,0 +1,22 @@
+"""Verifica exhaustivamente un diseño dado por una línea de enteros por bloque."""
+from argparse import ArgumentParser
+from itertools import combinations
+from pathlib import Path
+
+parser = ArgumentParser()
+parser.add_argument("v", type=int)
+parser.add_argument("k", type=int)
+parser.add_argument("archivo", type=Path)
+parser.add_argument("--parcial", action="store_true")
+args = parser.parse_args()
+blocks = [tuple(sorted(map(int, line.split()))) for line in args.archivo.read_text().splitlines()]
+if not blocks or any(
+    len(b) != args.k or len(set(b)) != args.k or b[0] < 1 or b[-1] > args.v for b in blocks
+):
+    parser.error("Bloque inválido")
+if len(set(blocks)) != len(blocks):
+    parser.error("Bloques duplicados")
+covered = {triple for block in blocks for triple in combinations(block, 3)}
+missing = sum(triple not in covered for triple in combinations(range(1, args.v + 1), 3))
+print(f"bloques={len(blocks)} cubiertos={len(covered)} faltantes={missing}")
+raise SystemExit(int(bool(missing) and not args.parcial))

@@ -1,0 +1,39 @@
+"""Riproduzione autoconsistente del claim Cairn C-100 (circle packing).
+
+Script usato come artifact "code" nella verifica macchina di Cairn Commons:
+gira in un container python:3.12-slim senza rete e confronta lo stdout con
+un SHA-256 atteso. Dati dei packing embedded (Packomania, CC), solo stdlib.
+
+    python scripts/cairn_reproduce_circle_packing.py
+"""
+# Self-contained reproduction of the Convergent circle-packing claim C-100.
+# Pure Python standard library only: no network, no dependencies.
+# Rebuilds the published optimal packings of n=10..20 equal circles in a unit
+# square from embedded coordinates and verifies containment and pairwise
+# separation with explicit margins, and the recomputed radius.
+import base64, itertools, json, zlib
+
+DATA = """eNqVWMuOLCcM/ZdeDyNsAzbzK9FdREoWd3MT5SElGs2/59DTVVBdhqkseuM6bQ72wca83yje3t5vP25vFF9uf/z8y/e//7y9xVdKxjEJcy755fb7b99//AX7T++3f9pXyaQ1F9Uk+Prv7S3E15hzqhqLRLGPlxkwvnKKlSjDfeWOS6IcoySStDkc/7sDo5YaTU3h5eEQC4tpFJaYVjjfX1IhEqsxrhaGlTJzYkr4lQ1JwoXBPUXqQKaaarWsyjxfOvhRvIgEcSs5mcWaKH98+3i5EW2JpGMiWWplQTyKl0gtEbFqsesUum1I5BkYlS0yW6kkYya5FgTVHsDR1BNOZKZFVLL1HXGOJedapAx57GssCcaUqWSKUJDtUT/hwnGZPY8DmzHjhUmNISR5uBxNQ3r6nneXg03HRDphHJgvkE/7uaect5TzIeVIeDZLKbZQnFIOHwkHEAHgnexg65l8BsIzziiJUtPejsN5iJxKBT3dA3oJOFk4tlJgjHNZ1wxPQHfh4Hu8iHSXDv6uLyJna3uZuYh8WvsuDtnEIUdxQB2oJ4Ia5YkDbkrCapF2fVZDnRMUEh6O+TPwaBrqhjFDjljOepgcIBao0Cyr0Z5LUBVFoYOge86rossI6kGvrp6/hkPBVBTidNhJNLLKQ+GoyA5XLnnB7/PPhrOPyOWyVaxuqkPZEDVDkdjcoYfCoiKpDOebFIktJeNLme8j+Cm5joyWNIMnenlaIMHHkOMSU8nlUVzSpp900A9XEXQjaNKRD/p/QWcvXHeq3dRFcYZRE3oqrQ5PYa2ZIWJWi+XewRl1U0oiznvdd5Yc/K+YOTCP2TPMY9aCTyqspMnSlFo4/HfOzcedyTm4CTvJ2RIlhTb2I7ybZChgTrqGoM9xhwB8aipvmspHTWk7ClAqeZdNXAFweDInG+LTbYNezkB09ox7ZdaUF8CZw4hDiobQqs1euTvV8TKzL7Jk6AFdhifgxGHMXDQRamRZMAzPIX5QHLa3Ro7LLJAzl9fiGC6nOlzOdfg62Xddlk2X5ahLV44DtVFTnQefzTPr6OK+3NnzYB59bOaZtbsIE9dh4jv4zsPUuxuSMIlJ8IMSnqNyz4tuedFDXkgJzb1dFsRJkHGrX1mZeq0fbD0LDhBzLyZG1XYjnwOv49yFuV3p0PeL0tYYYs/g4HlJ/wSc4FrrL7ndpVLfJuoyZhmRmOc4D3a/UuRqaP9Sh1JyXthDzoCEsTpZxDjLT/FovQajFDihd5V9uhojuEDOgALxVPROTHOfCeBfA40d75qEwtcpv6vYNhXbUcU5M2FMTCV5Kk7ow5j5cx9TR9sguifgKCbno+sEkcD9G5No5P22jAmIpaJSarE5cIIjNso14+5LvKR/Ah7Owvmj46QpbUk6zpmGy1TDkmv4H2QvBjtcjXa4rJawlEv4Wi93OddNzvUoZ8YMlVC63cnAVNFxSxu1OsFuGxT7BAS/SFRwTlp/X+Fcf6w5tWERVcF6sIUNWcJNlQcg6l67Scs+bVRUJfyGJxwYi7SLjOEKocuNUCGmiOHLqJ6FnWt7R6L+nuf6iMlqyoLxOw3kHVaYAaA8aAID787+tMl2UEpzF0vU4W3lvPQE6WTCQ85ckkIcltATiixZttdOFGyUcqHFvj9vd+3Aaa3Mw41xs/nI2u+BD5PU8QycpUoUufVFOw48Zw1Se29Vwaj1GHl4e1/n4/t6e3RGv9J7sTifFiukpV1Q+6vJYBtOwRPwWPxPH10n3F5KWlrzMPXWJOjHjL2lOXCCw43EMiOFqciS/gl4OCPnj66TmHG+cVPRPDybebROQBcXfI/O0sF1GZdffTdewHxqTlB8oJdUf3Enq3H51Xfjadan5ujyAPz28fEfUtwCmQ=="""
+
+def verify(n, packing):
+    points = packing["points"]
+    radius = packing["radius"]
+    inside = min(min(0.5 - radius - abs(p["x"]), 0.5 - radius - abs(p["y"])) for p in points)
+    pair = min((((points[i]["x"] - points[j]["x"]) ** 2 + (points[i]["y"] - points[j]["y"]) ** 2) ** 0.5 - 2 * radius) for i, j in itertools.combinations(range(n), 2)) if n > 1 else 0.0
+    boundary = min(0.5 - abs(p["x"]) for p in points)
+    pairwise = min((((points[i]["x"] - points[j]["x"]) ** 2 + (points[i]["y"] - points[j]["y"]) ** 2) ** 0.5 / 2) for i, j in itertools.combinations(range(n), 2)) if n > 1 else boundary
+    computed = min(boundary, pairwise)
+    difference = computed - radius
+    ok = inside >= -1e-9 and pair >= -1e-9 and abs(difference) <= 1e-9
+    print(f"n={n}: computed_radius={computed:.12f} delta={difference:+.2e} inside_margin={inside:+.2e} pair_margin={pair:+.2e} ok={ok}")
+    return ok
+
+def main():
+    data = json.loads(zlib.decompress(base64.b64decode(DATA)).decode())
+    all_ok = True
+    for key in sorted(data, key=int):
+        all_ok = verify(int(key), data[key]) and all_ok
+    print("RESULT: CONVERGENT-CIRCLE-PACKING-VERIFIED" if all_ok else "RESULT: FAILED")
+    raise SystemExit(0 if all_ok else 1)
+
+main()

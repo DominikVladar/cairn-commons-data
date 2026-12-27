@@ -1,0 +1,306 @@
+# Cycle 1030 — carrying cycle + one executed target:
+# BOTH remaining (OGF-PM2) proof targets are PROVEN.
+# (OGF-PM2-19H3): the reduced-filter identity
+# 3R = 4^k + 2 * 4^{z_f} at (19, 6, 3), cap 3/4,
+# equality iff the reduced multiset is an s = 1
+# shape. (OGF-PM2-19H1): the one-value count,
+# ratio constant 1/2 on the (19, {1}) class.
+# With this cycle, ALL TEN instances of the
+# Cycle 1027 (OGF-PM2) table are decided — the
+# family's cap questions are ALL DECIDED.
+# PATTERN LEVEL ONLY: nothing here certifies
+# any prime.
+
+status: PROVEN (the two executed proof targets,
+at their filed pattern-level category; the
+corroboration exercise of sec.2 is CHECKED-grade;
+the carried record stands as filed)
+provenance: cycle 1030 coordinator, 2026-11-28.
+Sources of record: CHECKPOINT.md "Cycle 1029
+synthesis" and "Cycle 1030 targets" (read at
+cycle open); cycle1029/FINDINGS.md;
+cycle1029/theory/SMALL_SUBGROUP_SCOPING.md
+(the candidate statements, secs.2-3);
+cycle1024/theory/ALLQR_CAP_PROOF.md secs.0-5
+(the transplant template);
+cycle1028/theory/QR11_PROOF.md (esp. sec.6);
+cycle1027/ogfpm2/PREREG.md sec.1 (the reduced
+filter, pinned); cycle1027/ogfpm2/
+ogfpm2_rows.json (the filed per-pair record
+the corroboration reads); lens1/CYCLE2_LEMMA.md
+secs.0, 3 (framework definitions);
+sources/SieveFunctions.m (SHA-256 re-verified
+this cycle:
+ff5131797f319e72d7f7cb39870e73b54549673f367be9d7a3f953
+b1093fc9bd)
+recompute: python3 cycle1030/h3check/h3_check.py
+(the corroboration exercise; the proofs are
+cycle1030/theory/H3_H1_PROOF.md, hand-checkable)
+
+Rule 1 fidelity sign-off: signed by the cycle
+coordinator acting as checker. LIMITATION,
+stated plainly as in Cycles 85-1029: the
+checker is the cycle's author; the definitions
+the results rest on were re-read at source this
+cycle — the formal ratio, m, PhiS, and the
+reduced filter against cycle1027/ogfpm2/
+PREREG.md sec.1 and lens1/CYCLE2_LEMMA.md
+secs.0, 3 (subset-product counts over DISTINCT
+prime factors of K_l; PhiS = (l-1) R / 4^k;
+ratio = PhiS / (2m); m = gcd(e_1, ..., e_k,
+l-1); reduced logs f_i = e_i / m_0 with
+c_{m_0 j} = d_j); the two candidate statements
+against cycle1029/theory/
+SMALL_SUBGROUP_SCOPING.md sec.2 (the (19, 3)
+entry: quotient Z/3, a-table (4, 1, 1),
+candidate identity 3R = 4^k + 2 * 4^{z_f},
+m in {6, 18} split, equality iff an s = 1
+reduced shape; the (19, {1}) entry: quotient
+Z/1, ratio constant 1/2); the transplant steps
+against cycle1024/theory/ALLQR_CAP_PROOF.md
+secs.1-3; the s = 1 count the equality
+characterisation must agree with against
+cycle1028/theory/QR11_PROOF.md sec.6 and
+SMALL_SUBGROUP_SCOPING.md sec.1 (at h = 3:
+h/4 = 3/4). No second human or independent
+agent check exists for this cycle. The sec.2
+corroboration paths (subset sums over Z/18
+from the filed residues) are independent of
+the proofs' algebra and of Cycle 1027's two
+paths as code paths, not independent checkers.
+fidelity: signed by cycle 1030 coordinator (checker),
+definitions at CHECKPOINT.md "Cycle 1029 synthesis" +
+"Cycle 1030 targets"; cycle1027/ogfpm2/PREREG.md sec.1;
+cycle1029/theory/SMALL_SUBGROUP_SCOPING.md sec.2
+
+## 1. Target 1 — mwrank harvest: CARRIED, not executed
+
+No parent signal; ALL_RUNG1_DONE has not been
+signalled and no return exists at home (verified
+this cycle: laptop_returns/w69_mwrank/ is absent).
+The laptop was not touched; nothing was staged or
+launched; no target output was read. Fleet record
+stands as in the Cycle 1029 synthesis (parent check
+~22:17 PT 2026-11-27): control set COMPLETE — 337
+rc=0 clean (only clean control); 993217 rc=124;
+2521 rc=134 (descent Rank = 2 agrees; crash in the
+point search); 995593 rc=124 (partial progress,
+incomplete rung); 1297 rc=134 (descent Rank = 3
+agrees; same crash signature); 993001 rc=124 — with
+the driver on the first target curve and four
+targets queued after it. No sec.5.3 verdict entered
+or implied; 998281 not forced; the W69-4 fallback
+trigger judgement belongs to the harvest and was
+not made.
+
+## 2. Target 2 — (OGF-PM2-19H3) and
+## (OGF-PM2-19H1): BOTH PROVEN
+
+Record: cycle1030/theory/H3_H1_PROOF.md
+(secs.0-6; its Rule 2 scan at sec.5; status and
+the family closure at sec.6). Corroboration:
+cycle1030/h3check/h3_check.py (Rule 2 scan:
+h3_check_scan.txt; results: h3_results.json).
+
+What was charged (targets item 14): execute the
+two class-(b) proof targets named in Cycle 1029 —
+(OGF-PM2-19H3), the transplant of
+ALLQR_CAP_PROOF secs.1-3 to the reduced filter
+at (l, m_0, h) = (19, 6, 3) with the halving
+identification replaced by c_{6j} = d_j and the
+case split on m_red in {1, 3}, equality
+characterisation included; and (OGF-PM2-19H1),
+the one-value subset count, which also closes
+the j = 0 subcase of the (19, {+-1}) class.
+
+(OGF-PM2-19H3) — PROVEN (proof secs.1-3).
+Step 1: the reduction identification — subset
+sums of the e_i lie in the subgroup 6 * Z/18,
+and division by 6 (the isomorphism
+6 * Z/18 -> Z/3) gives c_{6j} = d_j, c_g = 0
+off 6 * Z/18, hence R = sum_j d_j^2. Step 2:
+the Z/3 roots-of-unity filter on the reduced
+logs, a_3 = (4, 1, 1) — the Cycle 1024 table,
+since the quotient is the same Z/3. Step 3:
+term evaluation gives the identity
+
+    3R = 4^k + 2 * 4^{z_f},
+
+z_f = #{i : f_i = 0}; and m = 6 * m_red with
+m_red = gcd(f_1, ..., f_k, 3) in {1, 3}
+(re-derived from the definition of m), so
+
+    ratio = (1 + 2 * 4^{z_f - k}) / (2 * m_red).
+
+Case m_red = 3 forces every f_i = 0, z_f = k,
+ratio exactly 1/2. Case m_red = 1 forces
+z_f <= k - 1 (z_f = k would give m_red = 3),
+ratio <= 3/4, strictly increasing in z_f, with
+equality iff z_f = k - 1 — exactly one nonzero
+reduced log, an s = 1 reduced shape (s := k -
+z_f), agreeing with the s = 1 test at h = 3
+(h/4 = 3/4). No realised index is imported:
+unlike shift 7, no prime is forced into K_19
+for n = 1 (mod 24) (K_19 is odd there), and
+none is needed — the case split is abstract,
+as in Cycle 1024 sec.3.
+
+(OGF-PM2-19H1) — PROVEN (proof sec.4). Every
+e_i = 0: c_0 = 2^k is the only subset count,
+R = 4^k, m = gcd(0, ..., 0, 18) = 18, ratio =
+18 * 4^k / (2 * 18 * 4^k) = 1/2 for every k —
+the constant ratio, the degenerate reduced
+filter over Z/1. This is also the executed
+j = 0 subcase of (19, {+-1}): the patterns of
+that class with no factor = -1 (mod 19) are
+exactly this class, completing Cycle 1029's
+"ratio identically 1/2 on the whole
+(19, {+-1}) class" at proof level.
+
+Corroboration (CHECKED-grade; exact integer /
+Fraction arithmetic throughout; script
+h3_check.py, scan h3_check_scan.txt filed
+BEFORE the run): (i) Tuple level — the
+identity, the cap, and the equality
+characterisation hold on all 1,093 ordered
+tuples over Z/3 of lengths 0..6, 0 failures
+(42 equality cases, all m_red = 1 with
+z_f = k - 1; the m_red = 3 tuples are exactly
+the all-zero tuples, each at ratio 1/2).
+(ii) Realised level — an independent path
+(discrete logs base 2 mod 19 constructed by
+repeated multiplication, asserted bijective
+with log 7 = 6, log 11 = 12; subset sums over
+Z/18 from the filed residues) reproduces the
+filed R, m, and ratio on all 3,054 Cycle 1027
+rows at l = 19, 0 disagreements. The (19, 3)
+class in the rows (all logs in {0, 6, 12},
+cross-checked against the filed h in {1, 3})
+is exactly the 199 covered primes of the
+Cycle 1027 table — every class member has
+ratio <= 3/4 < 1, so class and coverage
+coincide — and the identity and cap hold on
+all 199 realised patterns, 0 failures: exactly
+90 at ratio 3/4, every one an s = 1 reduced
+shape as characterised, the remaining 109
+below 3/4. The (19, {1}) class is exactly the
+34 covered primes, each with R = 4^k, m = 18,
+ratio exactly 1/2, 0 failures.
+
+Rule 2 scan of the corroboration script
+(h3_check_scan.txt): AST walk finds 0 Div
+BinOps and 0 float constants; the single
+FloorDiv hit is x // 6 applied to x in
+{0, 6, 12} — the exact reduction division of
+proof sec.1, named here per Rule 2 (exact on
+its domain, not a float path). All ranges are
+the full charged ranges, asserted in-script
+(1,093 tuples; 3,054 rows; class counts 199 /
+90 / 34 are check() assertions, not inputs).
+No early exits, no try/except, no defaults or
+fallbacks on the data load.
+
+FAMILY CLOSURE. With these two proofs, every
+cap question of the (OGF-PM2) family is
+decided. The ten instances of the Cycle 1027
+table: (11, QR), (23, QR), (19, QR), (31, QR)
+— cap < 1 PROVEN FALSE in Cycle 1028 (the
+first by the Z/5 identity's s = 1 value 5/4,
+the rest by the same s = 1 count);
+(19, |H_0| = 6), (31, |H_0| = 10),
+(31, |H_0| = 5) — cap < 1 PROVEN FALSE in
+Cycle 1029 by the general s = 1 test (ratios
+3/2, 5/2, 5/4; the test kills exactly h >= 4);
+(19, {+-1}) — DECIDED affirmatively by
+(OGF-PM1) in Cycle 1029 (ratio identically
+1/2; the j = 0 subcase executed this cycle as
+(OGF-PM2-19H1)); (19, |H_0| = 3) — PROVEN
+here, identity + cap 3/4; (19, {1}) — PROVEN
+here, ratio constant 1/2. The (OGF-PM2)
+family's cap questions are ALL DECIDED, and
+the line carries as decided; it re-opens only
+on a named reason. Scope fence as filed
+throughout: pattern level only; every realised
+member of every class here has (n/19) = +1
+(or its instance's +1 side), shift 19 is not
+budget-admissible for them, and no cap —
+proved or disproved — certifies any prime.
+(N7+-REMAIN) remains OPEN and untouched.
+
+## 3. Standing items, verified unchanged this cycle
+
+Gate-1 item DISCHARGED (Gate 1 in full PASSED under
+the Cycle 491 registration; filed Cycle 87/89
+verdicts stand as filed). (U1) NOT supplied; B-rem
+(G1-G6) UNDISCHARGED, still the gate on any
+kappa = 4/5 computation — none run or authorised.
+G1 re-derivation SCOPED (Cycle 1020): NOT viable
+from on-disk material; text acquisition (FI Opera
+de Cribro Ch. 11 / DHR Ch. 15/17, library channel)
+is the only honest discharge route; reopening
+conditions (R-a)/(R-b)/(R-c) as filed. Route (b)
+NOT OBTAINED. Q90 stands. Control 4 not revived.
+Form (W) gated on (B-1)-(B-3). F5/leochlon:
+read-only watch per Cycle 1018 (repo 404; re-opens
+only if publicly readable). Brady iteration-rules
+successor: READY TO REGISTER WHEN ITS TRIGGER
+EXISTS (trigger: a non-positive exit of the primary
+C74-U1C decider, whose kappa = 4/5 run has never
+run and remains B-rem-gated). W64-4 RESTS under
+(R1)-(R3). Gate B CLOSED. S-B3c RESTS at height 6.
+Detector rests at its frozen standard. The e = 59
+ladder line rests. PR-72 remains OUT of the queue
+(UNFROZEN). MINE-1 CLOSED as filed (Cycle 1022:
+DECIDED-FAIL). FP-1 DECIDED (Cycle 1026: verdicts
+VOID by its sec.8 control; the learned-rule route
+closed at that rule class/feature family).
+(N7+-QR) DECIDED (Cycle 1022); the all-QR
+identity-and-cap lemma PROVEN (Cycle 1024);
+(OGF-PM1) DECIDED (Cycle 1026: PROVEN, census-
+clean); (OGF-PM2) measurement DECIDED (Cycle
+1027); (OGF-PM2-QR11) DECIDED (Cycle 1028:
+identity PROVEN, cap question decided
+negatively, the remaining index-2 instances
+decided negatively by the same obstruction);
+the six smaller-subgroup instances SCOPED in
+Cycle 1029 (three closed negatively by the
+s = 1 shape, (19, {+-1}) decided by (OGF-PM1),
+(19, |H_0| = 3) and (19, {1}) named as Cycle
+1030 proof targets) and DECIDED in Cycle 1030
+(sec.2: both proof targets PROVEN; the
+(OGF-PM2) family's cap questions are ALL
+DECIDED). (N7+-REMAIN) remains OPEN.
+SieveFunctions.m READ-ONLY, never executed
+(SHA-256 re-verified this cycle, in the
+provenance line). Registry: 29 entries,
+unchanged (holdout registry counted this cycle:
+29 entries, per FRONTIER.md regeneration).
+
+## 4. Build incidents (disclosed)
+
+None in the corroboration: the script completed
+on its first execution after its Rule 2 scan,
+with 0 failures on every check; no registration
+governed the run (the proofs are the target;
+the script exercises them against the filed
+Cycle 1027 rows and the full tuple range, with
+its checks stated in its header and scan), and
+no filed quantity changed.
+
+Bookkeeping: the CHECKPOINT append was built
+by byte-level splice from the filed Cycle 1030
+targets section (items 1-13 and 15 extracted as
+byte blocks with their trailing separators;
+item 6 renumbered WILD-1029 -> WILD-1030 only;
+item 14's head preserved, its tail rewritten
+with the family closure), appended at the true
+end after verifying the file's final bytes
+(the file ended "...COMPUTED-grade scoped
+verdicts only.\n", a single trailing newline,
+so the appendage opens with the blank line of
+the house separator). Verification after the
+append: prefix byte-identical (SHA-256 of the
+first 9,567,074 bytes unchanged), header census
++2, tail chain ...1029 synthesis -> 1030
+targets -> 1030 synthesis -> 1031 targets each
+exactly once.

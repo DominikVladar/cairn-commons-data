@@ -1,0 +1,194 @@
+// Verificador del auditor. Lee clases aritméticas en n, no datos de la ejecución que se audita.
+// Los saltos iniciales recorren todas las posiciones de un periodo pequeño por suma.
+// Los patrones se elaboran tachando en orden creciente y sin usar inversas modulares.
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cassert>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+#include <numeric>
+using namespace std;
+using u=uint64_t;
+using z=__uint128_t;
+static_assert(sizeof(u)==8 && sizeof(z)==16);
+constexpr u M=360360, J=29*31*37, TROZO=1152;
+z valor(const string& s){
+    z r=0;
+    for(char c:s){assert(c>='0'&&c<='9');r=r*10+(c-'0');}
+    return r;
+}
+vector<int> primos(){
+    vector<int> ps;
+    for(int p=29;p<=1021;p++){
+        bool b=true;
+        for(int i=2;i*i<=p;i++)if(p%i==0)b=false;
+        if(b)ps.push_back(p);
+    }
+    assert(ps.size()==163 && ps.back()==1021);
+    return ps;
+}
+struct Tabla {
+    u p;
+    vector<unsigned char> permitidos;
+    vector<u> palabras;
+    vector<unsigned> indice;
+    Tabla(unsigned primo, z filas, u paso, int corte):p(primo),permitidos(primo,1){
+        // Primero se imponen los residuos sobre n. Después se traduce a t=n/M.
+        vector<bool> ok(p,true);
+        for(unsigned k=1;k<=120;k++)
+            if((filas>>(k-1))&1)ok[k%p]=false;
+        for(u t=0;t<p;t++)permitidos[t]=ok[(M*t)%p];
+        if(p<=u(corte)||p>199)return;
+        palabras.assign(p+TROZO,~u(0));
+        indice.assign(p,p);
+        u r=0;
+        const u paso_p=paso%p;
+        assert(paso_p!=0);
+        for(u i=0;i<64*p;i++){
+            if(!permitidos[r])palabras[i/64]&=~(u(1)<<(i%64));
+            if(i%64==0){
+                assert(indice[r]==p);
+                indice[r]=i/64;
+            }
+            r+=paso_p;
+            if(r>=p)r-=p;
+        }
+        assert(r==0);
+        for(u i=p;i<palabras.size();i++)palabras[i]=palabras[i%p];
+    }
+    inline void recortar(u * __restrict datos, u inicio, u len)const{
+        auto * __restrict w=palabras.data()+indice[inicio%p];
+        for(u i=0;i<len;i++)datos[i]&=w[i];
+    }
+};
+struct Barrido{
+    u L,H;
+    array<u,8> c{};
+    vector<Tabla> tablas;
+    vector<int> ps=primos();
+    vector<u> aceptar;
+    array<unsigned,7> fin{};
+    z mask=0;
+    u salto=0;
+    Barrido(z bajo, z alto){
+        L=u(bajo/M)+1;H=u(alto/M);
+        assert(z(L-1)*M<=bajo&&z(L)*M>bajo&&z(H)*M<=alto&&z(H+1)*M>alto);
+        unsigned i=0;
+        for(int to: {31,43,61,97,199,499,1021})fin[i++]=upper_bound(ps.begin(),ps.end(),to)-ps.begin();
+    }
+    void preparar(z filas,u nuevo,int corte){
+        if(mask==filas&&salto==nuevo)return;
+        mask=filas; salto=nuevo;
+        tablas.clear();
+        for(int p:ps)tablas.emplace_back(p,filas,salto,corte);
+    }
+    u primero(u a,u d)const{
+        assert(a<d);
+        if(a>=L)return a;
+        return a+((L-a+d-1)/d)*d;
+    }
+    u cuantos(u a,u d)const{
+        u t=primero(a,d);
+        return (t>H?0:1+(H-t)/d);
+    }
+    inline void completar(u t){
+        for(unsigned i=fin[4];i<fin[5];i++){
+            auto &b=tablas[i];
+            if(!b.permitidos[t%b.p])return;
+        }
+        c[6]++;
+        for(unsigned i=fin[5];i<fin[6];i++){
+            auto &b=tablas[i];
+            if(!b.permitidos[t%b.p])return;
+        }
+        c[7]++;
+        aceptar.push_back(t);
+    }
+    void avanzar(u a, bool familia){
+        u t=primero(a,salto);
+        if(t>H)return;
+        u pendientes=1+(H-t)/salto;
+        alignas(64) u datos[TROZO];
+        while(pendientes){
+            u usados=min(pendientes,64*TROZO);
+            u n=(usados+63)/64;
+            fill_n(datos,n,~u(0));
+            if(usados%64)datos[n-1]>>=(64-usados%64);
+            unsigned init=familia?fin[1]:3;
+            u vivos=usados;
+            for(unsigned g=familia?2:1;g<=4&&vivos;g++){
+                for(unsigned j=init;j<fin[g];j++)tablas[j].recortar(datos,t,n);
+                vivos=0;
+                for(u i=0;i<n;i++)vivos+=popcount(datos[i]);
+                c[g+1]+=vivos;
+                init=fin[g];
+            }
+            if(vivos)for(u i=0;i<n;i++){
+                u w=datos[i];
+                while(w){
+                    auto idx=64*i+countr_zero(w);
+                    assert(idx<usados);
+                    completar(t+idx*salto);
+                    w&=w-1;
+                }
+            }
+            t+=usados*salto;
+            pendientes-=usados;
+        }
+        assert(t>H&&t-salto<=H);
+    }
+    void clase(u residuo,u modulo,z filas,bool familia){
+        assert(residuo<modulo && modulo%M==0 && residuo%M==0);
+        u r=residuo/M,d=modulo/M;
+        c[0]+=cuantos(r,d);
+        if(familia){
+            preparar(filas,d,43);
+            c[2]+=cuantos(r,d);
+            avanzar(r,true);
+        }else{
+            preparar(filas,d*J,37);
+            // Todos los índices de un periodo. No hay fórmula CRT para pasar a las hojas.
+            for(u a=r;a<d*29*31;a+=d){
+                if(!tablas[0].permitidos[a%29]||!tablas[1].permitidos[a%31])continue;
+                c[1]+=cuantos(a,d*29*31);
+                for(u b=a;b<d*J;b+=d*29*31){
+                    if(tablas[2].permitidos[b%37])avanzar(b,false);
+                }
+            }
+        }
+    }
+};
+int main(int argc,char**argv){
+    assert(argc==8);
+    bool fam=string(argv[1])=="familia";assert(fam||string(argv[1])=="todas");
+    z low=valor(argv[2]),high=valor(argv[3]);
+    assert(low>=valor(fam?"1000000000000000":"10000000000000"));
+    assert(low<high&&high<=valor("1000000000000000000000000"));
+    u ca=stoull(argv[4]),cb=stoull(argv[5]);assert(ca<cb);
+    ifstream in(argv[6]); assert(in.good());
+    Barrido b(low,high);
+    u idx,r,d,lo,hi,num=0;
+    while(in>>idx>>r>>d>>lo>>hi){
+        assert(idx==num++);
+        assert(d==(fam?2511890175680645760ULL:42833831040ULL));
+        if(ca<=idx&&idx<cb)b.clase(r,d,(z(hi)<<64)+lo,fam);
+    }
+    assert(in.eof()&&num==(fam?40870:2346)&&cb<=num);
+    sort(b.aceptar.begin(),b.aceptar.end());
+    assert(adjacent_find(b.aceptar.begin(),b.aceptar.end())==b.aceptar.end());
+    cout<<argv[1]<<" "<<argv[2]<<" "<<argv[3]<<" "<<ca<<" "<<cb<<"\n";
+    for(auto count:b.c)cout<<count<<" ";
+    cout<<"\n";
+    ofstream out(argv[7],ios::binary);
+    for(u t:b.aceptar){
+        assert(b.L<=t&&t<=b.H);
+        out.write(reinterpret_cast<const char*>(&t),8);
+    }
+    out.flush();
+    assert(out.good()&&b.aceptar.size()==b.c[7]);
+}

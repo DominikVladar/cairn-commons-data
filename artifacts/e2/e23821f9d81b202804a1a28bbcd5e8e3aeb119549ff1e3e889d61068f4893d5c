@@ -1,0 +1,47 @@
+{
+  "experiment": "site percolation threshold on the square lattice (Monte Carlo)",
+  "field": "probability / statistical physics",
+  "taken_at_utc": "2026-12-08T11:05:03+00:00",
+  "result": {
+    "lattice_size": 40,
+    "trials_per_p": 60,
+    "rows": [
+      {
+        "p": 0.5,
+        "crossing_probability": 0.0
+      },
+      {
+        "p": 0.54,
+        "crossing_probability": 0.05
+      },
+      {
+        "p": 0.56,
+        "crossing_probability": 0.15
+      },
+      {
+        "p": 0.58,
+        "crossing_probability": 0.4
+      },
+      {
+        "p": 0.6,
+        "crossing_probability": 0.6333333333333333
+      },
+      {
+        "p": 0.62,
+        "crossing_probability": 0.8333333333333334
+      },
+      {
+        "p": 0.64,
+        "crossing_probability": 0.9333333333333333
+      },
+      {
+        "p": 0.68,
+        "crossing_probability": 1.0
+      }
+    ],
+    "pc_estimate": 0.59,
+    "known_pc": 0.592746,
+    "absolute_error": 0.0027
+  },
+  "caveat": "finite-size Monte Carlo estimate; the resolution is the p-grid step, so the estimate is coarse and NOT used to claim a new threshold"
+}

@@ -1,0 +1,168 @@
+"""Codifica sustituciones de bloques como CNF DIMACS."""
+from argparse import ArgumentParser
+from itertools import combinations
+from pathlib import Path
+
+parser = ArgumentParser()
+parser.add_argument("--pares", action="store_true")
+parser.add_argument("--v", type=int, default=78)
+parser.add_argument("--k", type=int, default=24)
+parser.add_argument("original", type=Path)
+parser.add_argument("cnf", type=Path)
+parser.add_argument("retirados", type=int, nargs="+")
+args = parser.parse_args()
+blocks = [sorted(map(int, line.split())) for line in args.original.read_text().splitlines()]
+width = len(args.retirados)
+assert width in (4, 5) and len(blocks) == 56
+assert all(len(b) == len(set(b)) == args.k and 1 <= b[0] <= b[-1] <= args.v for b in blocks)
+assert len(set(args.retirados)) == width and all(0 <= i < len(blocks) for i in args.retirados)
+fixed = {t for i, block in enumerate(blocks) if i not in args.retirados
+         for t in combinations(block, 3)}
+required = [t for t in combinations(range(1, args.v + 1), 3) if t not in fixed]
+points = sorted({p for t in required for p in t})
+clauses = []
+last = width * len(points)
+membership = {(p, b): width*i+b+1 for i, p in enumerate(points) for b in range(width)}
+
+
+def variables(count):
+    global last
+    result = list(range(last + 1, last + count + 1))
+    last += count
+    return result
+
+
+for triple in required:
+    witnesses = variables(width)
+    clauses.append(witnesses)
+    for b, witness in enumerate(witnesses):
+        clauses.extend([-witness, membership[p, b]] for p in triple)
+
+def at_most(literals, capacity):
+    if capacity == 0:
+        clauses.extend([-literal] for literal in literals)
+        return
+    prefix = []
+    for chosen in literals:
+        current = variables(min(len(prefix) + 1, capacity))
+        clauses.append([-chosen, current[0]])
+        for i, old in enumerate(prefix):
+            clauses.append([-old, current[i]])
+            if i + 1 < capacity:
+                clauses.append([-chosen, -old, current[i + 1]])
+            else:
+                clauses.append([-chosen, -old])
+        prefix = current
+
+
+for block in range(width):
+    at_most([membership[p, block] for p in points], args.k)
+
+# Lower bounds on membership, from links of still uncovered triples.
+links = {p: {} for p in points}
+for a, b, c in required:
+    for p, q, r in ((a, b, c), (b, a, c), (c, a, b)):
+        links[p].setdefault(q, set()).add(r)
+        links[p].setdefault(r, set()).add(q)
+lower_by_point = {}
+for p, link in links.items():
+    degree = len(link)
+    lower = 1
+    link_capacity = args.k - 1
+    if degree > link_capacity:
+        omit = degree - link_capacity
+        eligible = set(link)
+        while len(eligible) >= 2 * omit:
+            next_eligible = {q for q in eligible if len(eligible - link[q] - {q}) >= omit}
+            if next_eligible == eligible:
+                break
+            eligible = next_eligible
+        lower = 2 if len(eligible) >= 2 * omit else 3
+    doubled_edges = sum(map(len, link.values()))
+    if degree > 3 * link_capacity or doubled_edges > 3 * link_capacity * (link_capacity - 1):
+        lower = 4
+    if width == 5 and (degree > 4 * link_capacity or doubled_edges > 4 * link_capacity * (link_capacity - 1)):
+        lower = 5
+    # For p fixed, every neighbor q requires ceil(codegree/22)
+    # shared occurrences. A matching of incompatible single
+    # occurrences raises this combined lower bound.
+    single = {q for q, adjacent in link.items() if len(adjacent) <= args.k - 2}
+    unused = set(single)
+    extra = 0
+    for q in sorted(single):
+        if q not in unused:
+            continue
+        compatible = sorted(link[q] & unused)
+        for r in compatible:
+            if len(link[q] | link[r]) > args.k - 1:
+                unused.difference_update((q,r))
+                extra += 1
+                break
+    need = sum((len(adjacent) + args.k - 3) // (args.k - 2)
+               for adjacent in link.values()) + extra
+    lower = max(lower, (need + args.k - 2) // (args.k - 1))
+    lower_by_point[p] = lower
+    clauses.extend([membership[p, b] for b in subset] for subset in combinations(range(width), width + 1 - lower))
+
+# Every extra occurrence beyond the link lower bound spends a slot.
+# The kth extra indicator is forced as soon as the point uses lower+k labels.
+slack = args.k * width - sum(lower_by_point.values())
+if slack < 0:
+    clauses.append([])
+    slack = 0
+extras = []
+for p, lower in lower_by_point.items():
+    for threshold in range(lower + 1, width + 1):
+        (extra,) = variables(1)
+        extras.append(extra)
+        for subset in combinations(range(width), threshold):
+            clauses.append([extra, *(-membership[p, b] for b in subset)])
+at_most(extras, slack)
+
+# Swap interchangeable points to sort their 4-bit membership patterns.
+fixed_blocks = [set(b) for i, b in enumerate(blocks) if i not in args.retirados]
+for p in range(1, 40) if args.v == 78 else ():
+    q = p + 39
+    if p not in links or q not in links or any((p in b) != (q in b) for b in fixed_blocks):
+        continue
+    for high in range(1, 1 << width):
+        for low in range(high):
+            clauses.append([
+                -membership[point, b] if pattern & (1 << b) else membership[point, b]
+                for point, pattern in ((p, high), (q, low)) for b in range(width)
+            ])
+if args.pares:
+    codegrees = {}
+    for triple in required:
+        for pair in combinations(triple, 2):
+            codegrees[pair] = codegrees.get(pair, 0) + 1
+    for (p, q), degree in codegrees.items():
+        minimum = (degree + args.k - 3) // (args.k - 2)
+        shared = variables(width)
+        for b, witness in enumerate(shared):
+            clauses.extend(([-witness, membership[p, b]], [-witness, membership[q, b]]))
+        if minimum > width:
+            clauses.append([])
+        else:
+            clauses.extend(list(choice) for choice in combinations(shared, width + 1 - minimum))
+
+# Minimize the flattened incidence matrix in row-major order, with
+# columns read from width - 1 to 0. A descending adjacent pair of
+# columns or a descending interchangeable pair of rows would admit
+# a strictly smaller matrix. This is compatible with the twin clauses.
+for right in range(width - 1):
+    prefix = []
+    for point in points:
+        first = membership[point, right + 1]
+        second = membership[point, right]
+        clauses.append([*prefix, -first, second])
+        (equal_so_far,) = variables(1)
+        clauses.append([*prefix, first, second, equal_so_far])
+        clauses.append([*prefix, -first, -second, equal_so_far])
+        prefix = [-equal_so_far]
+
+with args.cnf.open("w") as out:
+    out.write(f"p cnf {last} {len(clauses)}\n")
+    for clause in clauses:
+        out.write(" ".join(map(str, clause)) + " 0\n")
+print(f"retirados={args.retirados} tríos={len(required)} variables={last} cláusulas={len(clauses)}")

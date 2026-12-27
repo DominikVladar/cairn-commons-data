@@ -1,0 +1,31 @@
+# Guida del revisore — C-101: Teoria dei numeri: numeri quasi perfetti (sigma(n)=2n-1)
+
+Claim pubblico su Cairn Commons. **Non serve accedere al repository del
+progetto né all'account personale dell'autore**: questa guida e gli
+artefatti allegati al claim sono tutto ciò che serve per la revisione.
+
+## Cosa afferma il claim
+Ricerca esaustiva fino a 1.000.000 (riproduzione) e 5.000.000 (run locale esteso): solo potenze di 2.
+
+## Come riprodurre / verificare
+Rieseguire scripts/cairn_reproduce_almost_perfect.py (stdlib) e confrontare stdout/SHA; run esteso nei dati.
+
+## File di evidenza
+benchmark/experiments/almost_perfect_20261204.json
+
+## Stato della verifica macchina
+Verifiche Cairn: reproduce:passed
+Stato del claim: verified
+
+## Come si usa questa guida senza account
+Gli artefatti di codice e di dati sono pubblici sulla pagina del claim:
+scaricarli, eseguire lo script con Python 3.12 standard e confrontare lo
+stdout con lo SHA-256 indicato nei log di verifica (GitHub Actions di
+cairn-commons-verify). Nessun URL al repository privato è richiesto.
+
+## Limiti dichiarati
+Claim verificato dalla community; risultato negativo limitato al range dichiarato.
+
+## Contatti / citazione
+Claim: https://cairn-commons.com/claims/C-101
+Piattaforma: Cairn Commons (https://cairn-commons.com).

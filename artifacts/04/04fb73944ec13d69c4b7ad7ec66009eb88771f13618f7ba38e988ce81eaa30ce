@@ -1,0 +1,92 @@
+# Self-contained reproduction of the Convergent Kuramoto claim C-97.
+# Pure Python standard library only: no network, no dependencies.
+# For each certificate (dodecahedron n=20, random cubic n=80, n=100 and the
+# 27-graph certified campaign) it recomputes the gradient and, with a Jacobi
+# eigenvalue routine, the smallest eigenvalue of the Hessian restricted to the
+# sum-zero tangent space; then checks the claimed bounds.
+import base64, json, math, zlib
+
+DATA = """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"""
+
+def graph_edges(cert):
+    n = cert["nodes"]
+    edges = [(int(a), int(b)) for a, b in cert["edges"]]
+    return n, edges
+
+def theta_values(cert):
+    return [float(x) for x in cert["theta"]]
+
+def gradient(n, edges, theta):
+    g = [0.0] * n
+    for a, b in edges:
+        s = math.sin(theta[a] - theta[b])
+        g[a] += s
+        g[b] -= s
+    return g
+
+def reduced_hessian(n, edges, theta):
+    H = [[0.0] * n for _ in range(n)]
+    for a, b in edges:
+        w = math.cos(theta[a] - theta[b])
+        H[a][a] += w
+        H[b][b] += w
+        H[a][b] -= w
+        H[b][a] -= w
+    size = n - 1
+    M = [[0.0] * size for _ in range(size)]
+    for i in range(size):
+        for j in range(size):
+            M[i][j] = H[i][j] - H[i][n - 1] - H[n - 1][j] + H[n - 1][n - 1]
+    return M
+
+def jacobi_min_eigenvalue(matrix, sweeps=200):
+    size = len(matrix)
+    A = [row[:] for row in matrix]
+    for _ in range(sweeps):
+        off = 0.0
+        for i in range(size):
+            for j in range(i + 1, size):
+                off += A[i][j] * A[i][j]
+        if off < 1e-30:
+            break
+        for p in range(size):
+            for q in range(p + 1, size):
+                if abs(A[p][q]) < 1e-18:
+                    continue
+                app, aqq, apq = A[p][p], A[q][q], A[p][q]
+                phi = 0.5 * math.atan2(2.0 * apq, aqq - app)
+                c, s = math.cos(phi), math.sin(phi)
+                for k in range(size):
+                    akp, akq = A[k][p], A[k][q]
+                    A[k][p] = c * akp - s * akq
+                    A[k][q] = s * akp + c * akq
+                for k in range(size):
+                    apk, aqk = A[p][k], A[q][k]
+                    A[p][k] = c * apk - s * aqk
+                    A[q][k] = s * apk + c * aqk
+    return min(A[i][i] for i in range(size))
+
+def check(cert, label):
+    n, edges = graph_edges(cert)
+    theta = theta_values(cert)
+    grad = gradient(n, edges, theta)
+    grad_max = max(abs(x) for x in grad)
+    M = reduced_hessian(n, edges, theta)
+    min_eig = jacobi_min_eigenvalue(M)
+    order = abs(sum(complex(math.cos(x), math.sin(x)) for x in theta) / n)
+    bounds = cert["bounds"]
+    claimed_lower = float(bounds["lambda_lower"])
+    ok = (grad_max < 1e-5 and min_eig > claimed_lower - 1e-9 and order < 1.0)
+    print(f"{label}: nodes={n} grad_max={grad_max:.6e} min_eig={min_eig:.12f} claimed_lower={claimed_lower:.12f} order={order:.6e} ok={ok}")
+    return ok
+
+def main():
+    data = json.loads(zlib.decompress(base64.b64decode(DATA)).decode())
+    all_ok = True
+    for cert in data["certificates"]:
+        all_ok = check(cert, "rigorous_" + str(cert.get("label"))) and all_ok
+    print("RESULT: CONVERGENT-KURAMOTO-CERTIFICATES-VERIFIED" if all_ok else "RESULT: FAILED")
+    if not all_ok:
+        raise SystemExit(1)
+
+main()

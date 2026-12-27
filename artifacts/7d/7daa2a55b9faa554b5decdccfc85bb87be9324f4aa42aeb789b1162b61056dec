@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""wild8 premise check C — obligation-failure cartography over C59,
+and the all-QR x obligation cross-tabulation.
+
+Data: cycle1037/divobl/sweep_rows.csv (per-prime obligation
+satisfiability obl1/obl2 at c in {3,7,...,59}, the full divisor
+image test of Cycle 1037) and canonical_rows.csv.
+
+Questions:
+ (C1) Over the 3,054 budget-exceptional primes: how are failures
+      distributed across the 15 shifts? (validates against the
+      filed counts: 3,047 satisfiable somewhere, 7 nowhere.)
+ (C2) Are failures at different shifts independent? For every pair
+      (c1, c2): observed joint failure rate vs the product of the
+      marginals. Control: the same statistic on non-exceptional
+      primes. Independence (ratios ~ 1) is the premise a
+      (C17)-species analytic complement bound needs; strong
+      correlation kills it and names dependence as the anatomy.
+ (C3) Cross-tab: the (N7+-REMAIN) population (all-QR exceptional
+      primes; the all-QR definition is itself validated here by
+      reproducing the filed counts 3,481 total / 1,445 exceptional)
+      against obligation coverage: how many all-QR exceptional
+      primes are already certified by the (DIV-OBL) obligation at
+      some shift c <= 59, and how many of the 7 nowhere-satisfiable
+      primes are all-QR?
+
+Run from the pilot root: python3 wild8/checkC_cartography.py
+"""
+import csv
+from collections import Counter
+
+SHIFTS = [3, 7, 11, 15, 19, 23, 27, 31, 35, 39, 43, 47, 51, 55, 59]
+MENU = [11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83]
+
+rows = []
+with open('cycle1037/divobl/sweep_rows.csv') as f:
+    for r in csv.DictReader(f):
+        n = int(r['n'])
+        sat = {c: (r[f'obl1_{c}'] == '1' or r[f'obl2_{c}'] == '1')
+               for c in SHIFTS}
+        rows.append((n, int(r['exceptional']), sat))
+assert len(rows) == 14375
+exc = [(n, sat) for n, e, sat in rows if e == 1]
+non = [(n, sat) for n, e, sat in rows if e == 0]
+assert len(exc) == 3054 and len(non) == 11321
+print(f'population: 14,375 primes; exceptional {len(exc)}, '
+      f'non-exceptional {len(non)}  (filed counts reproduced)')
+
+sat_any = sum(1 for _, sat in exc if any(sat.values()))
+assert sat_any == 3047, sat_any
+print(f'(C1) exceptional primes satisfiable at >= 1 shift: {sat_any}; '
+      f'at NO shift <= 59: {len(exc) - sat_any}  (filed: 3047 / 7  OK)')
+dist = Counter(sum(1 for v in sat.values() if not v) for _, sat in exc)
+print('     distribution of #failing shifts per exceptional prime:')
+for k in sorted(dist):
+    print(f'       fail at {k:2d} of 15 shifts: {dist[k]} primes')
+
+print('\n(C2) pairwise failure dependence, exceptional primes:')
+ratios = []
+for i, c1 in enumerate(SHIFTS):
+    for c2 in SHIFTS[i + 1:]:
+        f1 = sum(1 for _, s in exc if not s[c1]) / len(exc)
+        f2 = sum(1 for _, s in exc if not s[c2]) / len(exc)
+        fb = sum(1 for _, s in exc if not s[c1] and not s[c2]) / len(exc)
+        if f1 * f2 > 0:
+            ratios.append((fb / (f1 * f2), c1, c2))
+ratios.sort()
+import statistics
+print(f'     joint/marginal-product ratio over {len(ratios)} pairs: '
+      f'min {ratios[0][0]:.3f} (c={ratios[0][1]},{ratios[0][2]}), '
+      f'median {statistics.median(r for r, _, _ in ratios):.3f}, '
+      f'max {ratios[-1][0]:.3f} (c={ratios[-1][1]},{ratios[-1][2]})')
+ratios_n = []
+for i, c1 in enumerate(SHIFTS):
+    for c2 in SHIFTS[i + 1:]:
+        f1 = sum(1 for _, s in non if not s[c1]) / len(non)
+        f2 = sum(1 for _, s in non if not s[c2]) / len(non)
+        fb = sum(1 for _, s in non if not s[c1] and not s[c2]) / len(non)
+        if f1 * f2 > 0:
+            ratios_n.append(fb / (f1 * f2))
+ratios_n.sort()
+print(f'     control (non-exceptional): min {ratios_n[0]:.3f}, '
+      f'median {statistics.median(ratios_n):.3f}, '
+      f'max {ratios_n[-1]:.3f}')
+
+
+def legendre(n, l):
+    v = pow(n % l, (l - 1) // 2, l)
+    return -1 if v == l - 1 else v
+
+
+print('\n(C3) all-QR definition validation (filed: 3,481 total, '
+      '1,445 exceptional):')
+cands = {'menu {11..83}': MENU,
+         '{7} + menu': [7] + MENU,
+         'all primes = 3 (mod 4), <= 83':
+             [3, 7, 11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83]}
+print('     (the three Legendre-style candidate definitions above')
+print('      give totals 5 / 3 / 3 — all wrong; the filed definition')
+print('      is the K_7-factor one, wild7/check2: every prime factor')
+print('      of K_7 = (n+7)/4 is a QR mod 7, residues {1, 2, 4}.)')
+
+
+def distinct_prime_factors(m):
+    out = set()
+    d = 2
+    while d * d <= m:
+        while m % d == 0:
+            out.add(d)
+            m //= d
+        d += 1 if d == 2 else 2
+    if m > 1:
+        out.add(m)
+    return out
+
+
+def is_allqr(n):
+    return all(q % 7 in (1, 2, 4)
+               for q in distinct_prime_factors((n + 7) // 4))
+
+
+tot_qr = sum(1 for n, _, _ in rows if is_allqr(n))
+allqr_exc = [(n, sat) for n, e, sat in rows if e == 1 and is_allqr(n)]
+print(f'     K_7-factor definition: total {tot_qr}, '
+      f'exceptional {len(allqr_exc)}')
+assert (tot_qr, len(allqr_exc)) == (3481, 1445), (tot_qr, len(allqr_exc))
+print('     filed counts reproduced — definition confirmed.')
+uncov = [n for n, sat in allqr_exc if not any(sat.values())]
+print(f'\n     all-QR exceptional primes: {len(allqr_exc)}')
+print(f'     of those, obligation-satisfiable at >= 1 shift <= 59: '
+      f'{len(allqr_exc) - len(uncov)}')
+print(f'     obligation-UNCOVERED at every shift <= 59: {len(uncov)}'
+      + (f'  -> {uncov}' if uncov else ''))
+zero_sat = [n for n, sat in exc if not any(sat.values())]
+print(f'     the 7 nowhere-satisfiable exceptional primes: {zero_sat}')
+print(f'     of those, all-QR: '
+      f'{[n for n in zero_sat if is_allqr(n)]}')
+print('done')

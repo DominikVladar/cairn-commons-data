@@ -1,0 +1,123 @@
+"""Teoria dei grafi: congettura di Erdos-Gyarfas su grafi cubici casuali.
+
+La congettura di Erdos-Gyarfas afferma che ogni grafo con grado minimo >= 3
+contiene un ciclo di lunghezza una potenza di 2. Qui si campionano grafi
+3-regolari casuali e si cerca ESATTAMENTE un ciclo di lunghezza 4, 8 o 16 con
+una DFS con budget di espansioni (nessuna approssimazione: se il budget si
+esaurisce il risultato e' "unknown", dichiarato).
+
+E' un test statistico su grafi finiti, non una prova della congettura.
+
+Uso: python scripts/experiment_erdos_gyarfas.py [--graphs 12] [--seed 7]
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import pathlib
+import sys
+
+import networkx as nx
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except (AttributeError, OSError):  # pragma: no cover
+    pass
+
+POWERS_OF_TWO = (4, 8, 16)
+
+
+def find_cycle_exact(graph: nx.Graph, length: int, budget: int = 2_000_000) -> bool | None:
+    """True se esiste un ciclo semplice di lunghezza esatta; None se budget esaurito.
+
+    Un ciclo di L archi ha L vertici distinti: si cercano cammini semplici di L
+    vertici (start incluso) la cui ultima estremita' e' adiacente a start.
+    """
+    expansions = 0
+    for start in graph.nodes:
+        stack = [[start]]
+        while stack:
+            path = stack.pop()
+            expansions += 1
+            if expansions > budget:
+                return None
+            if len(path) == length:
+                if start in graph[path[-1]]:
+                    return True
+                continue
+            if len(path) > length:
+                continue
+            for neighbor in graph[path[-1]]:
+                if neighbor == start:
+                    continue
+                if neighbor in path:
+                    continue
+                stack.append(path + [neighbor])
+    return False
+
+
+def run(graphs_per_size: int, seed: int) -> dict:
+    import random
+    random.seed(seed)
+    sizes = list(range(8, 22, 2))
+    results = []
+    for n in sizes:
+        for sample in range(graphs_per_size):
+            try:
+                graph = nx.random_regular_graph(3, n, seed=seed * 1000 + n * 10 + sample)
+            except nx.NetworkXError:
+                continue
+            found = {}
+            for length in POWERS_OF_TWO:
+                found[length] = find_cycle_exact(graph, length)
+            results.append({"n": n, "sample": sample, "found": found,
+                            "has_power_of_two_cycle": any(v is True for v in found.values()),
+                            "unknown": any(v is None for v in found.values())})
+    known = [row for row in results if not row["unknown"]]
+    return {
+        "graphs": len(results),
+        "graphs_with_exact_result": len(known),
+        "graphs_with_power_of_two_cycle": sum(row["has_power_of_two_cycle"] for row in known),
+        "unknown": sum(row["unknown"] for row in results),
+        "by_size": {str(n): {
+            "graphs": sum(1 for row in results if row["n"] == n),
+            "with_cycle": sum(1 for row in results if row["n"] == n and row["has_power_of_two_cycle"]),
+        } for n in sizes},
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--graphs", type=int, default=12)
+    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--out", default="")
+    args = parser.parse_args()
+    summary = run(args.graphs, args.seed)
+    payload = {
+        "experiment": "Erdos-Gyarfas conjecture: power-of-two cycles in random cubic graphs",
+        "field": "graph theory",
+        "taken_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "method": ("networkx random 3-regular graphs n=8..20; exact simple-cycle search "
+                   "for lengths 4, 8, 16 with a declared expansion budget"),
+        "result": summary,
+        "caveat": ("finite random sample only: NOT a proof of the conjecture; graphs where "
+                   "the search budget was exhausted are counted as unknown, not as no-cycle"),
+    }
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
+    target = pathlib.Path(args.out or ROOT / "benchmark" / "experiments" /
+                          f"erdos_gyarfas_{stamp}.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"grafi={summary['graphs']} risultati_esatti={summary['graphs_with_exact_result']} "
+          f"con_potenza_di_2={summary['graphs_with_power_of_two_cycle']} unknown={summary['unknown']}")
+    print("evidenza:", target)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,10 @@
+(6,3) n=21587017 (realised at l=19): K_7 prime factors [2, 1349189], residues mod 7 [2, 2], all-QR (filed sense): True
+(6,3) n=23310769 (realised at l=43): K_7 prime factors [2, 23, 151, 839], residues mod 7 [2, 2, 4, 6], all-QR (filed sense): False
+(6,3) n=56053033 (realised at l=43): K_7 prime factors [2, 5, 19, 36877], residues mod 7 [1, 2, 5, 5], all-QR (filed sense): False
+(6,3) n=83261473 (realised at l=19): K_7 prime factors [2, 5, 2081537], residues mod 7 [2, 3, 5], all-QR (filed sense): False
+(6,3) n=537660457 (realised at l=67): K_7 prime factors [2, 11, 29, 105341], residues mod 7 [1, 2, 4, 5], all-QR (filed sense): False
+(6,3) n=849749137 (realised at l=67): K_7 prime factors [2, 43, 2470201], residues mod 7 [1, 2, 6], all-QR (filed sense): False
+(2,3) n=6338377 (realised at l=19): K_7 prime factors [2, 13, 31, 983], residues mod 7 [2, 3, 3, 6], all-QR (filed sense): False
+(2,3) n=690113833 (realised at l=43): K_7 prime factors [2, 5, 13, 663571], residues mod 7 [2, 5, 6, 6], all-QR (filed sense): False
+(2,3) n=16512889609 (realised at l=67): K_7 prime factors [2, 17, 2341, 25933], residues mod 7 [2, 3, 3, 5], all-QR (filed sense): False
+done

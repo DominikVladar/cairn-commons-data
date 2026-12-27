@@ -1,0 +1,2 @@
+Corrected evidence for Convergent claim C-102. The repository is private; all evidence is attached here and no external URL is required.
+Files: kuramoto_rigorous_20261202_020826.json (Krawczyk certificates: dodecahedron n=20, random cubic n=80 and n=100) and kuramoto_certified_campaign_20261204_151347.json (36 random cubic graphs, 27 rigorously certified). The code artifact main.py is self-contained (standard library only) and recomputes every check and the 27/36 count.

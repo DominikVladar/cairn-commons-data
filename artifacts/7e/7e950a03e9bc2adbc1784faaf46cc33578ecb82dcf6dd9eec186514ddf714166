@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Erdos 647. Finite, entirely offline replay. Run --help for the available checks."""
+import argparse, bisect, functools, hashlib, json, math, os, shutil, struct, subprocess, sys, tempfile
+from pathlib import Path
+if not __debug__ or sys.byteorder!='little' or sys.version_info<(3,10):
+    raise SystemExit('Use Python 3.10+ without -O on a little-endian host')
+HERE=Path(__file__).resolve().parent
+M=360360
+W=16*17*19*23
+D=M*W
+CUT=10**13
+TOP=125*10**20
+K=[2,1,3,4,5,6,8,9,10,12,18,20,24]
+LOW=[5494370001120,8241787794240,9796266239760]
+def sha(b):return hashlib.sha256(b).hexdigest()
+def digest(f):
+    m=hashlib.sha256()
+    with f.open('rb') as g:
+        for b in iter(lambda:g.read(1<<20),b''):m.update(b)
+    return m.hexdigest()
+@functools.cache
+def divs(x):
+    assert x>0
+    a=[i for i in range(1,math.isqrt(x)+1) if not x%i]
+    return a+[x//i for i in a[::-1] if i*i!=x]
+def tau(x):return len(divs(x))
+def gate():
+    # If d|m and tau(m)<2*tau(d), then m|d^2: pair e with m/e for all e|d.
+    for n,k in [(36,1),(48,3)]:
+        assert n>24 and tau(n-k)>k+2
+    stage=[(2,[1]),(4,[2]),(3,[1,2]),(8,[4]),(5,[1,2,3,4]),(9,[3,6]),
+           (7,[1,2,3,4,5,6]),(11,[1,2,3,4,5,6,8,9,10,18]),(13,[1,2,3,4,5,6,8,9,10,12,20,24])]
+    s=1
+    for p,rows in stage:
+        assert {k%p for k in rows}=={s*j%p for j in range(p)}-{0}
+        for k in rows:
+            d=math.lcm(k,p)
+            assert 0<k<=24 and s%k==0 and 2*tau(d)>k+2
+            for e in divs(d):
+                n=k+d*e
+                if n>24 and n%s==0 and n%p==k%p:assert n in (36,48)
+        s=math.lcm(s,p)
+    assert s==M
+def tables():
+    # All lifts survive this step unless a single fixed row rejects the entire class.
+    keep=[];small=[];reject=0;direct=0
+    ps=[p for p in range(29,1022) if tau(p)==2]
+    assert len(ps)==163 and D==42833831040 and math.gcd(D,math.prod(ps))==1
+    for r in range(W):
+        first=M*(r or W)
+        for k in range(1,169):
+            g=math.gcd(first-k,D)
+            if 2*tau(g)<=k+2:continue
+            d=next(x for x in divs(g) if 2*tau(x)>k+2)
+            assert not D%d and not (first-k)%d
+            # This also deals with the first turn around the wheel.
+            for m in range(first-k,d*d+1,D):assert d*d%m
+            reject+=1
+            break
+        else:
+            active={}
+            for k in range(1,121):
+                g=math.gcd(first-k,D)
+                d=next((x for x in divs(g) if x<=2070 and 4*tau(x)>k+2),None)
+                if d is not None:
+                    assert (1021*d)**2+k<CUT and D%d==0 and (first-k)%d==0
+                    active[k]=d
+            mask=sum(1<<(j-1) for j in active)
+            keep.append(f'{len(keep)} {M*r} {D} {mask%(1<<64)} {mask>>64}\n')
+            # Direct low range. If several rows collide, any one sufficient witness works.
+            bad=[(p,{k%p:(k,d*p) for k,d in active.items()}) for p in ps]
+            for n in range(first,CUT+1,D):
+                direct+=1
+                for p,items in bad:
+                    pair=items.get(n%p)
+                    if pair:
+                        k,h=pair
+                        if h*h%(n-k):
+                            assert (n-k)%h==0 and 2*tau(h)>k+2
+                            break
+                else:small.append(n)
+    assert reject==116518 and len(keep)==2346 and sorted(small)==LOW
+    for n,k in zip(LOW,[3,2,1]):assert tau(n-k)>k+2
+    assert direct==547700
+    low=b''.join(struct.pack('<Q',n//M) for n in LOW)
+    return ''.join(keep).encode(),low,direct
+def additional(ref):
+    assert len(ref)==8 and len({e['t'] for e in ref})==8
+    for e in ref:
+        k,t,ds=e['k'],e['t'],e['divisors'];n=M*t
+        assert type(t) is int and type(k) is int and 24<n<=TOP and n==e['n']
+        assert 0<k<n and len(set(ds))==len(ds)==k+3
+        assert all(type(v) is int and 0<v and (n-k)%v==0 for v in ds)
+def validate_types(x):
+    if type(x) is list:
+        for v in x:validate_types(v)
+    elif type(x) is dict:
+        for v in x.values():validate_types(v)
+    else:assert type(x) in (str,int)
+def counts(data):
+    for name,length in (('codes',14),('reasons',3)):
+        v=data[name]
+        assert type(v) is list and len(v)==length
+        assert all(type(u) is int and u>=0 for u in v)
+        assert sum(v)==data['count']>0
+    assert data['codes'][13]==data['reasons'][0]
+def reference():
+    file=HERE/'manifest.json'
+    obj=json.loads(file.read_bytes())
+    # Preserve the JSON spelling, exact integers and a single value for every key.
+    assert file.read_bytes()==(json.dumps(obj,ensure_ascii=False,indent=2)+'\n').encode()
+    assert obj['problem']=='P-erdos-647'
+    for k,v in obj.items():
+        if k!='historical_runtime_seconds':validate_types(v)
+        else:assert all(type(x) in (int,float) and math.isfinite(x) and x>0 for x in v.values())
+    assert obj['schedule']==K and obj['lo_excl']==24 and obj['hi_incl']==TOP
+    assert sorted(obj['sources_sha256'])==['ordinary.rs','reproduce.py','scan.cpp','witness.cpp']
+    for name,value in obj['sources_sha256'].items():assert digest(HERE/name)==value,name
+    bounds=[24,10**18,10**19,9*10**19,10**20]+[(4*i+1)*10**20 for i in range(1,32)]
+    assert bounds[-1]==TOP and len(obj['parts'])==35
+    additional(obj['explicit'])
+    for i,c in enumerate(obj['parts'],1):
+        a,b=bounds[i-1:i+1]
+        assert c['part']==i and (c['lo_excl'],c['hi_incl'])==(a,b)
+        assert [c['t_lo'],c['t_hi']]==[a//M+1,b//M] and c['crt']==([31,37,37,31][i-1] if i<=4 else 41)
+        counts(c)
+        if i<=4:assert 'compiled_lean_blocks' not in c
+        else:assert c['compiled_lean_blocks']==6
+        assert c['codes'][13]==c['reasons'][0]==sum(a<e['n']<=b for e in obj['explicit'])
+        assert all(a<e['n']<=b for e in obj['explicit'] if e['part']==i)
+    assert all(1<=e['part']<=35 for e in obj['explicit'])
+    assert sum(c.get('compiled_lean_blocks',0) for c in obj['parts'])==186
+    totals={24:630701118,10**20:625655674,10**22:126155962,101*10**20:121107636}
+    assert sorted(map(int,obj['streams_by_exclusive_lower_bound']))==sorted(totals)
+    for lower,expected in totals.items():
+        rec=obj['streams_by_exclusive_lower_bound'][str(lower)]
+        counts(rec)
+        assert rec['count']==expected
+        assert rec['reasons'][0]==sum(e['n']>lower for e in obj['explicit'])
+        if lower in bounds:
+            for field in ('reasons','codes'):
+                assert list(map(sum,zip(*(c[field] for c in obj['parts'] if c['lo_excl']>=lower))))==rec[field]
+    return obj
+
+def run(argv):
+    return subprocess.run(list(map(str,argv)),check=True,text=True,stdout=subprocess.PIPE).stdout
+def build(tmp,engine):
+    cxx=['g++','-std=c++20','-O3','-march=native','-UNDEBUG']
+    run(cxx+[HERE/'witness.cpp','-o',tmp/'witness','-lgmp'])
+    if engine in ('cpp','both'):
+        run(cxx+[HERE/'scan.cpp','-o',tmp/'scan'])
+    if engine in ('rust','both'):
+        run(['rustc','--edition','2024','-Dwarnings','-C','opt-level=3','-C','target-cpu=native',
+              '-C','overflow-checks=yes','-C','codegen-units=1',HERE/'ordinary.rs','-o',tmp/'ordinary'])
+def witnesses(tmp,lower,upper,total,x,y,z,extras):
+    raw=run([tmp/'witness',lower,upper,total,x,y,z])
+    got=[];codes=reasons=None
+    for line in raw.splitlines():
+        tag,*rest=line.split()
+        if tag=='extra':got.append(int(rest[0]))
+        elif tag=='codes':codes=list(map(int,rest))
+        elif tag=='reasons':reasons=list(map(int,rest))
+        else:raise ValueError(line)
+    assert got==sorted(extras) and codes and reasons and codes[13]==reasons[0]==len(got)
+    assert sum(codes)==sum(reasons)==total
+    assert (x.stat().st_size,y.stat().st_size,z.stat().st_size)==(8*total,2*total,total)
+    return codes,reasons
+def sample(tmp,obj,low):
+    rows=[e['t'] for e in obj['explicit']]
+    x,y,z=[tmp/f'example.{ext}' for ext in ('t','w','s')]
+    x.write_bytes(low+b''.join(struct.pack('<Q',a) for a in sorted(rows)))
+    witnesses(tmp,0,TOP//M,11,x,y,z,rows)
+    assert y.read_bytes()==bytes([3,2,2,2,1,2])+b'\0'*16 and z.read_bytes()==bytes([2,0,1]+[13]*8)
+def describe(c,t,w,s,explicit):
+    # Link every escape to its exact position in the ordered stream.
+    assert [f.stat().st_size for f in (t,w,s)]==[c['count']*q for q in (8,2,1)]
+    assert digest(t)==c['sha256_t'] and digest(w)==c['sha256_w']
+    # Each pair determines one unique symbol. Reconstruct the entire symbol stream by translation.
+    word=w.read_bytes()
+    tab=[255]*256
+    for i,k in enumerate(K+[0]):tab[k]=i
+    b=word[::2].translate(bytes(tab))
+    assert 255 not in b and b==s.read_bytes()
+    assert [b.count(i) for i in range(14)]==c['codes']
+    kinds=word[1::2]
+    assert [kinds.count(i) for i in range(3)]==c['reasons']
+    indices=memoryview(t.read_bytes()).cast('Q')
+    assert c['lo_excl']//M<indices[0]<=indices[-1]<=c['hi_incl']//M
+    expected=sorted(e['t'] for e in explicit if e['part']==c['part'])
+    found=[]
+    i=b.find(b'\x0d')
+    while i>=0:
+        assert kinds[i]==0
+        found.append(indices[i])
+        i=b.find(b'\x0d',i+1)
+    # Equal counts now give both implications for (k,reason)=(0,0).
+    assert found==expected and len(found)==c['reasons'][0]
+    return indices,b,kinds
+def part(chunk,tmp,obj,c,low,engine):
+    # The low-range Python traversal and scan.cpp together supply the independent list.
+    a,b=c['lo_excl'],c['hi_incl'];idx=c['part']
+    assert b==c['hi_incl'] and b-a<=4*10**20
+    if chunk.exists():raise FileExistsError('Refusing to overwrite '+str(chunk))
+    with tempfile.TemporaryDirectory(dir=chunk.parent) as work:
+        d=Path(work)
+        t,w,s=[d/f'records.{e}' for e in ('t','w','s')]
+        wheel=tmp/'wheel'
+        if engine in ('cpp','both'):
+            run([tmp/'scan','todas',max(a,CUT),b,0,2346,wheel,d/'hi'])
+            with t.open('xb') as f:
+                if a<CUT:
+                    assert idx==1 and a==24
+                    f.write(low)
+                with (d/'hi').open('rb') as g:shutil.copyfileobj(g,f)
+        if engine in ('rust','both'):
+            res=d/'rust'
+            run([tmp/'ordinary',a,b,c['crt'],wheel,res])
+            if engine=='both':
+                assert res.stat().st_size==t.stat().st_size
+                with res.open('rb') as f,t.open('rb') as g:
+                    for m in iter(lambda:f.read(1<<20),b''):assert m==g.read(len(m))
+                    assert g.read()==b''
+            else:res.rename(t)
+        assert t.stat().st_size==8*c['count'] and digest(t)==c['sha256_t']
+        extras=[e['t'] for e in obj['explicit'] if e['part']==idx]
+        codes,reasons=witnesses(tmp,a//M,b//M,c['count'],t,w,s,extras)
+        assert codes==c['codes'] and reasons==c['reasons']
+        describe(c,t,w,s,obj['explicit'])
+        final=d/'done'
+        final.mkdir()
+        for file in (t,w,s):
+            with file.open('rb') as f:os.fsync(f.fileno())
+            file.rename(final/file.name)
+        (final/'route.txt').write_text(engine+'\n')
+        final.rename(chunk)
+    print(f"PASS part {idx:02d}/35, {c['count']} candidates, {engine}",flush=True)
+def join(base,obj):
+    ctx={int(a):[0,hashlib.sha256(),hashlib.sha256(),hashlib.sha256()]
+         for a in obj['streams_by_exclusive_lower_bound']}
+    routes={}
+    hist={a:[[0]*14,[0]*3] for a in ctx}
+    for c in obj['parts']:
+        folder=base/f"part-{c['part']:02d}"
+        route=(folder/'route.txt').read_text().strip()
+        assert route in ('cpp','rust','both')
+        routes[route]=routes.get(route,0)+1
+        fs=[folder/f'records.{e}' for e in ('t','w','s')]
+        indices,symbols,reasons=describe(c,*fs,obj['explicit'])
+        prev=c['lo_excl']//M
+        for t in indices:
+            assert prev<t
+            prev=t
+        cuts={a:bisect.bisect_right(indices,a//M) for a in ctx}
+        for a,b in cuts.items():
+            if b==c['count']:continue
+            ctx[a][0]+=c['count']-b
+            for j,(key,buf) in enumerate((('codes',symbols),('reasons',reasons))):
+                v=c[key] if b==0 else [buf.count(i,b) for i in range(len(c[key]))]
+                for i,x in enumerate(v):hist[a][j][i]+=x
+            ctx[a][1].update(indices[b:].cast('B'))
+            ctx[a][3].update(memoryview(symbols)[b:])
+        del indices,symbols,reasons
+        view=memoryview(fs[1].read_bytes())
+        for a,b in cuts.items():ctx[a][2].update(view[b*2:])
+        del view
+    for lo,value in ctx.items():
+        rec=obj['streams_by_exclusive_lower_bound'][str(lo)]
+        assert value[0]==rec['count']
+        assert hist[lo]==[rec['codes'],rec['reasons']]
+        assert [x.hexdigest() for x in value[1:]]==[rec[k] for k in ('sha256_t','sha256_w','sha256_symbols')]
+    print('PASS stored bytes, 35 parts, 630701118 entries, twelve SHA-256 digests and four pairs of histograms. Recorded routes:',routes)
+    print('This join compares files. A fresh --run is required for a computational replay.')
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    opts=parser.add_mutually_exclusive_group()
+    opts.add_argument('--run',action='store_true',help='Recompute all 35 parts in order, or only --part I')
+    opts.add_argument('--join',action='store_true',help='Check existing part files and the four combined intervals')
+    opts.add_argument('--quick',action='store_true',help='Gate, masks, direct low range and 11 witnesses only (default)')
+    parser.add_argument('--part',type=int,choices=range(1,36))
+    parser.add_argument('--out',type=Path,default=Path('replay647'))
+    parser.add_argument('--engine',choices=('cpp','rust','both'),default='both')
+    opts2=parser.parse_args()
+    if opts2.part and not opts2.run:parser.error('--part needs --run')
+    obj=reference()
+    if opts2.join:
+        join(opts2.out,obj);return
+    gate()
+    masks,low,n=tables()
+    assert sha(low)==obj['through_1e13_t_sha256'] and sha(masks)==obj['wheel_sha256']
+    with tempfile.TemporaryDirectory() as name:
+        tmp=Path(name)
+        (tmp/'wheel').write_bytes(masks)
+        build(tmp,opts2.engine)
+        sample(tmp,obj,low)
+        print(f'PASS preliminary checks only: M, 2346 masks, {n} low entries, three low and eight extra witnesses.',flush=True)
+        if not opts2.run:return
+        opts2.out.mkdir(parents=True,exist_ok=True)
+        for c in obj['parts']:
+            if opts2.part and c['part']!=opts2.part:continue
+            chunk=opts2.out/f"part-{c['part']:02d}"
+            part(chunk,tmp,obj,c,low,opts2.engine)
+    if opts2.part is None:join(opts2.out,obj)
+if __name__=='__main__':main()

@@ -1,0 +1,31 @@
+# Guida del revisore — C-97: Kuramoto: certificati Krawczyk e campagna (versione originale, refutata per artefatti)
+
+Claim pubblico su Cairn Commons. **Non serve accedere al repository del
+progetto né all'account personale dell'autore**: questa guida e gli
+artefatti allegati al claim sono tutto ciò che serve per la revisione.
+
+## Cosa afferma il claim
+Certificati rigorosi di minimi locali spuri dell'energia di Kuramoto su 3 grafi cubici (dodecaedro n=20, casuali n=80/n=100) + campagna 27/36.
+
+## Come riprodurre / verificare
+Ricalcolare gradiente, autovalori dell'Hessiano proiettato e parametro d'ordine dai JSON; ricontare 27/36.
+
+## File di evidenza
+kuramoto_rigorous_20261202_020826.json, kuramoto_certified_campaign_20261204_151347.json
+
+## Stato della verifica macchina
+Verifiche Cairn: reproduce:passed
+Stato del claim: refuted
+
+## Come si usa questa guida senza account
+Gli artefatti di codice e di dati sono pubblici sulla pagina del claim:
+scaricarli, eseguire lo script con Python 3.12 standard e confrontare lo
+stdout con lo SHA-256 indicato nei log di verifica (GitHub Actions di
+cairn-commons-verify). Nessun URL al repository privato è richiesto.
+
+## Limiti dichiarati
+Questa versione è stata refutata per due artefatti corrotti (15 byte '[object Object]') e URL a repo privato. La matematica è stata confermata dal revisore; usare C-133 per l'evidenza corretta.
+
+## Contatti / citazione
+Claim: https://cairn-commons.com/claims/C-97
+Piattaforma: Cairn Commons (https://cairn-commons.com).

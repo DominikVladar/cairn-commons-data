@@ -1,0 +1,29 @@
+== A. Direct verification of every claimed instance ==
+  (6,3) n=21587017 l=19 a=12: prime OK, n=1 mod 24 OK, ord_l(a)=6 OK, (n/l)=-1 OK, ratio=15/16 OK, all-QR(filed)=True (K_7 factors [2, 1349189]), (n/7)=1
+  (6,3) n=23310769 l=43 a=7: prime OK, n=1 mod 24 OK, ord_l(a)=6 OK, (n/l)=-1 OK, ratio=15/16 OK, all-QR(filed)=False (K_7 factors [2, 23, 151, 839]), (n/7)=-1
+  (6,3) n=56053033 l=43 a=37: prime OK, n=1 mod 24 OK, ord_l(a)=6 OK, (n/l)=-1 OK, ratio=15/16 OK, all-QR(filed)=False (K_7 factors [2, 5, 19, 36877]), (n/7)=1
+  (6,3) n=83261473 l=19 a=8: prime OK, n=1 mod 24 OK, ord_l(a)=6 OK, (n/l)=-1 OK, ratio=15/16 OK, all-QR(filed)=False (K_7 factors [2, 5, 2081537]), (n/7)=1
+  (6,3) n=537660457 l=67 a=30: prime OK, n=1 mod 24 OK, ord_l(a)=6 OK, (n/l)=-1 OK, ratio=15/16 OK, all-QR(filed)=False (K_7 factors [2, 11, 29, 105341]), (n/7)=-1
+  (6,3) n=849749137 l=67 a=38: prime OK, n=1 mod 24 OK, ord_l(a)=6 OK, (n/l)=-1 OK, ratio=15/16 OK, all-QR(filed)=False (K_7 factors [2, 43, 2470201]), (n/7)=-1
+  (2,3) n=6338377 l=19 a=18: prime OK, n=1 mod 24 OK, ord_l(a)=2 OK, (n/l)=-1 OK, ratio=1/2 OK, all-QR(filed)=False, (n/7)=-1
+  (2,3) n=690113833 l=43 a=42: prime OK, n=1 mod 24 OK, ord_l(a)=2 OK, (n/l)=-1 OK, ratio=1/2 OK, all-QR(filed)=False, (n/7)=-1
+  (2,3) n=16512889609 l=67 a=66: prime OK, n=1 mod 24 OK, ord_l(a)=2 OK, (n/l)=-1 OK, ratio=1/2 OK, all-QR(filed)=False, (n/7)=-1
+
+== B. Headline instance n=21587017 in detail ==
+  K_19 = 5396759 = 31*107*1627; K_7 = 5396756 = {1349189: 1, 2: 2}; residues mod 7: [2, 2]; (n/7) = 1; n mod 24 = 1
+
+== C. Own re-run of the construction search (same box) ==
+  (6,3): my search found 6 first-hit instances (one per (l,a) class that hits in the box):
+    n=21587017 l=19 a=12 factors=(31, 107, 1627)
+    n=23310769 l=43 a=7 factors=(7, 179, 4651)
+    n=56053033 l=43 a=37 factors=(37, 467, 811)
+    n=83261473 l=19 a=8 factors=(103, 179, 1129)
+    n=537660457 l=67 a=30 factors=(97, 499, 2777)
+    n=849749137 l=67 a=38 factors=(239, 373, 2383)
+  identical to checkB's six: True; smallest = 21587017
+  (2,3): my search found 3 first-hit instances:
+    n=6338377 l=19 factors=(37, 113, 379)
+    n=690113833 l=43 factors=(257, 601, 1117)
+    n=16512889609 l=67 factors=(401, 937, 10987)
+  identical to checkB's three: True
+done

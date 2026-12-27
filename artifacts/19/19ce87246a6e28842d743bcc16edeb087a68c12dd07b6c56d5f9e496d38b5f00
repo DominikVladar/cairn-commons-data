@@ -1,0 +1,18 @@
+the 7 hard-core primes, canonical-shift diagnostics:
+  n        c   img_size  i1_size  h_size  i1/h     canon_ok
+  2521      23       12       12      22 0.545    0
+  21841     11        6        6      10 0.600    0
+  436801    31       16       16      30 0.533    0
+  496609    51        8        8      32 0.250    0
+  695689    19        7        7      18 0.389    0
+  944329    47       18       18      46 0.391    0
+  1430641   11        5        5      10 0.500    0
+
+control: 1438 all-QR exceptional primes outside the 7
+  img_size: median 2.0, min 2, max 30
+  i1_size: median 2.0, min 2, max 30
+  h_size: median 2.0, min 2, max 58
+  i1/h ratio: median 1.000, min 0.111, max 1.000
+  the 7: i1/h ratios [0.545, 0.6, 0.533, 0.25, 0.389, 0.391, 0.5]
+  control primes with i1/h <= max(the 7): 263 of 1438 — separation would need this to be ~0
+done

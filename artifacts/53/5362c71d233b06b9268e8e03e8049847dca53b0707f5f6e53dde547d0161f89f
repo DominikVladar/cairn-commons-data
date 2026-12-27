@@ -1,0 +1,27 @@
+menu re-derived: [11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83]
+units mod 24: [1, 5, 7, 11, 13, 17, 19, 23]
+menu shifts with 10 | l-1: [11, 31, 71]
+
+ l=11: ord_l(2)=10, ord_l(3)=5, order-10 classes=[2, 6, 7, 8]
+   residues g with 4g = l+1 (mod 24): [3, 9, 15, 21] (all divisible by 3: True; all even: False)
+   a= 2: 2 in class: True, semigroup size 16, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+   a= 6: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+   a= 7: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+   a= 8: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+
+ l=31: ord_l(2)=5, ord_l(3)=30, order-10 classes=[15, 23, 27, 29]
+   residues g with 4g = l+1 (mod 24): [2, 8, 14, 20] (all divisible by 3: False; all even: True)
+   a=15: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+   a=23: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+   a=27: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+   a=29: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+
+ l=71: ord_l(2)=35, ord_l(3)=35, order-10 classes=[14, 17, 46, 66]
+   residues g with 4g = l+1 (mod 24): [0, 6, 12, 18] (all divisible by 3: True; all even: True)
+   a=14: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+   a=17: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+   a=46: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+   a=66: 2 in class: False, semigroup size 8, any element divisible by 3: False, elements giving n = 1 (mod 24): none  OK
+
+all 12 (l, a) cases obstructed: no (10, k) instance at a menu shift has n = 1 (mod 24), for any k and any exponent pattern.
+done

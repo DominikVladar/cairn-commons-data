@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Exhibit for Cairn claim R4A — the (T1) coset-order-1 ratio identity.
+
+Self-contained (pure stdlib, reads no file, writes no file).
+Adapted from the pilot's exact checker
+cycle3534/t1_proof/t1_checker.py (sections 2-6; its section 1,
+which reads the filed instance tabulation, is not part of this
+exhibit — the identity itself is what is checked here).
+
+Framework definitions (as filed, Cycle 3526; proof in
+cycle3534/t1_proof/PROOF.md, Rule 1 sign-off in VERDICT.md):
+l prime, n prime with (n/l) = -1, K_l = (n+l)/4, q_1..q_k the
+distinct prime factors of K_l, r_i = q_i mod l, c_g = #{S subset
+of [k] : prod r_i = g}, R = sum_g c_g^2, H = <r_1..r_k>,
+m = [(Z/l)x : H], ratio = (l-1) R / (2 m 4^k).
+A coset-order-1 instance has r_1 = ... = r_k = a; write
+d = ord_l(a) and R_cong(d,k) = sum_{j1 = j2 (mod d)} C(k,j1)C(k,j2).
+
+Checks (exact integer/Fraction arithmetic unless labelled FLOAT):
+ (2) on the synthetic grid (odd primes l <= 100, every a in
+     (Z/l)x, k = 1..7; 7238 cases): the from-definition ratio
+     equals d * R_cong(d,k) / (2 * 4^k) exactly; R == R_cong(d,k);
+     and R == C(2k,k) iff d > k (strictly greater otherwise);
+ (3) FLOAT cross-check (tolerance 1e-9) of the cosine form
+     ratio == (1/2) sum_{t=0}^{d-1} cos^{2k}(pi t / d)
+     on a sampled grid (the proof of the cosine form is the
+     roots-of-unity algebra in PROOF.md; this is a numerical
+     sanity check, labelled as such);
+ (4) the two filed counterexamples, exact: (19,-1,2) has R = 8,
+     ratio 1/2 (the unqualified filed form would give 3/8);
+     (13,5,2) has ord 4 and ratio exactly 3/4;
+ (5) the a = -1 family: ratio exactly 1/2 for k = 1..8;
+ (6) the sub-1 region S(d,k) = d*R_cong(d,k)/(2*4^k) < 1,
+     tabulated exactly for even d <= 42, k <= 10: d = 2 sub-1
+     at every k; smallest d>2 sub-1 shape (4,2); smallest
+     menu-admissible (v2(d)=1) d>2 shape (6,3); at k <= 2
+     menu-admissible sub-1 iff d = 2.
+
+Prints exactly one summary line; exits nonzero on any failure.
+"""
+import sys
+from fractions import Fraction
+from math import comb, cos, pi
+
+MENU = [11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83]
+FAIL = []
+
+
+def check(cond, label):
+    if not cond:
+        FAIL.append(label)
+
+
+def ord_mod(a, l):
+    d, cur = 1, a % l
+    while cur != 1:
+        cur = (cur * a) % l
+        d += 1
+    return d
+
+
+def ratio_direct(l, residues):
+    """Framework pattern ratio from the definition, exact."""
+    k = len(residues)
+    cnt = {}
+    for mask in range(1 << k):
+        prod = 1
+        for i in range(k):
+            if mask >> i & 1:
+                prod = (prod * residues[i]) % l
+        cnt[prod] = cnt.get(prod, 0) + 1
+    R = sum(c * c for c in cnt.values())
+    H = {1}
+    changed = True
+    while changed:
+        changed = False
+        for h in list(H):
+            for r in residues:
+                v = (h * r) % l
+                if v not in H:
+                    H.add(v)
+                    changed = True
+    m = (l - 1) // len(H)
+    return Fraction((l - 1) * R, 2 * m * 4 ** k), R, m
+
+
+def R_cong(d, k):
+    return sum(comb(k, j1) * comb(k, j2)
+               for j1 in range(k + 1) for j2 in range(k + 1)
+               if (j1 - j2) % d == 0)
+
+
+def ratio_shape(d, k):
+    return Fraction(d * R_cong(d, k), 2 * 4 ** k)
+
+
+def primes_upto(n):
+    s = [True] * (n + 1)
+    out = []
+    for i in range(2, n + 1):
+        if s[i]:
+            out.append(i)
+            for j in range(i * i, n + 1, i):
+                s[j] = False
+    return out
+
+
+# ---- (2) synthetic grid: the general identity, exact -------------
+ncase = 0
+for l in primes_upto(100):
+    if l == 2:
+        continue
+    for a in range(1, l):
+        d = ord_mod(a, l)
+        for k in range(1, 8):
+            direct, R, m = ratio_direct(l, [a] * k)
+            check((l - 1) // d == m, f"grid m l={l} a={a}")
+            check(R == R_cong(d, k), f"grid R l={l} a={a} k={k}")
+            check(direct == ratio_shape(d, k),
+                  f"grid ratio l={l} a={a} k={k}")
+            if d > k:
+                check(R == comb(2 * k, k), f"grid iff> l={l} a={a} k={k}")
+            else:
+                check(R > comb(2 * k, k), f"grid iff< l={l} a={a} k={k}")
+            ncase += 1
+check(ncase == 7238, f"grid count {ncase}")
+
+# ---- (3) cosine filter form (FLOAT, tolerance 1e-9) ---------------
+worst = 0.0
+for l in [7, 11, 13, 19, 29, 43, 67]:
+    for a in range(1, l):
+        d = ord_mod(a, l)
+        for k in range(1, 7):
+            approx = 0.5 * sum(cos(pi * t / d) ** (2 * k) for t in range(d))
+            worst = max(worst, abs(approx - float(ratio_shape(d, k))))
+cos_ok = worst < 1e-9
+check(cos_ok, f"cosine form deviation {worst}")
+
+# ---- (4) counterexamples, exact ------------------------------------
+direct, R, m = ratio_direct(19, [18, 18])
+check(R == 8 and direct == Fraction(1, 2), "counterexample (19,-1,2)")
+filed_form = Fraction(18 * comb(4, 2), 2 * 9 * 16)
+check(filed_form == Fraction(3, 8) and direct != filed_form,
+      "filed form value (19,-1,2)")
+direct, R, m = ratio_direct(13, [5, 5])
+check(ord_mod(5, 13) == 4 and direct == Fraction(3, 4),
+      "counterexample (13,5,2)")
+
+# ---- (5) a = -1 family ----------------------------------------------
+for l in MENU + [13, 29]:
+    for k in range(1, 9):
+        direct, R, m = ratio_direct(l, [l - 1] * k)
+        check(direct == Fraction(1, 2), f"minus1 l={l} k={k}")
+        if k >= 2:
+            check(Fraction(comb(2 * k, k), 4 ** k) != Fraction(1, 2),
+                  f"minus1 filed k={k}")
+
+# ---- (6) sub-1 region, exact -----------------------------------------
+def v2(n):
+    c = 0
+    while n % 2 == 0:
+        n //= 2
+        c += 1
+    return c
+
+
+check(all(v2(l - 1) == 1 for l in MENU), "menu v2")
+sub_menu, sub_all = [], []
+for d in range(2, 43, 2):
+    for k in range(1, 11):
+        if ratio_shape(d, k) < 1:
+            sub_all.append((d, k))
+            if v2(d) == 1:
+                sub_menu.append((d, k))
+check(all((2, k) in sub_all for k in range(1, 11)), "sub1 d=2")
+check(min(s for s in sub_all if s[0] > 2) == (4, 2), "sub1 smallest all")
+check(min(s for s in sub_menu if s[0] > 2) == (6, 3), "sub1 smallest menu")
+check(all(d == 2 for (d, k) in sub_menu if k <= 2), "sub1 k<=2")
+check(ratio_shape(6, 3) == Fraction(15, 16), "ratio (6,3)")
+
+if FAIL:
+    print(f"R4A EXHIBIT: FAILURES={len(FAIL)} first={FAIL[0]}")
+    sys.exit(1)
+print(f"R4A EXHIBIT: grid={ncase} rcong=exact ratio=exact iff_dgtk=exact "
+      f"cos=PASS(tol=1e-9) counterexamples=exact minus1=exact "
+      f"sub1=exact FAILURES=0")

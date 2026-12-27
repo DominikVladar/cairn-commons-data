@@ -1,0 +1,56 @@
+# RERUN — artefact hashes and exact re-run commands
+
+SHA-256 of every file in this evidence bundle. Files marked
+"copy" are byte-identical copies of pilot records (source
+path given, relative to the pilot working tree); their
+hashes were compared against the sources at package
+preparation and matched.
+
+```
+0613458bccfde857934f304628aa35663c32c747d1297fa142ec5182a6afe8ac  exhibit_hardcore.py      (written for this package)
+7daa2a55b9faa554b5decdccfc85bb87be9324f4aa42aeb789b1162b61056dec  checkC_cartography.py    (copy of wild8/checkC_cartography.py)
+95117e68ec0d1f3ead412f9eb885af43bfc63fc73c786afae157a48f646ca7df  checkC_cartography_output.txt (copy of wild8/checkC_cartography_output.txt)
+8f527b8d6a250fb5a877eb9267cadbbe27903c929050a990cf082b4ce675297b  checkC2_seven.py         (copy of wild8/checkC2_seven.py)
+19ce87246a6e28842d743bcc16edeb087a68c12dd07b6c56d5f9e496d38b5f00  checkC2_seven_output.txt (copy of wild8/checkC2_seven_output.txt)
+975d2c2900cb8ffc49d1f20821e65b05a4a09f0cee6971f8952a6eae395dba14  signoff_item3.py         (copy of wild8/signoff/signoff_item3.py)
+e21fafed6505618f78aa40fa959e955d92d5432e37116f054094014f20652f03  signoff_item3_output.txt (copy of wild8/signoff/signoff_item3_output.txt)
+cecff37eae3163be5b52cfdb56b3c726ded1e71ec6ac235fd06674cddc8789ae  SIGNOFF.md               (copy of wild8/signoff/SIGNOFF.md)
+d63b7163b9dc3d1dbff90d6db254b4b8316cb91c63b5609d576e1703c530e61f  INTAKE.md                (copy of wild8/INTAKE.md)
+```
+
+## Headline re-check (seconds, no inputs)
+
+```
+python3 exhibit_hardcore.py
+```
+
+Expected stdout (one line), exit code 0:
+
+```
+W8C3 EXHIBIT: pop=14375 exc=3054 allqr=3481 qexc=1445 covered=1438 nowhere=7 FAILURES=0
+```
+
+SHA-256 of that stdout without the trailing newline:
+`728dcec5617167ac1401df1ff1c53c1c0c1ca781419a49eb2ab518752c83f5bd`
+(computed at package preparation by running the exhibit).
+
+The exhibit is self-contained: it sieves the population
+from scratch and decodes the filed exceptional / all-QR
+lists and per-prime obligation failure counts embedded
+in it at package preparation (generated from the filed
+data named below, following signoff_item3.py's
+definitions exactly). The filed obl1/obl2 flags
+themselves are taken as data, exactly as in the sign-off.
+
+## Full checks
+
+checkC_cartography.py and checkC2_seven.py are the
+originating checks; they run from the pilot root against
+the filed data (cycle1037/divobl/sweep_rows.csv,
+canonical_rows.csv; wild6/data/b5_data_reached.csv) and
+their filed outputs are bundled. signoff_item3.py is the
+independent Rule-1 checker's recomputation from the same
+filed data (own parsing, own sieve, own factorisation);
+it uses pilot-root absolute paths as filed:
+`python3 signoff_item3.py` reproduces
+signoff_item3_output.txt in the pilot tree.

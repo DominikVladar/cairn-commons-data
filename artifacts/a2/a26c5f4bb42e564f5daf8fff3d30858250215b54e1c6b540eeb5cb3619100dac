@@ -1,0 +1,86 @@
+# Self-contained reproduction of the Convergent Stieltjes claim C-98.
+# Pure Python standard library only: no network, no dependencies.
+# For both pattern lengths it rebuilds the counting-series evidence, recomputes
+# the exact integer Hankel determinants (Bareiss) of a_{i+j} and a_{i+j+1} on
+# the stored OEIS series and checks that no negative determinant appears.
+import base64, json, zlib
+
+DATA = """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"""
+
+def bareiss(matrix):
+    """Determinante esatto intero (Bareiss), matrice quadrata di interi."""
+    n = len(matrix)
+    if n == 0:
+        return 1
+    a = [row[:] for row in matrix]
+    sign = 1
+    previous = 1
+    for k in range(n - 1):
+        if a[k][k] == 0:
+            pivot = next((r for r in range(k + 1, n) if a[r][k] != 0), None)
+            if pivot is None:
+                return 0
+            a[k], a[pivot] = a[pivot], a[k]
+            sign = -sign
+        pivot_value = a[k][k]
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                a[i][j] = (a[i][j] * pivot_value - a[i][k] * a[k][j]) // previous
+        previous = pivot_value
+    return sign * a[n - 1][n - 1]
+
+def hankel(series, size, shift):
+    return [[series[shift + i + j] for j in range(size)] for i in range(size)]
+
+def check_family(series, max_order):
+    negative = 0
+    tested = 0
+    for size in range(1, max_order + 1):
+        if 2 * size - 1 <= len(series):
+            value = bareiss(hankel(series, size, 0))
+            tested += 1
+            if value < 0:
+                negative += 1
+        if 2 * size <= len(series):
+            value = bareiss(hankel(series, size, 1))
+            tested += 1
+            if value < 0:
+                negative += 1
+    return tested, negative
+
+def check_pattern_length(label, evidence, expected):
+    classes = evidence["classes"]
+    results = evidence["results"]
+    matched = 0
+    uncovered = 0
+    negative_total = 0
+    orders = []
+    for entry in results:
+        if entry["coverage"] != "matched":
+            uncovered += 1
+            continue
+        matched += 1
+        series = entry["series"]
+        prefix = entry["known_terms"]
+        prefix_ok = series[:len(prefix)] == prefix
+        tested, negative = check_family(series, evidence["max_hankel_order"])
+        orders.append(len(series))
+        negative_total += negative
+        if not prefix_ok or negative:
+            print(f"{label} {entry['pattern']}: prefix_ok={prefix_ok} negative={negative}")
+    ok = (classes == expected["classes"] and matched == expected["matched"]
+          and uncovered == expected["uncovered"] and negative_total == 0)
+    print(f"{label}: classes={classes} matched={matched} uncovered={uncovered} "
+          f"series_min={min(orders)} series_max={max(orders)} "
+          f"negative_hankel={negative_total} ok={ok}")
+    return ok
+
+def main():
+    data = json.loads(zlib.decompress(base64.b64decode(DATA)).decode())
+    ok5 = check_pattern_length("k5", data["k5"], {"classes": 23, "matched": 23, "uncovered": 0})
+    ok6 = check_pattern_length("k6", data["k6"], {"classes": 115, "matched": 19, "uncovered": 96})
+    print("RESULT: CONVERGENT-STIELTJES-NEGATIVE-RESULT-VERIFIED" if (ok5 and ok6) else "RESULT: FAILED")
+    if not (ok5 and ok6):
+        raise SystemExit(1)
+
+main()

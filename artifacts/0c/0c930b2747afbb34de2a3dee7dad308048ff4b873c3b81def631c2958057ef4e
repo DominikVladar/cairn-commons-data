@@ -1,0 +1,42 @@
+# Guida del revisore — Batch 4: cinque esperimenti in cinque campi
+
+Questa guida e' autosufficiente: non richiede accesso al repository privato ne'
+all'account personale dell'autore. Evidenze e risultati sono riportati qui sotto;
+gli stessi file sono allegati ai claim pubblici su Cairn Commons.
+
+## Esperimenti e risultati misurati
+
+| # | Campo | Esperimento | Risultato | Evidenza |
+|---|---|---|---|---|
+| 1 | Teoria dei grafi | Erdos-Gyarfas su 84 grafi cubici casuali n=8..20 (ricerca esatta di cicli 4/8/16) | 84/84 con ciclo potenza di 2; 0 budget esauriti | benchmark/experiments/erdos_gyarfas_20261208.json |
+| 2 | Algoritmi | Sorting network 13 input, 45 comparatori, 10 layer (principio 0-1 esaustivo) | 0 fallimenti su 8192 ingressi binari | benchmark/experiments/sorting_network_13_20261208.json |
+| 3 | Clima | Modello energetico 0-D con albedo a soglia 263 K, due stati iniziali, S=1000..1800 | 14 configurazioni con isteresi, S in [1000,1650] | benchmark/experiments/climate_ebm_20261208.json |
+| 4 | Neuroscienza | Rete di Hopfield N=200, regola di Hebb, 20% rumore | alpha critico 0.1359 (teoria 0.138) | benchmark/experiments/hopfield_capacity_20261208.json |
+| 5 | Probabilita' | Percolazione di sito su reticolo quadrato, Monte Carlo L=40 | p_c = 0.59 (noto 0.592746, errore 0.0027) | benchmark/experiments/percolation_20261208.json |
+
+## Come riprodurre (dipendenze dichiarate)
+
+Gli script sono in `scripts/experiment_*.py`. Dipendenze: numpy (clima,
+Hopfield, percolazione), networkx (grafi); sorting network e' stdlib puro.
+Comandi: `python scripts/experiment_erdos_gyarfas.py`,
+`python scripts/experiment_sorting_network.py`,
+`python scripts/experiment_climate_ebm.py`,
+`python scripts/experiment_hopfield_capacity.py`,
+`python scripts/experiment_percolation.py`.
+Tutti scrivono l'evidenza JSON in `benchmark/experiments/` e stampano i numeri
+chiave; nessun dato esterno a runtime (la rete di sorting e' incorporata, fonte
+citata).
+
+## Limiti dichiarati
+
+- Grafi: campione finito, non prova della congettura; n<=20.
+- Sorting network: verifica di correttezza, non miglioramento dei record.
+- Clima: modello giocattolo 0-D, non previsione climatica.
+- Hopfield: simulazione finita, stima dipendente da N/rumore/criterio.
+- Percolazione: stima Monte Carlo grossolana (risoluzione della griglia di p).
+
+## Stato di pubblicazione
+
+Non ancora inviati come claim individuali (richiedono la regola give-to-take di
+Cairn); la documentazione e' pronta e viene allegata al claim pubblico del
+sorting network. Nessun risultato e' presentato come prova di una congettura.

@@ -1,0 +1,43 @@
+{
+  "experiment": "Erdos-Gyarfas conjecture: power-of-two cycles in random cubic graphs",
+  "field": "graph theory",
+  "taken_at_utc": "2026-12-08T11:05:43+00:00",
+  "method": "networkx random 3-regular graphs n=8..20; exact simple-cycle search for lengths 4, 8, 16 with a declared expansion budget",
+  "result": {
+    "graphs": 84,
+    "graphs_with_exact_result": 84,
+    "graphs_with_power_of_two_cycle": 84,
+    "unknown": 0,
+    "by_size": {
+      "8": {
+        "graphs": 12,
+        "with_cycle": 12
+      },
+      "10": {
+        "graphs": 12,
+        "with_cycle": 12
+      },
+      "12": {
+        "graphs": 12,
+        "with_cycle": 12
+      },
+      "14": {
+        "graphs": 12,
+        "with_cycle": 12
+      },
+      "16": {
+        "graphs": 12,
+        "with_cycle": 12
+      },
+      "18": {
+        "graphs": 12,
+        "with_cycle": 12
+      },
+      "20": {
+        "graphs": 12,
+        "with_cycle": 12
+      }
+    }
+  },
+  "caveat": "finite random sample only: NOT a proof of the conjecture; graphs where the search budget was exhausted are counted as unknown, not as no-cycle"
+}

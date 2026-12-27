@@ -1,0 +1,17 @@
+{
+  "experiment": "0-1 principle verification of a published 13-input sorting network",
+  "field": "algorithms / computer science",
+  "taken_at_utc": "2026-12-08T11:05:02+00:00",
+  "network": {
+    "n_inputs": 13,
+    "comparators": 45,
+    "layers": 10,
+    "reported_depth": 10,
+    "binary_inputs_tested": 8192,
+    "failures": 0,
+    "sorts_all_binary_inputs": true,
+    "source": "https://bertdobbelaere.github.io/sorting_networks.html",
+    "source_updated": "2026-11-20"
+  },
+  "caveat": "this verifies that the published network sorts correctly; it does NOT improve the size/depth records and is not an optimality proof"
+}

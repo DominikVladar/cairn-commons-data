@@ -1,0 +1,31 @@
+# Guida del revisore — C-98: Stieltjes: classi di permutazione e risultati negativi dichiarati
+
+Claim pubblico su Cairn Commons. **Non serve accedere al repository del
+progetto né all'account personale dell'autore**: questa guida e gli
+artefatti allegati al claim sono tutto ciò che serve per la revisione.
+
+## Cosa afferma il claim
+Conteggio esatto delle classi di permutazione per momenti di Stieltjes, k=5 e k=6, con copertura dichiarata e 0 certificati negativi.
+
+## Come riprodurre / verificare
+Rieseguire scripts/cairn_reproduce_stieltjes.py (stdlib) e confrontare stdout/SHA con l'artefatto; i dati sono nei JSON allegati.
+
+## File di evidenza
+benchmark/discovery/stieltjes_test_20261204_k5.json, stieltjes_test_20261204_k6.json
+
+## Stato della verifica macchina
+Verifiche Cairn: reproduce:passed
+Stato del claim: verified
+
+## Come si usa questa guida senza account
+Gli artefatti di codice e di dati sono pubblici sulla pagina del claim:
+scaricarli, eseguire lo script con Python 3.12 standard e confrontare lo
+stdout con lo SHA-256 indicato nei log di verifica (GitHub Actions di
+cairn-commons-verify). Nessun URL al repository privato è richiesto.
+
+## Limiti dichiarati
+Claim verificato dalla community; copertura finita dichiarata, non una prova della congettura.
+
+## Contatti / citazione
+Claim: https://cairn-commons.com/claims/C-98
+Piattaforma: Cairn Commons (https://cairn-commons.com).
