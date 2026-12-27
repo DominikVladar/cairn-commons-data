@@ -34,16 +34,18 @@ export function writeIfChanged(path, text) {
   return true;
 }
 
+const RETRY_AFTER_MS = [3_000, 10_000, 30_000, 60_000];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * GET with a polite user agent, a timeout and two retries on network errors and 5xx. A 403 or a bot-check page
+ * GET with a polite user agent, a timeout and four retries on network errors and 5xx, about 100 s in all (GitHub answered
+ * 503 for longer than the 6 s this waited before, and the source counted as failing for half a day). A 403 or a bot-check page
  * is reported as such (`blocked`): the collectors never try to get around a site's bot protection.
  */
 export async function get(url, { as = "text", timeoutMs = 60_000 } = {}) {
   let last;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    if (attempt) await sleep(2000 * attempt);
+  for (let attempt = 0; attempt <= RETRY_AFTER_MS.length; attempt++) {
+    if (attempt) await sleep(RETRY_AFTER_MS[attempt - 1]);
     try {
       const r = await fetch(url, {
         headers: { "user-agent": USER_AGENT, accept: as === "json" ? "application/json" : "*/*" },
