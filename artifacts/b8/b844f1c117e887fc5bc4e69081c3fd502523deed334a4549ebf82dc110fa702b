@@ -1,0 +1,104 @@
+# RERUN — how an independent checker reproduces the C3 classification
+
+All commands run in this `evidence/` directory with Python 3
+(standard library only). Expected wall time: seconds for
+Step 1; the full regeneration in Step 2 is a long exhaustive
+search and is not needed to check the claim.
+
+## Artefacts and integrity
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `es_c15_c3_kernel.py` (search kernel) | 22,791 | `8777d5a9e39094c7737805055fd7e586770485bec74135a4aa909341798b8b2a` |
+| `cycle16_rejudge.py` (independent harness) | 19,326 | `da5185ff476715f4e225d6481b54a0aef4dde6a55113f85c8f244b5479976907` |
+| `es_c15_c3_checkpoint.jsonl` (per-prime records, 2,045 primes) | 467,927 | `656dd5d3322e7fa35601e82ddfd9328e6db1af49aed7c3e4312ed75cb467eb1f` |
+| `es_c15_c3_summary.json` (kernel summary) | 570,808 | `069a4342fadb6b4d6accdff750e4bf82f53f92816ab9c857f4eb287466a6d1a8` |
+| `wild_cycle15_counting.json` (counting tier's per-prime records) | 219,586 | `cc3769a8b84011dc7bf05e0f2fe731193bf2a31d11e665c4904844285d7ef6c7` |
+| `wild_cycle15_undecided.json` (frozen 965-prime list) | 8,308 | `3d5965f7491135299c39ce1826da24fa38d1c879381c6d6363ee7b898430a2c2` |
+| `wild_cycle26_reconcile.json` (recorded reconcile output) | 327,854 | `d53805613be29edb97086230fb823300b3d94256033122bd82705cb5802d9ef9` |
+
+Verify integrity first: `sha256sum *` and compare with the
+table. The frozen list must contain exactly 965 distinct
+primes, all ≡ 3 (mod 4), all in (23, 38,880].
+
+## Step 1 — re-judge every exhibit (the Level B check)
+
+    python3 cycle16_rejudge.py --reconcile es_c15_c3_checkpoint.jsonl --undecided wild_cycle15_undecided.json
+
+The harness is a second implementation (subset-product
+path), written independently of the search kernel. It
+re-checks, for each of the 965 frozen primes, the exhibited
+BAD-5 against the defining conditions (entries in U(p); no
+3-subset 3-covered; no hitting signed 5-sum; support/parity
+conditions), and for the 1,078 counting-decided primes it
+recomputes (u, |S|) from the definitions and re-checks the
+counting inequality. Expected output (compare
+`wild_cycle26_reconcile.json`):
+
+- `reconcile_ok = true`
+- `records_seen = 2045`
+- `undecided_reconciliation = {expected: 965, seen: 965}`
+  — every frozen prime is accounted for, none missing
+- the `accounted` list has 2,045 entries: 967 ×
+  FAILS-with-clean-exhibit (the 965 frozen primes, each
+  with `rejudge: CLEAN` and empty `failed_checks`, plus
+  p = 107 and p = 211) and 1,078 × counting-re-derived;
+  0 rejected, 0 counting mismatches, 0 still undecided
+
+## Step 1b — the 9 exhaustive-enumeration primes
+
+The per-prime record file does not carry the 9 band primes
+decided by exhaustive enumeration. Their smallest BAD-5
+exhibits (log multisets) are:
+
+- (1,1,1,1,1) at p ∈ {31, 43, 59, 67, 79, 83, 103}
+- (1,9,9,9,9) at p = 47
+- (1,7,13,13,13) at p = 71
+
+Each exhibit is checkable in seconds by the same
+subset-product test the harness uses (entries in U(p); no
+3-subset 3-covered; no signed sum of all 5 logs plus an
+s ∈ S hits T; the minimal pattern's N₋₁ = 0 over all
+3^{|F|+5} sign vectors). In the original classification
+each of these exhibits was re-verified by exactly that
+direct subset-product path (10 of 10 including p = 19,
+which sits below the band in the small-prime table).
+The enumeration counts behind them (per-prime u, |S|,
+candidate and BAD-5 counts) are recorded in the
+classification's findings table: e.g. p = 67 has 376,992
+candidates and 88,814 BAD-5s; p = 103 has 2,598,960
+candidates and 222,084 BAD-5s.
+
+## Step 2 — full regeneration (optional, not required)
+
+`es_c15_c3_kernel.py` is the exhaustive search that produced
+`es_c15_c3_checkpoint.jsonl`. Its built-in control gates
+re-derive the earlier C2 classification fields and the local
+C3 table before any band prime is decided (a gate mismatch
+aborts the run). Re-running it end-to-end regenerates the
+same per-prime verdicts; this is a long computation and is
+offered for completeness — Step 1 is the check this claim
+rests on.
+
+## What a successful re-run establishes — and what it does not
+
+A successful Step 1 establishes that every band prime's
+verdict in the bundle is backed by an exhibit or a counting
+derivation that an independent implementation confirms, and
+— with the two PROVEN components (the BAD-5 reduction and
+the counting threshold P₀⁽⁵⁾ = 38,880) and the small-prime
+table stated in `../CLAIM.md` — that the classification
+{C3 never-zero ⟺ p ∈ {7, 11, 23}} holds over the whole
+scope. It does not establish anything about the
+Erdős–Straus conjecture itself; see the scope section of
+`../CLAIM.md`.
+
+## Preparation check (performed on the bundle copies)
+
+Step 1 was executed from the copied files in this directory
+during package preparation (2026-11-24). It reproduced the
+expected output exactly: `reconcile_ok = true`,
+`records_seen = 2045`, `undecided_reconciliation` =
+{expected: 965, seen: 965}, and the accounted classes
+{967 FAILS-with-clean-exhibit, 1,078 counting-re-derived}.
+A checker's run should produce the same.

@@ -1,0 +1,188 @@
+# Wave 13 — SPLIT agent running log (`wave13/split/`)
+
+**Started:** 2026-11-21 ~13:24 PT. Judge: verify.py CLI only, fresh
+process; a decomposition counts only if the CLI prints VERIFIED.
+Discipline: one heavy solver at a time; external `timeout` wrapper on
+every run; wall + CPU logged per run; every verdict checkpointed here
+immediately. fracsplit.py used verbatim for item 1; crosssplit.py
+(item 2) extends fracsplit's derivation with extra case constraints
+only (encoder core untouched).
+
+- [21:25:35] **W13 DRIVER START**: 78 quarters cases queued (240s + 900s escalation); deadline epoch=1795299215**
+- [21:26:20] **LIST-F4-INT (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=1 D=1 allowed=[-1, 0, 1] P=[-1, 0, 1] wrong entry e=(8, 8, 8) R[e]=1 residual_nnz=29 base_cases=16 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [21:26:26] **LIST-H1 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=h1 D=2 allowed=[-2, -1, 0, 1, 2] P=[-8, -4, -2, -1, 0, 1, 2, 4, 8] wrong entry e=(8, 8, 8) R[e]=8 residual_nnz=29 base_cases=213 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [21:26:26] LIST-H1: pattern (2, 2, 2, 2) selects base cases [102]
+- [21:26:27] **LIST-H1 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=h1 D=2 allowed=[-2, -1, 0, 1, 2] P=[-8, -4, -2, -1, 0, 1, 2, 4, 8] wrong entry e=(8, 8, 8) R[e]=8 residual_nnz=29 base_cases=213 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [21:26:27] LIST-H1: pattern (4, 4, 4, 4) selects base cases [20, 34, 37, 38]
+- [21:26:28] **LIST-H1 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=h1 D=2 allowed=[-2, -1, 0, 1, 2] P=[-8, -4, -2, -1, 0, 1, 2, 4, 8] wrong entry e=(8, 8, 8) R[e]=8 residual_nnz=29 base_cases=213 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [21:26:28] LIST-H1: pattern (8, 0, 0, 0) selects base cases [209, 210, 211, 212]
+- [21:27:23] **Q case 9 cap=240s: UNSAT** (exit=0; wall 107.8s, cpu 37.1s)
+- [21:28:50] **Q case 10 cap=240s: UNSAT** (exit=0; wall 87.0s, cpu 33.1s)
+- [21:30:03] **Q case 11 cap=240s: UNSAT** (exit=0; wall 73.0s, cpu 28.9s)
+- [21:31:30] **Q case 12 cap=240s: UNSAT** (exit=0; wall 87.4s, cpu 36.1s)
+- [21:33:20] **Q case 13 cap=240s: UNSAT** (exit=0; wall 109.4s, cpu 41.1s)
+- [21:34:48] **Q case 14 cap=240s: UNSAT** (exit=0; wall 87.9s, cpu 30.5s)
+- [21:37:35] **Q case 3 cap=240s: UNSAT** (exit=0; wall 167.5s, cpu 76.9s)
+- [21:40:18] **Q case 4 cap=240s: UNSAT** (exit=0; wall 162.7s, cpu 72.2s)
+- [21:42:37] **Q case 5 cap=240s: UNSAT** (exit=0; wall 138.7s, cpu 85.7s)
+- [21:44:58] **Q case 6 cap=240s: UNSAT** (exit=0; wall 141.6s, cpu 74.4s)
+- [21:47:51] **Q case 7 cap=240s: UNSAT** (exit=0; wall 172.6s, cpu 69.6s)
+- [21:49:29] **Q case 8 cap=240s: UNSAT** (exit=0; wall 97.8s, cpu 47.7s)
+- [21:49:44] **Q case 125 cap=240s: UNSAT** (exit=0; wall 15.5s, cpu 7.3s)
+- [21:49:58] **Q case 128 cap=240s: UNSAT** (exit=0; wall 13.5s, cpu 8.7s)
+- [21:53:59] **Q case 133 cap=240s: UNKNOWN** (exit=0; wall 241.2s, cpu 104.3s)
+- [21:58:50] **Q case 133 cap=900s: UNSAT** (exit=0; wall 290.7s, cpu 185.5s)
+- [21:59:03] **Q case 136 cap=240s: UNSAT** (exit=0; wall 12.9s, cpu 8.7s)
+- [22:00:56] **Q case 159 cap=240s: UNSAT** (exit=0; wall 113.0s, cpu 76.9s)
+- [22:03:03] **Q case 161 cap=240s: UNSAT** (exit=0; wall 127.6s, cpu 82.6s)
+- [22:03:29] **Q case 106 cap=240s: UNSAT** (exit=0; wall 25.8s, cpu 16.6s)
+- [22:04:03] **Q case 107 cap=240s: UNSAT** (exit=0; wall 34.2s, cpu 21.2s)
+- [22:05:02] **Q case 111 cap=240s: UNSAT** (exit=0; wall 59.0s, cpu 21.4s)
+- [22:05:49] **Q case 112 cap=240s: UNSAT** (exit=0; wall 46.9s, cpu 15.9s)
+- [22:07:25] **Q case 113 cap=240s: UNSAT** (exit=0; wall 95.8s, cpu 27.1s)
+- [22:09:20] **Q case 114 cap=240s: UNSAT** (exit=0; wall 115.4s, cpu 32.0s)
+- [22:09:20] **W13 DRIVER STOP: deadline reached; attempted 24, decided 24 this driver; remaining cases NOT run (see REPORT)**
+- [22:13:41] **CTRL-F1 (crosssplit)**: seed=wave7/parity/control_padded_seed.json free=[2] coeff=1 D=1 allowed=[-1, 0, 1] P=[-1, 0, 1] wrong entry e=(8, 8, 8) R[e]=1 residual_nnz=1 base_cases=1 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [22:13:43] **CTRL-F1 base 0 [2:+1] cross m=0: SAT in 0.2s — assembled self-check 0/729, SAVED wave13/split/control_cross_f1.json — CANDIDATE, CLI-verify fresh**
+- [22:13:49] **CTRL-H1 (crosssplit)**: seed=wave7/parity/control_padded_seed.json free=[2] coeff=h1 D=2 allowed=[-2, -1, 0, 1, 2] P=[-8, -4, -2, -1, 0, 1, 2, 4, 8] wrong entry e=(8, 8, 8) R[e]=8 residual_nnz=1 base_cases=1 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [22:13:51] **CTRL-H1 base 0 [2:+8] cross m=0: SAT in 0.4s — assembled self-check 0/729, SAVED wave13/split/control_cross_h1.json — CANDIDATE, CLI-verify fresh**
+- [22:13:58] **REPRO-B8N4 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=1 D=1 allowed=[-1, 0, 1] P=[-1, 0, 1] wrong entry e=(8, 8, 8) R[e]=1 residual_nnz=29 base_cases=16 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [22:14:04] REPRO-B8N4 base 10 [2:+1,3:+1,4:-1,8:+0] cross m=0: UNSAT in 4.1s
+- [22:14:07] REPRO-B8N4 base 10 [2:+1,3:+1,4:-1,8:+0] cross m=1: UNSAT in 1.2s
+- [22:14:10] REPRO-B8N4 base 10 [2:+1,3:+1,4:-1,8:+0] cross m=2: UNSAT in 2.0s
+- [22:14:13] REPRO-B8N4 base 10 [2:+1,3:+1,4:-1,8:+0] cross m=3: UNSAT in 1.6s
+- [22:14:25] REPRO-B8N4 base 10 [2:+1,3:+1,4:-1,8:+0] cross m=4: UNSAT in 11.8s
+- [22:14:40] REPRO-B8N4 base 10 [2:+1,3:+1,4:-1,8:+0] cross m=5: UNSAT in 13.6s
+- [22:14:55] REPRO-B8N4 base 10 [2:+1,3:+1,4:-1,8:+0] cross m=6: UNSAT in 14.6s
+- [22:15:18] REPRO-B8N4 base 10 [2:+1,3:+1,4:-1,8:+0] cross m=7: UNSAT in 22.6s
+- [22:15:45] REPRO-B8N4 base 10 [2:+1,3:+1,4:-1,8:+0] cross m=8: UNSAT in 26.1s
+- [22:16:10] **REPRO-B8N4 run 1 INTERRUPTED by a service restart after sub-case m=8 (9/37 sub-cases UNSAT, checkpointed above; m=9 in flight, no verdict — not a result). Resuming from m=9 with --m-min (driver-level selection only; encoder untouched).**
+- [22:16:24] **REPRO-B8N4R (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=1 D=1 allowed=[-1, 0, 1] P=[-1, 0, 1] wrong entry e=(8, 8, 8) R[e]=1 residual_nnz=29 base_cases=16 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [22:16:59] REPRO-B8N4R base 10 [2:+1,3:+1,4:-1,8:+0] cross m=9: UNSAT in 35.1s
+- [22:18:31] REPRO-B8N4R base 10 [2:+1,3:+1,4:-1,8:+0] cross m=10: UNSAT in 90.2s
+- [22:20:32] REPRO-B8N4R base 10 [2:+1,3:+1,4:-1,8:+0] cross m=11: UNSAT in 120.5s
+- [22:23:35] REPRO-B8N4R base 10 [2:+1,3:+1,4:-1,8:+0] cross m=12: UNSAT in 182.0s
+- [22:27:37] REPRO-B8N4R base 10 [2:+1,3:+1,4:-1,8:+0] cross m=13: NO CONCLUSION (unknown at 240s cap, wall 240.6s)
+- [22:29:47] **CTRL-F23 (crosssplit)**: seed=wave7/parity/control_padded_seed.json free=[2, 3] coeff=1 D=1 allowed=[-1, 0, 1] P=[-1, 0, 1] wrong entry e=(8, 8, 8) R[e]=1 residual_nnz=8 base_cases=2 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [22:29:56] **CTRL-F23 base 0 [2:+0,3:+1] cross m=0: SAT in 5.8s — assembled self-check 0/729, SAVED wave13/split/control_cross_f23.json — CANDIDATE, CLI-verify fresh**
+- [22:30:07] **H1-X-2222 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=h1 D=2 allowed=[-2, -1, 0, 1, 2] P=[-8, -4, -2, -1, 0, 1, 2, 4, 8] wrong entry e=(8, 8, 8) R[e]=8 residual_nnz=29 base_cases=213 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [22:30:07] H1-X-2222: pattern (2, 2, 2, 2) selects base cases [102]
+- [22:30:09] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=0: UNSAT in 0.6s
+- [22:30:13] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=1: UNSAT in 3.4s
+- [22:30:16] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=2: UNSAT in 1.1s
+- [22:30:20] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=3: UNSAT in 2.2s
+- [22:30:23] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=4: UNSAT in 2.0s
+- [22:30:26] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=5: UNSAT in 1.9s
+- [22:30:30] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=6: UNSAT in 2.4s
+- [22:30:34] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=7: UNSAT in 2.4s
+- [22:30:38] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=8: UNSAT in 2.5s
+- [22:30:49] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=9: UNSAT in 10.2s
+- [22:31:00] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=10: UNSAT in 8.6s
+- [22:31:21] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=11: UNSAT in 19.3s
+- [22:31:38] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=12: UNSAT in 14.5s
+- [22:31:59] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=13: UNSAT in 18.3s
+- [22:32:24] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=14: UNSAT in 24.1s
+- [22:32:50] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=15: UNSAT in 25.2s
+- [22:33:30] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=16: UNSAT in 37.8s
+- [22:35:18] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=17: UNSAT in 107.5s
+- [22:37:19] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=18: UNSAT in 119.9s
+- [22:39:44] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=19: UNSAT in 144.4s
+- [22:43:45] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=20: NO CONCLUSION (unknown at 240s cap, wall 240.4s)
+- [22:47:47] H1-X-2222 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=21: NO CONCLUSION (unknown at 240s cap, wall 240.3s)
+- [22:48:23] **H1-X-4444 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=h1 D=2 allowed=[-2, -1, 0, 1, 2] P=[-8, -4, -2, -1, 0, 1, 2, 4, 8] wrong entry e=(8, 8, 8) R[e]=8 residual_nnz=29 base_cases=213 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [22:48:25] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=0: UNSAT in 0.7s
+- [22:48:30] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=1: UNSAT in 2.5s
+- [22:48:33] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=2: UNSAT in 1.2s
+- [22:48:35] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=3: UNSAT in 1.5s
+- [22:48:38] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=4: UNSAT in 1.4s
+- [22:48:41] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=5: UNSAT in 2.1s
+- [22:48:44] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=6: UNSAT in 1.6s
+- [22:48:47] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=7: UNSAT in 2.1s
+- [22:48:56] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=8: UNSAT in 7.2s
+- [22:48:58] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=9: UNSAT in 1.8s
+- [22:49:01] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=10: UNSAT in 2.3s
+- [22:49:17] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=11: UNSAT in 14.7s
+- [22:49:28] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=12: UNSAT in 9.4s
+- [22:49:40] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=13: UNSAT in 11.7s
+- [22:50:03] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=14: UNSAT in 22.4s
+- [22:50:40] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=15: UNSAT in 35.3s
+- [22:51:49] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=16: UNSAT in 67.7s
+- [22:52:44] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=17: UNSAT in 53.7s
+- [22:55:37] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=18: UNSAT in 172.3s
+- [22:58:19] H1-X-4444 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=19: UNSAT in 160.9s
+- [23:02:00] **W13 SPLIT AGENT DONE.** Item 1: 24/24 attempted quarters cases UNSAT (cumulative 120/174, 23/33 patterns). Item 2: crosssplit.py built; controls CTRL-F1/CTRL-H1/CTRL-F23 SAT + CLI VERIFIED; reproduction B8N4 partial (m=0..12 UNSAT consistent, m=13 unknown, base case NOT fully reproduced). Item 3: halves cross sub-cases — base 102 m=0..19 UNSAT (20), m=20/21 unknown, m=22 interrupted, m>=23 unrun; base 20 (4,4,4,4) m=0..19 UNSAT (20), m=20 interrupted, m>=21 unrun; pattern (8,0,0,0) NOT RUN. Item 4: NOT RUN. No SAT in any campaign run; results/wave13_333_r22_Q.json does not exist. Full report: wave13/split/REPORT.md.
+- [00:04:51] **H1-X-W14-102 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=h1 D=2 allowed=[-2, -1, 0, 1, 2] P=[-8, -4, -2, -1, 0, 1, 2, 4, 8] wrong entry e=(8, 8, 8) R[e]=8 residual_nnz=29 base_cases=213 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [00:07:55] H1-X-W14-102 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=20: UNSAT in 182.3s
+- [00:12:22] H1-X-W14-102 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=21: UNSAT in 266.0s
+- [00:16:52] H1-X-W14-102 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=22: UNSAT in 269.5s
+- [00:18:49] **H1-X-W14-20 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=h1 D=2 allowed=[-2, -1, 0, 1, 2] P=[-8, -4, -2, -1, 0, 1, 2, 4, 8] wrong entry e=(8, 8, 8) R[e]=8 residual_nnz=29 base_cases=213 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [00:21:33] H1-X-W14-20 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=20: UNSAT in 162.9s
+- [00:24:28] H1-X-W14-20 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=21: UNSAT in 174.8s
+- [00:28:52] H1-X-W14-20 base 20 [2:-4,3:+4,4:+4,8:+4] cross m=22: UNSAT in 262.6s
+- [02:02:57] **H1-X-W15-102 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4, 8] coeff=h1 D=2 allowed=[-2, -1, 0, 1, 2] P=[-8, -4, -2, -1, 0, 1, 2, 4, 8] wrong entry e=(8, 8, 8) R[e]=8 residual_nnz=29 base_cases=213 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [02:10:04] H1-X-W15-102 base 102 [2:+2,3:+2,4:+2,8:+2] cross m=23: UNSAT in 424.4s
+- [03:10:05] **LAD-Q1-CTL-W16 (crosssplit)**: seed=wave7/parity/control_padded_seed.json free=[2] coeff=q1 D=4 allowed=[-4, -3, -2, -1, 0, 1, 2, 3, 4] P=[-64, -48, -36, -32, -27, -24, -18, -16, -12, -9, -8, -6, -4, -3, -2, -1, 0, 1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 27, 32, 36, 48, 64] wrong entry e=(8, 8, 8) R[e]=64 residual_nnz=1 base_cases=1 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [03:10:07] **LAD-Q1-CTL-W16 base 0 [2:+64] cross m=0: SAT in 0.3s — assembled self-check 0/729, SAVED wave16/deep/control_q1_cross.json — CANDIDATE, CLI-verify fresh**
+- [03:10:22] **LAD-Q1-X-W16-REPRO67 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4] coeff=q1 D=4 allowed=[-4, -3, -2, -1, 0, 1, 2, 3, 4] P=[-64, -48, -36, -32, -27, -24, -18, -16, -12, -9, -8, -6, -4, -3, -2, -1, 0, 1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 27, 32, 36, 48, 64] wrong entry e=(8, 8, 8) R[e]=64 residual_nnz=22 base_cases=174 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [03:10:24] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=0: UNSAT in 0.8s
+- [03:10:32] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=1: UNSAT in 6.2s
+- [03:10:35] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=2: UNSAT in 1.0s
+- [03:10:37] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=3: UNSAT in 1.3s
+- [03:10:39] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=4: UNSAT in 0.7s
+- [03:10:40] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=5: UNSAT in 1.0s
+- [03:10:42] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=6: UNSAT in 1.2s
+- [03:10:49] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=7: UNSAT in 3.7s
+- [03:11:00] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=8: UNSAT in 9.6s
+- [03:11:10] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=9: UNSAT in 7.7s
+- [03:11:14] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=10: UNSAT in 2.4s
+- [03:11:25] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=11: UNSAT in 9.0s
+- [03:11:35] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=12: UNSAT in 9.5s
+- [03:11:47] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=13: UNSAT in 10.3s
+- [03:12:05] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=14: UNSAT in 16.5s
+- [03:12:23] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=15: UNSAT in 17.8s
+- [03:12:56] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=16: UNSAT in 31.2s
+- [03:13:41] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=17: UNSAT in 41.9s
+- [03:14:21] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=18: UNSAT in 39.7s
+- [03:14:56] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=19: UNSAT in 32.5s
+- [03:16:14] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=20: UNSAT in 76.5s
+- [03:17:12] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=21: UNSAT in 53.8s
+- [03:18:50] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=22: UNSAT in 94.7s
+- [03:20:13] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=23: UNSAT in 81.5s
+- [03:21:53] LAD-Q1-X-W16-REPRO67 base 67 [2:-8,3:+24,4:+48] cross m=24: UNSAT in 98.8s
+- [03:23:41] **LAD-Q1-X-W16-C69 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4] coeff=q1 D=4 allowed=[-4, -3, -2, -1, 0, 1, 2, 3, 4] P=[-64, -48, -36, -32, -27, -24, -18, -16, -12, -9, -8, -6, -4, -3, -2, -1, 0, 1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 27, 32, 36, 48, 64] wrong entry e=(8, 8, 8) R[e]=64 residual_nnz=22 base_cases=174 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [03:23:47] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=0: UNSAT in 0.7s
+- [03:23:54] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=1: UNSAT in 5.7s
+- [03:23:59] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=2: UNSAT in 2.2s
+- [03:24:00] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=3: UNSAT in 0.7s
+- [03:24:03] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=4: UNSAT in 2.0s
+- [03:24:06] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=5: UNSAT in 0.7s
+- [03:24:17] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=6: UNSAT in 10.2s
+- [03:24:22] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=7: UNSAT in 2.0s
+- [03:24:25] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=8: UNSAT in 1.5s
+- [03:24:26] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=9: UNSAT in 1.0s
+- [03:24:28] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=10: UNSAT in 0.9s
+- [03:24:29] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=11: UNSAT in 1.2s
+- [03:24:32] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=12: UNSAT in 1.8s
+- [03:24:41] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=13: UNSAT in 9.1s
+- [03:24:59] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=14: UNSAT in 16.3s
+- [03:25:16] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=15: UNSAT in 15.7s
+- [03:25:43] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=16: UNSAT in 26.1s
+- [03:26:09] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=17: UNSAT in 22.2s
+- [03:26:37] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=18: UNSAT in 27.6s
+- [03:27:22] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=19: UNSAT in 43.4s
+- [03:28:25] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=20: UNSAT in 61.6s
+- [03:29:09] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=21: UNSAT in 43.6s
+- [03:30:39] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=22: UNSAT in 88.8s
+- [03:31:56] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=23: UNSAT in 76.6s
+- [03:33:31] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=24: UNSAT in 93.6s
+- [03:35:29] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=25: UNSAT in 115.6s
+- [03:37:21] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=26: UNSAT in 109.9s
+- [03:39:06] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=27: UNSAT in 101.9s
+- [03:43:09] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=28: NO CONCLUSION (unknown at 240s cap, wall 240.5s)
+- [03:47:12] LAD-Q1-X-W16-C69 base 69 [2:-8,3:+48,4:+24] cross m=29: NO CONCLUSION (unknown at 240s cap, wall 240.7s)
+- [05:02:14] **LAD-Q1-X-W18-C69 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4] coeff=q1 D=4 allowed=[-4, -3, -2, -1, 0, 1, 2, 3, 4] P=[-64, -48, -36, -32, -27, -24, -18, -16, -12, -9, -8, -6, -4, -3, -2, -1, 0, 1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 27, 32, 36, 48, 64] wrong entry e=(8, 8, 8) R[e]=64 residual_nnz=22 base_cases=174 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [05:17:18] LAD-Q1-X-W18-C69 base 69 [2:-8,3:+48,4:+24] cross m=28: NO CONCLUSION (unknown at 900s cap, wall 900.8s)
+- [05:17:18] LAD-Q1-X-W18-C69: max-sub 1 reached; batch stopped (0 UNSAT so far)
+- [05:17:22] **LAD-Q1-X-W18-C69 (crosssplit)**: seed=wave4/laderman/anneal_best_r22.json free=[2, 3, 4] coeff=q1 D=4 allowed=[-4, -3, -2, -1, 0, 1, 2, 3, 4] P=[-64, -48, -36, -32, -27, -24, -18, -16, -12, -9, -8, -6, -4, -3, -2, -1, 0, 1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 27, 32, 36, 48, 64] wrong entry e=(8, 8, 8) R[e]=64 residual_nnz=22 base_cases=174 off-centre cross per factor U/V/W=[[2, 5, 6, 7], [2, 5, 6, 7], [2, 5, 6, 7]]**
+- [05:32:25] LAD-Q1-X-W18-C69 base 69 [2:-8,3:+48,4:+24] cross m=29: NO CONCLUSION (unknown at 900s cap, wall 901.0s)
+- [05:32:25] LAD-Q1-X-W18-C69: max-sub 1 reached; batch stopped (0 UNSAT so far)

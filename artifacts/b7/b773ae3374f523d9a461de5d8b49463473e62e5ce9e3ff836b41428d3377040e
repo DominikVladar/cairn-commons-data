@@ -1,0 +1,1082 @@
+status: PROVEN (the depth verdict of §2 — the readings at depths 2 ≤ k ≤ δ are exactly the unit row (U_o) by Hensel at the odd prime o, and the depth-(δ+1) reading is exactly one defect-residue equality in F_o whose digit is free — the freeness lemma of §2; the symbol-content verdict of §3 — the defect condition determines no filed Legendre symbol and is of none of the three named missing-input shapes; and the consistency verdicts of §3–§4 — the filed system plus the defect condition is consistent in the whole of (O-remaining), and the transplanted filed system plus all defect conditions is consistent in the whole of (O-multi-remaining)) / COMPUTED (the §6 sanity gate, single deterministic computation). Components itemised: §2 depth part (i) (depths 2 ≤ k ≤ δ yield only "−D_o is a square mod o^k") PROVEN; §2 depth part (ii) (Hensel equivalence of that condition with (U_o)) PROVEN; §2 depth part (iii) (the depth-(δ+1) defect condition, its exact form, and the freeness of its digit) PROVEN; §3 (the defect condition in the (O-remaining) scope: its Legendre content, its shape, and the consistency of the enlarged system in the whole class, no subcase closed) PROVEN as a statement about that system; §4 (the transplant to (O-multi-remaining), per prime, and its consistency there) PROVEN as a statement about that system; the §6 tallies COMPUTED. Headline scope, stated honestly: exactly this is closed — **the named source itself**: the higher-depth readings of the divided equation at an overbalanced prime yield no equation outside the filed systems, in either remaining class, so no tuple class is closed by this source and both (O-remaining) and (O-multi-remaining) survive in full (§§3–4). (T-both-odd) and the (β-iii) survivor are NOT attempted (§5), and nothing stronger is claimed.
+provenance: cycle 55, gateb line, script cycle55/gateb/defect.py (adapted by copying cycle54/gateb/multi_over.py and editing the copy; Rule 2 scan cycle55/gateb/defect_scan.txt filed BEFORE the scored run; scanner rule2_scan.py copied unchanged from cycle54/gateb, byte-identical)
+recompute: cd ~/workspace/erdos-straus-pilot && python3 cycle55/gateb/rule2_scan.py cycle55/gateb/defect.py cycle55/gateb/defect_scan.txt && python3 cycle55/gateb/defect.py
+
+# Cycle 55 — Gate B: t = D at multi-prime D — the higher-depth readings at an overbalanced prime (one named source, scoped)
+
+**The attempt (Cycle 55 target 2, option (a), in its
+filed order).** (1) Scope ONE named source exactly
+before any closure attempt: the higher-depth
+readings of the divided equation
+4uv·D_o = s₁² + o^δ·ẽ_o at the overbalanced prime
+o — read it mod o^k for k ≥ 2 (the unit row (U_o)
+is the k = 1 reading), using the full depth
+v_o(u+v) ≥ β_o when expanding uv; determine
+exactly what each depth yields, and prove or
+refute the scoping expectation (depths 2 ≤ k ≤ δ
+yield only "−D_o is a square mod o^k", equivalent
+to (U_o) by Hensel; depth δ+1 yields one new
+mod-o condition, the defect condition). (2) State
+the depth-(δ+1) defect condition exactly in the
+(O-remaining) scope and determine its
+Legendre-symbol content and its shape against the
+three named missing-input shapes of Cycle 53
+§5.5. (3) Attempt closure of (O-remaining) with
+the filed system + the defect condition, at the
+sign/residue-assignment level, closing only what
+it closes; check the defect condition against
+genuine control tuples. (4) State exactly what
+transplants to (O-multi-remaining) and whether
+the transplant closes anything there. (5)
+(T-both-odd) and the (β-iii) survivor: not
+attempted.
+
+**Outcome of (1): the scoping expectation is
+CONFIRMED as a statement about congruences, with
+one exact qualification that decides everything
+downstream (PROVEN, §2).** Depths 2 ≤ k ≤ δ yield
+exactly the congruence (s₁·(2u)⁻¹)² ≡ −D_o
+(mod o^k) — "−D_o is a square mod o^k" — and by
+Hensel lifting at the odd prime o (the root is a
+unit, the derivative 2x is a unit) that condition,
+for any single k ≥ 2 and for all k at once, is
+equivalent to the k = 1 reading (U_o): no new
+content. Depth δ+1 yields exactly one new mod-o
+condition, the defect condition
+Δ := (s₁² + 4u²D_o)/o^δ ≡ −ẽ_o (mod o), with Δ a
+genuine integer by the shallower readings. **The
+qualification:** the new condition is an equality
+in F_o involving the quantity Δ — equivalently
+the (δ+1)-st digit of the lift of the root
+s₁·(2u)⁻¹ of x² ≡ −D_o — and that digit is
+**free**: as the lift digit varies, Δ ranges over
+all of F_o (the freeness lemma, §2 (iii)). The
+expectation's phrase "one new mod-o condition" is
+therefore correct as a congruence and incorrect
+if read as a new condition on the filed data
+alone; §2 files the corrected, exact statement,
+and §§3–4 spend exactly that.
+
+**Outcome of (2): the defect condition determines
+no filed symbol, and is of none of the three
+named shapes (PROVEN, §3).** In the
+(O-remaining) scope, ẽ_o = D_o·E₁ with
+E₁ the coprime L-part (§1), so formally
+(ẽ_o/o) = (D_o/o)·(E₁/o) = −(E₁/o) (spending
+(U_o) and o ≡ 3 (mod 4)), and the defect
+condition's symbol shadow is
+(ẽ_o/o) = −(d̃/o), where d̃ is the defect digit —
+a **new, free sign** that no filed row mentions.
+The condition therefore does **not** determine
+(ẽ_o/o), does not determine (E₁/o) =
+∏_{ℓ|E₁} (ℓ/o)^{f_ℓ}, and yields no equation of
+any of the three named shapes: not an individual
+(o/q) evaluation, not a product over a proper
+nonempty subset of A, and not an L-prime condition
+with o in the lower argument — the last of these
+it would yield, in Jacobi-product form over
+ℓ | E₁, **only if the digit d̃ were evaluated by
+some independent input**, and no filed step
+evaluates it. Its exact shape is named in §3: a
+**defect-residue (Hensel-lift) equality** — one
+affine equation over F_o coupling the top lift
+digit of the root to ẽ_o mod o.
+
+**Outcome of (3): no closure, in no subcase
+(PROVEN, §3).** The enlarged system {filed system
+of Cycle 53 §5.4} + {defect condition} is
+consistent in the **whole** of (O-remaining),
+δ = 1 included: the Cycle 53 §5.4 assignment
+extends by choosing the lift digit to satisfy the
+defect equation, which is affine in that digit
+with unit coefficient, hence always solvable, and
+which touches no filed unknown. The defect
+condition is **not** F2-grid-representable (§3
+states why exactly), so consistency is verified
+by the assignment alone, as the target allows;
+the defect *identity* itself is machine-verified
+on the genuine control population (§6 DEF: 96
+prime instances, 0 failures).
+
+**Outcome of (4): the transplant is per-prime and
+closes nothing (PROVEN, §4).** At each o ∈ O the
+same readings hold, with D_o now containing the
+other overbalanced primes' factors o′^{2α_{o′}};
+the depth-(δ_o+1) defect at o has its own free
+digit, the digits at distinct primes are
+independent, and the enlarged multi system is
+consistent in the whole of (O-multi-remaining).
+One exact difference is recorded in §4: in the
+symbol expansion of (ẽ_o/o) in the multi scope,
+cross symbols (o′/o) appear at the possibly odd
+exponents δ_{o′} — but only multiplied into a
+symbol that the free digit absorbs, so they are
+constrained by nothing.
+
+**(T-both-odd) and the (β-iii) survivor: NOT
+attempted** (§5), one line each, as assigned.
+
+## 1. Definitions and carried facts (restated in full)
+
+**Type II tuple** (wild5/I5_VARYING_SCOPING.md
+§1.2/§3, as restated in Cycle 43 §1): positive
+integers u, v, e with **e | u+v and 4uv | n + e** at
+a given n. Writing **t = (n+e)/(4uv) ∈ ℕ**, the
+tuple verifies through the ET denominators
+(uvt, nukt, nvkt), k = (u+v)/e, summing
+(Fraction-checked) to exactly 4/n. Throughout,
+**n = s² with s odd**, the governing equation is
+**4uvt = s² + e**, S = u+v, e ≤ S. Also
+**e ≡ 3 (mod 4)**: s odd gives s² ≡ 1 (mod 4), and
+4 | s² + e, so e ≡ −s² ≡ 3 (mod 4) — Cycle 43
+§5.2's carried fact.
+
+Carried results, each with its source: **gcd(s, e)
+> 1** for any tuple (Cycle 44 Theorem 2). A
+minimal-root tuple is in **pure branch (β)**: every
+prime q | gcd(s, e) has q ∤ uv and q | t (Cycle 45
+Corollary 1). **D = gcd(s², e)** satisfies **D | t**
+(Cycle 46 Lemma S1); the descended quotient is
+**T₁ = t/D** (Cycle 46 Lemma S2); the surviving
+case is **D non-square, 4D² − 5D ≤ s²** (Cycle 46
+Lemma S3); iterating the D-descent is a fixed point
+(Cycle 47 Lemmas I1–I4); monomial descent at primes
+of T₁ is impossible and the (β-iii) survivor is
+re-scoped with min(v_r(u), v_r(v)) = 0 (Cycle 48
+Lemmas R1–R3, §4.3, §5.3). The valuation system at
+a prime q, α = v_q(s), β = v_q(e), γ = v_q(t), is
+Cycle 45 §2: **(D)** β ≤ v_q(u+v); **(E)**
+v_q(s²+e) = a+b+γ (q odd); **(V)** v_q(s²+e) is
+min(β, 2α) if β ≠ 2α, and 2α + σ if β = 2α, where
+σ = v_q(s₁² + ẽ) in the notation of Cycle 50 §5.1.
+The definition **m = min(β, 2α)** is Cycle 50
+§5.1's, with D = ∏_{r∈P} r^{m_r} and the
+definitions D = q^{m_q}·D_q, ẽ_q = e / q^{β_q} at
+Cycle 50 §5.2. Cycle 51 closed t = D at multi-prime
+D in the all-unbalanced scope (its §§2–4); Cycle 52
+closed the exactly-one-balanced scope (its §§2–4);
+Cycle 53 closed the at-least-two-balanced scope
+(its §§2–4) — so **every multi-prime D with no
+overbalanced prime is closed** — closed the
+exactly-one-overbalanced scope outside the single
+parity class **(O-remaining)** (its §5, Theorem O),
+and proved the filed system {(E†ᵒ) at q ∈ U,
+(L*)/(Wᵒ), (U_o), reciprocity} consistent inside
+it (its §5.4); Cycle 54 closed the
+two-or-more-overbalanced scope outside the single
+parity class **(O-multi-remaining)** (its §§2–3,
+Theorem OM), and proved the filed system
+{(E†^multi), (L*)/(W^multi), (U_o) for all o ∈ O,
+reciprocity} consistent inside it (its §3). Cycle
+53 §5.5 named the missing inputs for
+(O-remaining) — an equation outside its filed
+system, concretely an individual (o/q) evaluation
+for some q ∈ A, a product over a proper nonempty
+subset of A, or an L-prime condition with a gcd
+prime in the lower argument — and Cycle 54 §5
+named the analogous inputs for (O-multi-remaining).
+This filing examines one candidate source for such
+an equation and no other.
+
+**The scopes filed here.** t = D exactly, with
+
+  P = {primes dividing gcd(s, e)},   |P| ≥ 2,
+  α_r = v_r(s) ≥ 1,   β_r = v_r(e) ≥ 1   (r ∈ P),
+  m_r = min(β_r, 2α_r),   D = ∏_{r∈P} r^{m_r},
+  O = {r ∈ P : β_r > 2α_r},   δ_o := β_o − 2α_o ≥ 1,
+  m_o = 2α_o   (o ∈ O),
+  B = {r ∈ P ∖ O : β_r = 2α_r}   (balanced; any size),
+  U = P ∖ (O ∪ B),   β_q < 2α_q at every q ∈ U,
+  **β_q odd for some q ∈ U**,
+  A := {q ∈ U : β_q odd}   (nonempty, since D is
+  non-square and every m_r off U is even),
+
+and at each q ∈ P: **q ∤ uv** (pure (β)) and the
+depth **(D) at q: v_q(u+v) ≥ β_q ≥ 1**.
+
+**(O-remaining) scope (§3):** |O| = 1, the single
+overbalanced prime o with **δ := δ_o odd ≥ 1**,
+**o ≡ 3 (mod 4)**, and **E_L > 1 with
+E_L ≡ 3 (mod 4)**, where the notation for the
+non-gcd part of e is fixed once, as follows.
+Write **E_L := e / ∏_{r∈P} r^{β_r}** (the coprime
+L-part: gcd(E_L, s) = 1, E_L odd ≥ 1; this is the
+E of the factorisations and grids of Cycles
+53–54, whose prime divisors are the L-primes
+ℓ | E_L, ℓ ∉ P). In the (O-remaining) scope,
+β_r = m_r at every r ≠ o, so with
+s = o^{α_o}·s₁ (o ∤ s₁), D = o^{2α_o}·D_o
+(o ∤ D_o), e = o^{β_o}·ẽ_o (o ∤ ẽ_o):
+
+  **ẽ_o = D_o · E_L   exactly, in this scope,**
+
+because both sides equal
+(∏_{r≠o} r^{β_r})·E_L. (In the notation the
+target uses, E₁ := (e/D)/o^δ = E_L: e/D =
+o^δ·E_L in this scope, since e = ∏ r^{β_r}·E_L
+and D = ∏ r^{m_r} differ only at o, by o^δ. §3
+writes E₁ for this quantity, as the target does.)
+**(O-multi-remaining) scope (§4):** |O| ≥ 2,
+**E_L > 1, E_L ≡ 3 (mod 4)**, and
+**N_Odd := #{o ∈ O : δ_o odd, o ≡ 3 (mod 4)} odd**
+(Cycle 54 §4). There ẽ_o = D_o ·
+(∏_{o′∈O∖{o}} o′^{δ_{o′}}) · E_L, because at
+r ≠ o the exponent difference β_r − m_r is δ_r
+at overbalanced r and 0 elsewhere (§4 spends
+exactly this).
+
+**The divided equation (Cycle 53 §5.3, Cycle 54
+§2 Step S3, restated).** At any overbalanced
+prime o, dividing the governing equation at
+t = D,
+
+  4uvD = s² + e,        (†)
+
+by o^{2α_o} gives the exact equation
+
+  **4uv·D_o = s₁² + o^δ·ẽ_o,**        (EqD)
+
+with δ = δ_o, and every factor displayed an
+o-unit except the explicit o^δ: o ∤ u (pure (β);
+then o ∤ v either, since v ≡ −u (mod o) by the
+depth at o), o ∤ s₁, o ∤ D_o, o ∤ ẽ_o. The unit
+row (U_o) of Cycles 53–54 is (EqD) read mod o.
+§2 reads (EqD) mod o^k for k ≥ 2. The proof does
+not use the Lemma S3 inequality 4D² − 5D ≤ s² —
+it quantifies over **any** Type II tuple at an odd
+square satisfying the displayed data, minimal or
+not, exactly as Cycles 49–54 did.
+
+**Rule 2 scan of this file's own claims (hidden
+assumptions).** (i) §2 cites Hensel lifting for a
+unit root of x² + D_o at an odd prime — proved in
+full in §2 (ii) in the exact form used (an
+induction with the lift digit solved by a unit
+coefficient), not cited as an external theorem;
+§§3–4 cite quadratic reciprocity for odd primes
+and its supplement (−1/p) only through the filed
+consequences (U_o), (U_o′) and the Cycle 53–54
+assignments, which are carried, not re-derived;
+the derived reciprocity identities are
+machine-checked for all 90,902 pairs of distinct
+odd primes ≤ 2000 in §6 J. The Jacobi symbol is
+used only as a *name* for a product of Legendre
+symbols over a prime factorisation; no Jacobi
+reciprocity law is cited. No other external
+theorem is used. (ii) The prime ℓ = 2 never
+divides E_L (e is odd), and no ℓ | E_L lies in P
+(gcd(E_L, s) = 1); the second supplement (2/p)
+and mod-8 data never occur, for the reasons
+stated in Cycle 51 §1 (ii), which apply verbatim.
+(iii) Squareness of n = s² is used at exactly the
+points Cycles 50–54 used it, plus the one point
+this source is about: the unit part of s² at o
+after division by o^{2α_o} is the **square**
+s₁² — §2's readings are readings of that square
+against the product 4uv·D_o; the defect
+congruence of §2 (iii) as a bare integer identity
+does not need squareness (which is why §6 DEF can
+verify it on non-square controls), but its
+interpretation as a condition on a root lift of
+x² ≡ −D_o does. (iv) Minimality is used only
+through the carried hypotheses (pure (β) at every
+q ∈ P, D as displayed, t = D). (v) The full depth
+at o is used in §2 in exactly one place: the
+expansion of uv through j = v_o(u+v) ≥ β_o
+= 2α_o + δ, whose consequence j ≥ δ + 2 (since
+α_o ≥ 1) is what the depth-(δ+1) reading spends;
+the readings at depths ≤ δ spend only j ≥ δ,
+which is strictly less.
+
+## 2. The higher-depth readings at o (PROVEN): depths ≤ δ are (U_o); depth δ+1 is one free-digit defect equality
+
+*Setup.* Fix an overbalanced prime o (either
+scope of §1), δ = δ_o, and write the depth at o
+in full: let
+
+  **j := v_o(u+v) ≥ β_o = 2α_o + δ,**
+  u + v = o^j·h,   o ∤ h
+
+(h ≥ 1 an integer; u+v > 0). Then, exactly,
+
+  **uv = −u² + u·h·o^j,**        (Exp)
+
+and (EqD) rearranges, exactly, to
+
+  **s₁² + 4u²D_o = 4uhD_o·o^j − ẽ_o·o^δ.**  (R)
+
+Note j − δ ≥ 2α_o ≥ 2, a consequence of the full
+depth that §2 (iii) spends and §2 (i) does not
+need in full.
+
+### (i) Depths 2 ≤ k ≤ δ: the reading is exactly "−D_o is a square mod o^k"
+
+Let 2 ≤ k ≤ δ (the range is empty if δ = 1; the
+statement is then vacuous and (iii) is the first
+higher reading). Read (EqD) mod o^k. On the
+right, o^δ·ẽ_o ≡ 0 (mod o^k) since δ ≥ k. On the
+left, by (Exp), uv ≡ −u² (mod o^k) since
+j ≥ β_o ≥ δ ≥ k — in fact j ≥ k + 2, but j ≥ k
+suffices here. Hence the reading at depth k is
+exactly
+
+  s₁² ≡ −4u²D_o (mod o^k),   i.e.
+  **(s₁·(2u)⁻¹)² ≡ −D_o (mod o^k),**        (D_k)
+
+the inverse taken mod o^k (2u is an o-unit, o
+odd). No other quantity appears: the term
+4uhD_o·o^j of (R) and the term o^δ·ẽ_o both
+vanish mod o^k, so **neither h nor ẽ_o is seen at
+any depth ≤ δ**. The whole content of the
+reading is the displayed statement: −D_o is a
+square in (ℤ/o^kℤ)*, witnessed by the unit
+s₁·(2u)⁻¹.
+
+### (ii) Hensel equivalence: (D_k) for any k ≥ 2 is (U_o)
+
+**Claim.** For a unit a mod o (o an odd prime),
+a is a square mod o^k for some k ≥ 2, iff a is a
+square mod o^k for every k ≥ 1, iff (a/o) = 1.
+
+*Proof.* Square mod o^k reduces to a square mod o
+for every smaller depth, so "some k ≥ 2" gives
+(a/o) = 1 directly. Conversely suppose x₁² ≡ a
+(mod o) with o ∤ x₁ (a a unit). Lift inductively:
+given x_m, a unit, with x_m² ≡ a (mod o^m), write
+the lift as x_{m+1} = x_m + o^m·c, c ∈ F_o. Then
+x_{m+1}² = x_m² + 2x_m·c·o^m (mod o^{m+1}) — the
+term c²o^{2m} vanishes mod o^{m+1} since
+2m ≥ m+1 — so x_{m+1}² ≡ a (mod o^{m+1}) iff
+
+  ((x_m² − a)/o^m) + 2x_m·c ≡ 0 (mod o),
+
+one affine equation for c over F_o whose
+coefficient 2x_m is a **unit** mod o (o odd,
+x_m a unit). It has exactly one solution c at
+each step. Hence the lift exists, is unique digit
+by digit, and reaches every depth. ∎
+
+Applied to a = −D_o: (D_k) of part (i), for any
+2 ≤ k ≤ δ and for all such k together, is
+equivalent to the k = 1 reading of (EqD), which
+is the filed unit row
+
+  s₁² ≡ −4D_o·u² (mod o),   i.e.   **(−D_o/o) = 1.**
+  (U_o)
+
+**Verdict for depths 2 ≤ k ≤ δ: they yield
+exactly (U_o), restated at higher modulus — no
+new content, no new symbol, no occurrence of
+ẽ_o or of h.** This half of the scoping
+expectation is confirmed without qualification.
+(§6 HE machine-checks the displayed equivalence
+on an abstract grid.)
+
+### (iii) Depth δ+1: the defect condition, and the freeness of its digit
+
+Read (EqD) mod o^{δ+1}. On the left, by (Exp),
+uv ≡ −u² (mod o^{δ+1}): the correction term
+carries o^j with **j ≥ δ + 2α_o ≥ δ + 2 > δ + 1**
+— this is the one place the full depth is spent,
+and it is spent with a factor o to spare. On the
+right, the term o^δ·ẽ_o now survives, at exactly
+one digit. The reading is therefore
+
+  **o^δ·ẽ_o ≡ −4u²D_o − s₁² (mod o^{δ+1}),**  (Def)
+
+the scoping expectation's displayed congruence,
+verbatim. Its content, isolated: by part (i) at
+k = δ (or, for δ = 1, by (U_o) itself), the right
+side is divisible by o^δ; indeed (R) shows the
+stronger exact identity
+
+  s₁² + 4u²D_o = o^δ·(4uhD_o·o^{j−δ} − ẽ_o),
+
+with j − δ ≥ 2α_o ≥ 2. Define the **defect**
+
+  **Δ := (s₁² + 4u²D_o)/o^δ ∈ ℤ.**
+
+Then (Def), divided by o^δ, is the single mod-o
+condition
+
+  **Δ ≡ −ẽ_o (mod o),**        (Def′)
+
+and the exact identity gives more precisely
+Δ = 4uhD_o·o^{j−δ} − ẽ_o, whose first term is
+≡ 0 (mod o²), hence (Def′) again. Note
+o ∤ Δ: else (Def′) gives o | ẽ_o, against
+o ∤ ẽ_o. So (Def′) is a genuine equality in
+F_o* , not a divisibility. This is the **defect
+condition**: the first and only higher-depth
+reading that mentions ẽ_o, and it mentions it
+only mod o, coupled to Δ. The expectation's
+claim of "one new mod-o condition" is confirmed
+at this level. What that condition is *about* is
+the next point, and it is decisive.
+
+**The defect digit, and its freeness.** Put
+z := s₁·(2u)⁻¹, read mod o^{δ+1} (2u an o-unit).
+Then s₁² + 4u²D_o = 4u²(z² + D_o) as a congruence
+mod o^{δ+1} (with z any integer representative),
+so with
+
+  **d̃ := (z² + D_o)/o^δ mod o ∈ F_o**
+  (an integer mod o by part (i): z² ≡ −D_o
+  (mod o^δ)),
+
+the defect is **Δ ≡ 4u²·d̃ (mod o)**, and
+(Def′) reads ẽ_o ≡ −4u²·d̃ (mod o). The quantity
+d̃ is the **defect digit**: it measures the
+failure of the particular lift z of the root
+r := z mod o of x² ≡ −D_o (mod o) to be the
+Hensel lift of part (ii) — the Hensel lift
+z* mod o^{δ+1} has d̃ = 0 by construction, and
+z = z* iff d̃ = 0.
+
+**Freeness lemma.** *Fix the data mod o^δ: a unit
+D_o mod o^{δ+1} with (−D_o/o) = 1, a unit u, and
+a root class r mod o. Let z_δ mod o^δ be any lift
+of r with z_δ² ≡ −D_o (mod o^δ) (one exists, by
+part (ii)), and set d_δ := ((z_δ² + D_o)/o^δ)
+mod o for any integer representative z_δ. Then
+as z ranges over the lifts of z_δ to mod o^{δ+1},
+z = z_δ + o^δ·c, c ∈ F_o, the defect digit ranges
+over **all of F_o, bijectively**: d̃(c) ≡ d_δ +
+2r·c (mod o).*
+
+*Proof.* z² = z_δ² + 2z_δ·c·o^δ (mod o^{δ+1}),
+the term c²o^{2δ} vanishing mod o^{δ+1} since
+2δ ≥ δ+1 (δ ≥ 1). Dividing z² + D_o by o^δ and
+reading mod o gives d̃(c) ≡ d_δ + 2z_δ·c
+≡ d_δ + 2r·c (mod o), since z_δ ≡ r (mod o). The
+coefficient 2r is a unit mod o (o odd, r a unit
+because r² ≡ −D_o ≢ 0), so c ↦ d̃(c) is an affine
+bijection F_o → F_o. ∎
+
+**Verdict for depth δ+1, exact.** The reading
+(Def′) is one affine equation over F_o between
+two quantities neither of which is filed data:
+the residue ẽ_o mod o (which occurs in **no**
+filed row — the filed rows at o are (U_o), a
+condition on D_o, and the rows at q ∈ U and
+ℓ | E_L, which do not mention ẽ_o) and the defect
+digit d̃, which by the freeness lemma takes every
+value in F_o as the (δ+1)-st digit of the lift z
+varies, with all data mod o^δ — hence every filed
+symbol, which is mod-o data — held fixed. In
+particular (Def′) can be satisfied with ẽ_o mod o
+prescribed to be **any** unit residue, by choosing
+the lift digit c accordingly; and for δ = 1 the
+same formulas hold with z_δ = r, d_δ =
+(r² + D_o)/o mod o, the range 2 ≤ k ≤ δ of part
+(i) being empty. ( §6 HF machine-checks the
+freeness lemma's bijection on an abstract grid;
+§6 DEF machine-checks the identity (Def′) itself
+on genuine control tuples.) Depths k > δ+1 are
+outside the assigned scope of this source and
+are not read here; nothing in §§3–4 needs them,
+because the obstruction is already complete at
+depth δ+1: the first depth at which ẽ_o appears
+at all couples it to a free digit.
+
+## 3. The defect condition in the (O-remaining) scope: symbol content, shape, and the closure attempt (PROVEN)
+
+*Scope (§1):* exactly one overbalanced prime o,
+δ odd ≥ 1, o ≡ 3 (mod 4), E₁ = E_L > 1 with
+E₁ ≡ 3 (mod 4); all other primes unbalanced or
+balanced; some unbalanced β odd; A = {q ∈ U :
+β_q odd} nonempty. The filed system is Cycle 53
+§5.4's: {(E†ᵒ) at q ∈ U, (L*)/(Wᵒ), (U_o),
+reciprocity}, proved consistent in this class
+there. The question is what {(filed system) +
+(Def′)} does.
+
+**Symbol content of (Def′), exactly.** Taking
+Legendre symbols in (Def′) — legitimate, since
+both sides are o-units — and spending
+Δ ≡ 4u²·d̃ (mod o) with 4u² a square unit, so
+(Δ/o) = (d̃/o):
+
+  **(ẽ_o/o) = (−1/o)·(d̃/o) = −(d̃/o)**
+  in this scope,        (Def-sym)
+
+since o ≡ 3 (mod 4) gives (−1/o) = −1. On the
+other hand the factorisation of §1,
+ẽ_o = D_o·E₁ (an integer identity in this
+scope), gives
+
+  (ẽ_o/o) = (D_o/o)·(E₁/o),   with
+  **(D_o/o) = (−1/o) = −1**   by (U_o)
+  ((−D_o/o) = (−1/o)·(D_o/o) = 1),   and
+  **(E₁/o) = ∏_{ℓ|E₁} (ℓ/o)^{f_ℓ}**
+  over the prime factorisation E₁ = ∏ ℓ^{f_ℓ}.
+
+So the two sides of (Def-sym) are: on the left,
+−∏_{ℓ|E₁} (ℓ/o)^{f_ℓ}; on the right, −(d̃/o).
+The equation they form is therefore
+
+  **∏_{ℓ|E₁} (ℓ/o)^{f_ℓ} = (d̃/o),**        (Def-sym′)
+
+one equation whose right side is the Legendre
+symbol of the defect digit. By the freeness lemma
+of §2 (iii), d̃ ranges over all of F_o* as the
+lift digit varies — both values of (d̃/o) occur,
+for either prescribed value of the left side.
+Hence:
+
+- **(Def′) does not determine (ẽ_o/o).** Its
+  symbol shadow (Def-sym) *defines* (d̃/o) from
+  (ẽ_o/o), or equivalently defines (ẽ_o/o) from
+  the unevaluated digit; it is an equation in two
+  unknowns at symbol level, one of which is new
+  and free.
+- **(Def′) does not determine (E₁/o)**, and a
+  fortiori determines no individual (ℓ/o) and no
+  partial product over ℓ | E₁.
+- **Shape verdict, against Cycle 53 §5.5's three
+  named shapes.** (Def′) is not an individual
+  cross-symbol evaluation (o/q), q ∈ A — it
+  contains no symbol with lower argument in U at
+  all. It is not a product condition over a proper
+  nonempty subset of A — the set A does not occur
+  in it. It is not an L-prime condition with a gcd
+  prime in the lower argument: the only
+  lower-argument-o symbols it formally produces,
+  the (ℓ/o) inside (E₁/o), occur multiplied
+  together over **all** ℓ | E₁ **and** equated to
+  the free sign (d̃/o), so the equation constrains
+  the product ∏ (ℓ/o)^{f_ℓ} not at all — it would
+  become such a condition (in Jacobi-product form
+  over ℓ | E₁, and in individual form (ℓ/o) only
+  in the subcase where E₁ is a single prime to an
+  odd power) **exactly if d̃, or (d̃/o), were
+  evaluated by an input outside this source**.
+  No filed step evaluates d̃: d̃ is the
+  (δ+1)-st digit of s₁·(2u)⁻¹ as a root lift, and
+  every filed row is mod-o (or mod-q, mod-ℓ) data.
+  **The exact shape of the defect condition is: a
+  defect-residue (Hensel-lift) equality — one
+  affine equation over F_o, Δ ≡ −ẽ_o (mod o),
+  coupling the top lift digit of the root of
+  x² ≡ −D_o (mod o^δ) to the unit ẽ_o mod o.**
+  It is an equation outside the filed *symbol*
+  system only in the trivial sense that it
+  mentions a new quantity; as an equation **on
+  the filed quantities** it is empty, because the
+  new quantity absorbs it completely.
+
+**Why there is no grid check for (Def′).** The
+grids of Cycles 51–54 (and §6 HE/HF here, on their
+own abstract statements) work because every row
+is F2-linear in Legendre signs. (Def′) is not of
+that kind: its unknown d̃ is an element of F_o,
+its equation is affine over F_o in the lift digit
+c, and its only F2 shadow, (Def-sym′), introduces
+(d̃/o) as a new free sign unknown with the single
+row "new unknown = a product of old unknowns" —
+a row that is satisfiable for every assignment of
+the old unknowns and therefore changes the
+consistency of any F2 system it is adjoined to
+not at all. There is no F2 system whose tally
+would say more than that sentence. Consistency
+is therefore verified by the explicit assignment
+extension below, exactly as the target provides
+for a non-grid-representable condition.
+
+**Closure attempt: the enlarged system is
+consistent in the whole class (obstruction).**
+Take any assignment satisfying the filed system
+in this class — one exists for every abstract
+configuration of the class, by Cycle 53 §5.4's
+displayed assignment and its §7 O1 grid
+(8,160 of 8,160 configurations consistent there).
+Extend it to the enlarged system as follows.
+The filed assignment fixes only mod-o symbol
+data at o: the symbols (q/o), (o/q) for q ∈ U,
+the row (U_o), and the symbols (r/ℓ). Choose
+residue data realising its o-local content: a
+unit D_o ∈ F_o* with (−D_o/o) = 1 (such units
+exist — exactly the (o−1)/2 units a with
+(a/o) = (−1/o)·1; in this scope, e.g. any a with
+(a/o) = −1), a root r ∈ F_o* of x² ≡ −D_o
+(mod o) (exists by (U_o)), a unit u ∈ F_o*, and
+any lift z_δ of r to mod o^δ (exists by §2 (ii)).
+Choose the residue ẽ_o mod o to be any unit —
+its Legendre symbol is then whatever it is; no
+filed row constrains it, since ẽ_o mod o occurs
+in no filed row (§2 (iii)). Finally choose the
+lift digit c ∈ F_o by the freeness lemma's affine
+equation so that d̃(c) satisfies
+ẽ_o ≡ −4u²·d̃(c) (mod o): the equation for c is
+affine with unit coefficient 2r, hence has
+exactly one solution. With z = z_δ + o^δ·c, the
+residues (s₁, u, D_o, ẽ_o) := (2u·z mod o^{δ+1},
+u, D_o, ẽ_o) satisfy (EqD) mod o^{δ+1} — its
+readings at depths ≤ δ by construction (z is a
+root mod o^δ) and its depth-(δ+1) reading by the
+choice of c — and their mod-o symbols satisfy
+(U_o). No filed row mentions c, z beyond mod o,
+d̃, or ẽ_o, so every filed row that held under
+the original assignment still holds. **Hence
+{(E†ᵒ), (L*)/(Wᵒ), (U_o), reciprocity, (Def′)}
+is consistent in the (O-remaining) class, in
+every subcase — δ = 1 included, and the subcase
+of E₁ a prime power included (there (Def-sym′)
+reads (ℓ/o)^f = (d̃/o) with the right side still
+free). No part of (O-remaining) is closed by
+this source.** This is an obstruction to the
+route, not an existence statement: no tuple in
+the class is constructed or claimed.
+
+**The defect identity on genuine tuples
+(COMPUTED, §6 DEF).** (Def′) is an identity on
+genuine tuples — it is (EqD) read at depth δ+1 —
+and §6 DEF verifies its exact control analogue
+on the pilot's genuine Type II control
+population: at every genuine control tuple and
+every odd prime p | gcd(n, e) with p ∤ uv,
+a = v_p(n) ≥ 1 and v_p(e) > a (the overbalanced
+analogue, δ_c = v_p(e) − a, v_p(n) playing the
+role of 2α_o), the divided identity
+4uv·t₁ = n₁ + p^{δ_c}·ẽ holds as integers and
+both the shallower congruence and the defect
+congruence ((n₁ + 4u²t₁)/p^{δ_c} + ẽ ≡ 0
+(mod p)) hold: **96 prime instances, 0 failures**
+(δ_c ∈ {1, 2, 3} all occurring; 2 of the instances
+have a even, the exact square-shaped analogue —
+n = 909, (1, 26, 27) and its swap, at p = 3,
+a = 2, v_p(e) = 3, δ_c = 1). On controls n₁ is a
+unit part, not a square; DEF verifies the
+identity and the congruences, not any Legendre
+content — labelled as such in §6.
+
+**What (O-remaining) still needs, after this
+source.** Unchanged in kind, with this source
+now removed from the candidate list: an equation
+outside {(E†ᵒ), (L*)/(Wᵒ), (U_o), reciprocity,
+(Def′)} — concretely one of Cycle 53 §5.5's three
+shapes, or, what this filing shows would also
+suffice and names exactly, **an independent
+evaluation of the defect digit d̃ at o (or of its
+Legendre symbol (d̃/o))**, which would convert
+(Def-sym′) into the Jacobi-product L-prime
+condition ∏_{ℓ|E₁} (ℓ/o)^{f_ℓ} = (d̃/o) with a
+known right side. No such evaluation is derived
+here, and none is claimed to exist. The
+higher-depth readings themselves are exhausted
+as a source: depths ≤ δ are (U_o) (§2 (ii)), and
+depth δ+1 is (Def′), whose content is the free
+digit (§2 (iii)).
+
+## 4. Transplant to (O-multi-remaining) (PROVEN)
+
+*Scope (§1):* |O| ≥ 2, E_L > 1, E_L ≡ 3 (mod 4),
+N_Odd odd. The filed system is Cycle 54's:
+{(E†^multi), (L*)/(W^multi), (U_o) for all
+o ∈ O, reciprocity}, proved consistent in this
+class there (its §3; §7 OM1 grid: 1,200 of 1,200
+configurations consistent there). The readings
+of §2 are o-local and apply at **each** o ∈ O
+verbatim, with the following exact changes, and
+no others:
+
+- **What D_o contains there.** D_o =
+  ∏_{r≠o} r^{m_r} contains, for each other
+  overbalanced prime o′ ≠ o, the factor
+  o′^{2α_{o′}} (and the balanced factors
+  r^{2α_r}). All are o-units, so §2 (i)–(iii) go
+  through word for word: depths 2 ≤ k ≤ δ_o give
+  exactly (U_o) at that o, by the same Hensel
+  equivalence (the root and its derivative are
+  units mod o regardless of what the unit D_o is
+  made of); depth δ_o + 1 gives the defect
+  condition at o,
+
+    **Δ_o := (s₁,ₒ² + 4u²D_o)/o^{δ_o} ≡ −ẽ_o
+    (mod o),**        (Def′_o)
+
+  with s = o^{α_o}·s₁,ₒ, and the full depth at o
+  spent the same way (j_o ≥ δ_o + 2α_o ≥ δ_o + 2).
+- **What ẽ_o is there.** ẽ_o = D_o ·
+  (∏_{o′∈O∖{o}} o′^{δ_{o′}}) · E_L (§1): the
+  other overbalanced primes' **excess** factors
+  o′^{δ_{o′}} sit inside ẽ_o, where in the
+  one-overbalanced scope there were none. Hence
+  the symbol expansion of (Def′_o) is
+
+    (ẽ_o/o) = (D_o/o) ·
+    ∏_{o′≠o} (o′/o)^{δ_{o′}} · (E_L/o),
+
+  and (D_o/o) = (−1/o) is known from (U_o) — the
+  cross factors of D_o itself enter (U_o) at the
+  even exponents m_{o′} = 2α_{o′} and drop, as
+  Cycle 54 §2 Step S2 proved — while **the cross
+  symbols (o′/o) in (ẽ_o/o) enter at the
+  exponents δ_{o′}, which may be odd**. This is
+  the one place in either remaining class where
+  a cross symbol between two overbalanced primes
+  is even *written* at odd exponent. It is
+  constrained by nothing, for the reason in the
+  next bullet.
+- **The defect digit at o is free, independently
+  per prime.** (Def′_o)'s symbol shadow is
+  (ẽ_o/o) = (−1/o)·(d̃_o/o), with d̃_o the defect
+  digit of the lift of s₁,ₒ·(2u)⁻¹ at o. The
+  freeness lemma applies at o with D_o as
+  displayed; the lift digits at distinct primes
+  are independent choices (a digit mod o and a
+  digit mod o′ are choices in different rings;
+  no filed or defect row couples them — each
+  (Def′_o) mentions only residues mod o and the
+  digit at o). So in the expansion above, the
+  product ∏_{o′≠o} (o′/o)^{δ_{o′}} · (E_L/o)
+  is equated, via (Def′_o), to
+  (D_o/o)⁻¹·(−1/o)·(d̃_o/o) = (d̃_o/o) — a free
+  sign — and the equation holds for **every**
+  value of the cross product and of (E_L/o), by
+  the choice of the digit at o. The odd-exponent
+  cross symbols are absorbed exactly as (E_L/o)
+  was in §3.
+- **Closure verdict.** The enlarged system
+  {filed multi system} + {(Def′_o) for all o ∈ O}
+  is consistent in the **whole** of
+  (O-multi-remaining): extend any filed-consistent
+  assignment (Cycle 54 §3's, resp. its OM1 grid)
+  by choosing, at each o ∈ O independently, the
+  residue data and lift digit exactly as in §3's
+  extension. **The transplant closes nothing
+  there** — no subcase, for any pattern of δ_o
+  parities or o mod 4 classes. This is an
+  obstruction to the route, not an existence
+  statement: no tuple in the class is constructed
+  or claimed. What (O-multi-remaining) still
+  needs is unchanged in kind (Cycle 54 §5), with
+  the same addition as §3: an independent
+  evaluation of some defect digit d̃_o (or of
+  (d̃_o/o)) would convert (Def′_o) into a genuine
+  condition — there, one coupling the
+  odd-exponent cross symbols (o′/o)^{δ_{o′}} and
+  (E_L/o) — and no such evaluation is derived
+  here or claimed to exist.
+
+## 5. Not attempted
+
+**(T-both-odd): not attempted** — no step of
+§§2–4 speaks to the relaxed equation directly,
+and its status and missing input are unchanged
+from Cycle 54 §6.
+
+**The (β-iii) survivor (Cycle 48 §4.3, T₁ > 1):
+not attempted** — every step of §§2–4 is at
+t = D exactly, and its status and missing input
+are unchanged from Cycle 48 §5.3.
+
+## 6. Sanity gate (script defect.py; COMPUTED)
+
+File: `defect.json` — verdict "ALL CHECKS PASS".
+Boxes stated before the run (script docstring):
+complete enumeration (forcing 4uv ≤ n+u+v) at the
+odd squares s², s odd ≤ 31 (n ≤ 961, the Cycles
+44–54 bounded box); controls at all odd n ≤ 999
+plus n ∈ {20, 36}; the DEF checks on the genuine
+control population (primes p | gcd(n, e), p odd,
+p ∤ uv, a = v_p(n) ≥ 1, v_p(e) > a); the HE
+abstract grid (odd primes p ≤ 31, k ∈ {2, 3},
+k = 4 for p ≤ 13, all units D_o mod p); the HF
+abstract grid (odd primes p ≤ 47, δ ∈ {1, 2, 3},
+all units D_o with (−D_o/p) = 1, all roots
+r mod p, all target residues d ∈ F_p); the
+reciprocity pair sweep over all distinct odd
+prime pairs ≤ 2000. ~3 s wall.
+
+- **S (odd squares ≤ 961; the RED FLAG check).**
+  At all 16 odd squares s² (s odd, 1 ≤ s ≤ 31):
+  **zero** Type II tuples — reproducing the
+  Cycles 44–54 bounded-box datum. No tuple was
+  found, so no red flag arises and §§2–4 have no
+  square instance to be tested on in the box
+  (their identities are exercised on controls,
+  part DEF, and their algebra on the abstract
+  grids, parts HE and HF — labelled as abstract
+  below).
+- **C (controls).** 502 values of n, **11,881**
+  Type II tuples — the Cycle 45–54 control total,
+  reproduced — all Fraction-verified through the
+  ET form (0 failures); known witnesses found
+  (20:(1,3,4) t=2, 33:(3,3,3) t=1, 63:(3,6,9)
+  t=1), so the enumerator is not vacuously
+  negative.
+- **M1 (the (E*) identity on genuine multi-prime
+  control tuples).** Exactly Cycle 51–54's M1:
+  control tuples with D* = gcd(n, e) having ≥ 2
+  distinct prime factors and t = D*: **2 tuples**
+  (n = 825, (1, 14, 15) and its swap, D* = 15),
+  carrying **2** prime instances q with
+  v_q(e) < v_q(n) and q ∤ uv, on both of which the
+  (E*) identity (−ẽ_q/q) = (D_q/q) holds exactly,
+  **0 failures**. Population small (2), stated
+  plainly, as in Cycles 51–54.
+- **DEF (the defect identity (Def′) on genuine
+  control tuples — the divided equation mod
+  p^{δ_c+1} as an identity).** Control tuples and
+  odd primes p | gcd(n, e) with p ∤ uv,
+  a = v_p(n) ≥ 1, β = v_p(e) > a, δ_c = β − a:
+  **96 prime instances, 0 failures** — in every
+  instance v_p(t) = a exactly, the divided
+  identity 4uv·t₁ = n₁ + p^{δ_c}·ẽ holds as
+  integers (t₁ = t/p^a, n₁ = n/p^a, ẽ = e/p^β,
+  exact divisions), the shallower congruence
+  (n₁ + 4u²t₁) ≡ 0 (mod p^{δ_c}) holds, and the
+  defect congruence ((n₁ + 4u²t₁)/p^{δ_c} + ẽ)
+  ≡ 0 (mod p) holds. The δ_c values occurring are
+  1 (84 instances), 2 (10) and 3 (2); **2
+  instances have a even** — the exact
+  square-shaped analogue of §2's setting (a
+  playing the role of 2α_o): n = 909,
+  (1, 26, 27) and its swap, at p = 3 with a = 2,
+  β = 3, δ_c = 1. On controls n₁ is the unit part
+  of n, **not a square**: DEF verifies the
+  identity and the two congruences of §2 (iii),
+  which do not need squareness (§1 (iii)), and no
+  Legendre content — labelled as such.
+- **GOR (genuine controls carrying the
+  (O-remaining) hypotheses).** Control tuples
+  carrying the formal control analogue of §1's
+  (O-remaining) hypotheses (t = D*, |P*| ≥ 2,
+  exactly one r ∈ P* with v_r(n) even and
+  v_r(e) > v_r(n), every other r balanced-analogue
+  or unbalanced-analogue, some unbalanced-analogue
+  r with v_r(e) odd, r ∤ uv for all r ∈ P*):
+  **0 tuples**. So **0 genuine controls carry the
+  (O-remaining) hypotheses**, and §§3–4 are
+  verified instead by the proof text, the DEF
+  identity check above on its own population, and
+  the abstract grids HE and HF below, **labelled
+  as abstract configurations, not genuine
+  tuples**. The proofs of §§2–4 do not rest on
+  the box.
+- **HE (the Hensel equivalence of §2 (ii);
+  ABSTRACT grid).** For every odd prime p ≤ 31,
+  every k ∈ {2, 3} (and k = 4 for p ≤ 13), and
+  every unit D_o ∈ {1, …, p−1}: **330 checks**,
+  in every one −D_o is a square mod p^k (against
+  the computed set of squares mod p^k) iff
+  (−D_o/p) = 1 by Euler's criterion — **0
+  failures**. This is the machine check of §2
+  (ii)'s equivalence, on the stated finite grid;
+  the proof of §2 (ii) is the induction displayed
+  there and does not rest on the grid.
+- **HF (the freeness lemma of §2 (iii); ABSTRACT
+  grid).** For every odd prime p ≤ 47, every
+  δ ∈ {1, 2, 3}, every unit D_o with
+  (−D_o/p) = 1, and every root r mod p of
+  x² ≡ −D_o: the Hensel lift r_δ mod p^δ is
+  computed by exact integer steps, and for every
+  target residue d ∈ F_p the affine equation
+  d_δ + 2r_δ·c ≡ d (mod p) is solved for the lift
+  digit c and the resulting z = r_δ + p^δ·c is
+  checked to satisfy z² ≡ −D_o (mod p^δ) and
+  ((z² + D_o)/p^δ) mod p = d exactly: **30,408
+  checks** (one per (p, δ, D_o, r, d)), every
+  target hit, **0 failures**. This is the machine
+  check of the freeness lemma's bijection
+  c ↦ d̃(c), on the stated finite grid; the proof
+  is the displayed affine computation and does
+  not rest on the grid.
+- **J (the reciprocity identities).** For **all
+  90,902 pairs** of distinct odd primes q, ℓ
+  ≤ 2000, by Euler's criterion (exact integer
+  powering): (ℓ/q) = (q/ℓ)·(−1)^{((q−1)/2)((ℓ−1)/2)},
+  and (−1/q) = (−1)^{(q−1)/2} for all 302 odd
+  primes q ≤ 2000 — **0 failures**. This checks
+  the exact derived forms the carried Cycle 53–54
+  consequences rely on; the proofs of §§2–4 stand
+  on the filed consequences and on §2's displayed
+  Hensel induction, not on this sweep.
+
+## 7. Rule 2 scan, provenance, hashes
+
+- `defect.py` — scan `defect_scan.txt` (scanner
+  `rule2_scan.py`, copied unchanged from
+  cycle54/gateb, byte-identical by `cmp`), run
+  **before** the scored run, and the script was
+  not modified between its scored run and this
+  filing. Every hit named: AST float literals
+  **none**; AST Div nodes **none** (all divisions
+  are `//` integer divisions, `Fraction`
+  constructions, or modular inverses via
+  `pow(a, -1, p)` and Euler-criterion powering
+  `pow(a, (p - 1) // 2, p)` — exact; the Hensel
+  lift divides (rk² + D) by the current modulus
+  only after the congruence guarantees exact
+  divisibility, and DEF divides by p^a, p^β,
+  p^{δ_c} only after the corresponding valuation
+  checks). Grep float hits (6) are the shebang,
+  a docstring provenance line, two docstring
+  reciprocity lines, the ET helper's docstring,
+  and the output-file path string — none is
+  floating-point arithmetic. Bounds hits (18):
+  the factoriser's and prime sieve's trial
+  division, and the **stated** boxes of §6
+  (s ≤ 31; odd n ≤ 999 plus {20, 36}; HE primes
+  ≤ 31 with k ≤ 3, resp. ≤ 13 with k ≤ 4; HF
+  primes ≤ 47, δ ≤ 3; reciprocity primes ≤ 2000)
+  and the enumeration bounds, which are the
+  proved forcing 4uv ≤ n+u+v, i.e. completeness
+  bounds, not caps; no scored claim rests on a
+  box (the depth verdict is proved in §2; HE and
+  HF check its two lemmas on the stated finite
+  grids, whose ranges are check grids, not
+  hypotheses of the proofs; DEF's population is
+  the full stated control population, not a
+  sample). Truncation hits (38): ordinary
+  returns, the sieve's `break` on a found divisor
+  (exact primality test), the ET helper's early
+  `False` returns on failed divisibility (a
+  check, not a search truncation), and
+  `continue`s skipping out-of-scope tuples,
+  primes failing a stated DEF/GOR hypothesis
+  (p = 2, p | uv, a = 0, v_p(e) ≤ a, the GOR
+  analogue conditions), units failing the stated
+  HF hypothesis (−D_o/p) ≠ 1, residues that are
+  not roots mod p in HF, or configurations
+  failing a stated check (each such failure is
+  counted in `def_fail`/`hf_fail` before the
+  `continue` where the check is a scored one —
+  the valuation, identity and congruence checks
+  of DEF and the lift checks of HF increment
+  their failure counters, they do not skip
+  silently), as labelled in §6. Defaults hits
+  (0): no `dict.setdefault`, no data loads, no
+  fallbacks on data, no exception handlers, no
+  randomness, no environment reads.
+- Files (SHA-256): defect.py
+  8a6782cd82bd8988e589a20144e821477cfd8ac62b9b28e41f7078a6246db039
+  (15,374 B); defect.json
+  4286e71ae0745140a9b259dcb4238220c07fc1a02366b19dfc845ce6a8d83139
+  (842 B); defect_scan.txt
+  a0c4412b83d51328971fea563fdd889d219dd325f6ddb4ffd538cd393c31c97b
+  (1,992 B); rule2_scan.py
+  c8876efc843637c75aa3b5c96554ea645addaac05f0fa3b0b11962bd39c2210
+  (copied from cycle54/gateb, byte-identical).
+- Fidelity (Mechanism Rule 1): status per
+  component as in the header — the depth verdict
+  of §2 (parts (i)–(iii), including the freeness
+  lemma), the symbol-content and shape verdicts
+  and the consistency statement of §3, and the
+  transplant and its consistency statement of §4
+  are PROVEN (complete proofs in §§2–4, checkable
+  without the code; their external inputs are the
+  filed Cycle 53–54 systems and assignments,
+  carried as cited, and the Hensel induction
+  proved in §2 (ii)); the §6 tallies are COMPUTED
+  (single deterministic computation; the tuple
+  verification inside it is double-pathed in
+  aggregate, ET Fraction form plus the matching
+  11,881 total of Cycles 45–54). No coordinator
+  sign-off has been sought. UNSIGNED.
+- fidelity: UNSIGNED — coordinator to sign after
+  re-checking. Definitions/sources this result
+  rests on: cycle50/gateb §1 and §5.2 (the
+  valuation system (D)/(E)/(V), m = min(β, 2α),
+  D = q^{m_q}·D_q, ẽ_q = e/q^{β_q}); cycle51
+  §§2–3 (Step E*, Step L*, the coupling (W));
+  cycle53 §5 (Step O1's leftover (o/q)^δ, Step
+  O2's unit argument and (U_o), Theorem O, the
+  §5.4 obstruction assignment, and §5.5's three
+  named missing-input shapes for (O-remaining));
+  cycle54 §§2–3 (Step S1's separation with
+  leftover ∏_{o∈O} (o/q)^{δ_o}, Step S2's
+  even-exponent drop of cross symbols between
+  overbalanced primes, Step S3's per-prime unit
+  rows, Theorem OM and its §3 obstruction
+  assignment); the divided equation (EqD) as
+  filed at cycle53 §5.3 and cycle54 §2 Step S3.
+- Novelty note: no novelty claim is made.
+  Nothing public was made of any part of this
+  work. No file outside cycle55/gateb/ was
+  created or edited, and nothing was staged to
+  the laptop.
+
+## Proposed registry integration
+
+For the coordinator to integrate into CHECKPOINT.md
+(this line does not edit it):
+
+- **Uniform square theorem entry: no change to the
+  remainder classes; one source exhausted and one
+  missing input added, exactly as follows.** The
+  residual t = D case at multi-prime D still stands
+  narrowed to exactly: (O-remaining) exactly one
+  overbalanced prime o with δ odd, o ≡ 3 (mod 4),
+  E > 1, E ≡ 3 (mod 4) (Cycle 53 §5.5); and
+  (O-multi-remaining) two or more overbalanced
+  primes with E > 1, E ≡ 3 (mod 4) and
+  N_Odd = #{o ∈ O : δ_o odd, o ≡ 3 (mod 4)} odd
+  (Cycle 54 §4) — and (T-both-odd), and the
+  (β-iii) survivor (Cycle 48 §4.3), both untouched
+  by Cycle 55. **Replacement remainder text for the
+  Gate B entry, if the coordinator adopts it:**
+  "The uniform theorem therefore stands or falls
+  with: pure branch (β) with D non-square and
+  D ≤ s — split into the (β-iii) survivor
+  (Cycle 48 §4.3) and the residual t = D case at
+  multi-prime D with at least one overbalanced
+  prime, narrowed to: (O-remaining) exactly one
+  overbalanced prime with δ odd, o ≡ 3 (mod 4),
+  E > 1, E ≡ 3 (mod 4); and (O-multi-remaining)
+  two or more overbalanced primes with E > 1,
+  E ≡ 3 (mod 4) and an odd number of overbalanced
+  primes o with δ_o odd and o ≡ 3 (mod 4) — and
+  (T-both-odd). Next missing inputs, named: for
+  (O-remaining), an equation outside the system
+  {(E†ᵒ), (L*)/(Wᵒ), (U_o), reciprocity} —
+  concretely an individual cross-symbol evaluation
+  (o/q) for some q ∈ A, a product condition over a
+  proper nonempty subset of A, or a condition at
+  an L-prime with a gcd prime in the lower
+  argument (Cycle 53 §5.5); the higher-depth
+  readings of the divided equation at o are now
+  EXHAUSTED as a source for such an equation
+  (Cycle 55 §§2–3): depths 2 ≤ k ≤ δ yield exactly
+  (U_o) by Hensel at o, and depth δ+1 yields the
+  defect condition Δ ≡ −ẽ_o (mod o), a
+  defect-residue equality whose digit
+  d̃ = ((s₁·(2u)⁻¹)² + D_o)/o^δ mod o is free
+  (affine bijection in the lift digit), so the
+  enlarged system is PROVEN consistent in the
+  whole class; equivalently, an independent
+  evaluation of the defect digit d̃ at o (or of
+  (d̃/o)) is itself a named missing input, since
+  it would convert the defect condition into the
+  Jacobi-product L-prime condition
+  ∏_{ℓ|E₁} (ℓ/o)^{f_ℓ} = (d̃/o), E₁ the coprime
+  L-part of e. For (O-multi-remaining), the same
+  exhaustion holds per prime (Cycle 55 §4): each
+  (Def′_o) has its own free digit, the
+  odd-exponent cross symbols (o′/o)^{δ_{o′}}
+  appearing in the expansion of (ẽ_o/o) are
+  absorbed by it, and the enlarged multi system
+  is PROVEN consistent in the whole class; the
+  Cycle 54 §5 inputs stand, with an independent
+  evaluation of some defect digit d̃_o added in
+  the same sense. For the (β-iii) survivor, a
+  non-monomial construction or an r-to-gcd-prime
+  coupling (Cycle 48 §5.3)."
+- **13 odd squares entry:** unchanged in status —
+  complete-enumeration zero at all 13 stands
+  (re-derived COMPUTED in the ≤ 961 box by
+  Cycle 55 §6 S), per-rep status unchanged
+  (Cycle 42, DECIDED).
+- The 38 reps' per-rep status is unchanged (Cycle
+  42, DECIDED); this line adds no witness, removes
+  none, and makes no statement about Erdős–Straus
+  at any n. Every rep involved has ordinary ES
+  solutions; this filing is about the Gate B
+  varying-divisor framework only.
+
+---
+
+## Coordinator Rule 1 sign-off (Cycle 55)
+
+fidelity: SIGNED — coordinator, Cycle 55, Rule 1 (non-author checker). Checks itemised: (1) §1's carried definitions re-read at source: the valuation system (D)/(E)/(V) and m = min(β, 2α) at cycle50/gateb §1 and §5.1–§5.2; (E*)/(L*) and the cross symbol (D_q/q) at cycle50 §5.2; Step O1's leftover (o/q)^δ, Step O2's unit argument giving (U_o), Theorem O and the §5.4 obstruction assignment at cycle53/gateb §5.2–§5.4; §5.5's three named missing-input shapes verbatim; Steps S1–S3 and Theorem OM at cycle54/gateb §§2–3. §1's notation resolution verified arithmetically: in the one-overbalanced scope β_r = m_r at every r ≠ o (unbalanced and balanced alike), so ẽ_o = ∏_{r≠o} r^{β_r}·E_L = D_o·E_L exactly, and (e/D)/o^δ = E_L, so the target's E₁ is E_L as §1 states; in the multi scope ẽ_o = D_o·(∏_{o′≠o} o′^{δ_{o′}})·E_L by the same exponent split. (2) §2 re-derived by the coordinator: (Exp) from u+v = o^j·h; the depth-k reading for 2 ≤ k ≤ δ (both error terms vanish: j ≥ β_o ≥ δ ≥ k and δ ≥ k); the Hensel induction of part (ii) (lift digit solved by the unit coefficient 2x_m; 2m ≥ m+1) — the equivalence (D_k) ⟺ (U_o) is correct; the depth-(δ+1) reading (the one place the full depth is spent: j ≥ δ + 2α_o ≥ δ+2, so uv ≡ −u² mod o^{δ+1}); the exact identity (R) and Δ = 4uhD_o·o^{j−δ} − ẽ_o with j − δ ≥ 2, giving (Def′) and o ∤ Δ; the defect digit Δ ≡ 4u²·d̃ (mod o); and the freeness lemma — with a fixed representative z_δ, d̃(c) ≡ d_δ + 2r·c (mod o), 2r a unit, an affine bijection F_o → F_o (the parametrisation is by the fixed representative, which is what the proof uses; the range conclusion is representative-independent). (3) §3 re-derived: (D_o/o) = −1 from (U_o) at o ≡ 3 (mod 4); (Def-sym) and (Def-sym′) — ∏_{ℓ|E₁} (ℓ/o)^{f_ℓ} = (d̃/o) with the right side a free sign by the freeness lemma, so no filed symbol is determined and none of §5.5's three shapes is met; the shape verdict (a defect-residue (Hensel-lift) equality) is exact. The extension argument verified at the level Cycle 53's consistency was proved (sign/residue assignments): the coordinator additionally verified that no filed row constrains E₁ mod o (the (L*) rows are mod ℓ for ℓ | E₁; the (E†ᵒ) rows are mod q ∈ U), so ẽ_o mod o is free given D_o, as the extension requires; the defect equation is then affine in the lift digit with unit coefficient 2r, always solvable, touching no filed unknown. The non-grid-representability statement is correct: (Def′)'s only F2 shadow adjoins one free sign with a defining row, which changes no consistency tally. (4) §4 re-derived: (EqD) at each o ∈ O verbatim; ẽ_o's excess factors o′^{δ_{o′}} place the cross symbols (o′/o) at the possibly odd exponents δ_{o′} in the expansion of (ẽ_o/o) — the one such place in either class, as stated — and each is absorbed by that prime's own free digit, the digits at distinct primes being independent (no filed or defect row couples residues at two primes). The enlarged multi system is therefore consistent in the whole of (O-multi-remaining). (5) §6 re-run by the coordinator: defect.py re-run — defect.json BYTE-IDENTICAL (SHA-256 4286e71a…), verdict ALL CHECKS PASS; tallies read directly from the JSON: S 16 squares, 0 tuples; C 502 n-values, 11,881 tuples, 0 ET failures, the three known witnesses present; M1 2 tuples / 2 prime instances / 0 failures; DEF 96 prime instances (2 with a even), 0 failures; GOR 0 tuples (recorded plainly, as in Cycles 51–54); HE 330 checks, 0 failures (the coordinator's own count of the stated grid — Σ_{p≤31}(p−1)·2 + Σ_{p≤13}(p−1) = 296 + 34 = 330 — agrees); HF 30,408 checks, 0 failures; J 90,902 pairs, 0 failures. File SHAs of §7 recomputed — defect.py 8a6782cd…, defect_scan.txt a0c4412b…, rule2_scan.py c8876efc…, ALL MATCH, and rule2_scan.py is byte-identical to cycle54/gateb's copy by cmp. The DEF control analogue verified by the coordinator at the identity level: v_p(u+v) ≥ β = a + δ_c ≥ δ_c + 1 (since a ≥ 1) is exactly what makes both the shallower congruence and the defect congruence hold on controls, with v_p(t) = a checked in every instance. (6) The proposed registry integration is adopted by the coordinator with ONE correction: its paraphrase "D non-square and D ≤ s" is NOT adopted — the registry's standing scope is Cycle 46 Lemma S3's "D non-square, 4D² − 5D ≤ s²", restored verbatim in the integrated text; everything else in the proposal (remainder classes unchanged; the higher-depth source marked exhausted for both classes; the independent evaluation of a defect digit d̃_o, or of (d̃_o/o), added as a named missing input for both classes) is adopted as proposed. The verdict signed is exactly the header's: §§2–4 PROVEN as statements about the filed systems and the one named source (the source is exhausted; no tuple class is closed; both remainders survive in full); §6 COMPUTED. (T-both-odd) and the (β-iii) survivor not attempted, as assigned.

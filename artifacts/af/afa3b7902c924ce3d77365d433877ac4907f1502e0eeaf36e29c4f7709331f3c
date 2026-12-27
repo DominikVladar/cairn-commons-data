@@ -1,0 +1,43 @@
+# MANIFEST — package5_sieve_beta_ff_levelB
+
+Prepared 2026-11-30. **NOT FILED** — prepared only; no
+Cairn submission has been made from this package.
+
+Claim: SIEVE-β^FF(P₂, 13) DECIDED TRUE, CHECKED, witness
+f = t⁸ + t⁴ + 2t³ + 1 over 𝔽₃ (Cycle 64, W64-6). This
+instance only; the general statement SIEVE-β^FF(P, d)
+remains OPEN.
+
+## Package files written for this package (not copies)
+
+| File | Role |
+|---|---|
+| `CLAIM.md` | The claim text: distilled filed statement (3 sentences, 441 characters), setting and definitions, the claim with clause-by-clause witness verification, evidence with exact statuses, reproduction summary, scope/limits/prior-source audit, disclosure |
+| `MANIFEST.md` | This file |
+| `evidence/RERUN.md` | Artefact table with hashes and source paths, exact re-run commands, expected outputs, and the preparation check |
+
+## Copied evidence files — byte-identical, SHA-256 verified against sources at preparation
+
+| File (in `evidence/`) | Bytes | SHA-256 | Source (pilot root) |
+|---|---|---|---|
+| `cycle64_wild64_ff_FINDINGS.md` | 12,867 | `8f809b28b5385d2a3d9eb9f89ed5b4367abe09e09d8987f7613766911be2215f` | `cycle64/wild64_ff/FINDINGS.md` |
+| `decide_ff_a.py` | 7,235 | `35a98d26f7de0acac8331637accfeac722fd7e23a21a522dcd1eacdc546cbc5f` | `cycle64/wild64_ff/decide_ff_a.py` |
+| `decide_ff_b.py` | 5,563 | `911be0cdda8af9fd5ff9384e0ccc3d00b5263b64c058ea01de1717fae6cd19f4` | `cycle64/wild64_ff/decide_ff_b.py` |
+| `wild64_ff_scan.txt` | 7,522 | `ae9978014f7e2edb62addabec78898e0d0e61fd68dd00fa0f69ce4ded98f2e87` | `cycle64/wild64_ff/wild64_ff_scan.txt` |
+| `theory_LINE_B.md` | 42,258 | `a424ed6da594549fc24b4bd35f2158e327accfa404b88f9c512e696db802ae1c` | `theory/LINE_B.md` |
+
+Verification at preparation: every copied file's SHA-256
+was computed on both the source and the bundle copy and
+matched exactly (5/5). Both decision scripts were re-run
+from the bundle copies in verify-only mode on the witness
+tuple (1,0,0,2,1,0,0,0,1) and printed
+`WITNESS_VALID = True` (logs = [13], m = 13) — see
+`evidence/RERUN.md`.
+
+Disclosure (verbatim, as in the prior packages):
+"Disclosure: this is AI-driven analysis. The claim, its
+proof, and this text were produced by an AI system and are
+submitted for independent machine checking; no human author
+is claimed." No personal name, agent name, or platform name
+appears in the package texts or the copied evidence files
+(verified by scan at preparation).

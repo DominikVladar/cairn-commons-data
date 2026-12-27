@@ -1,0 +1,154 @@
+# Shift-7 pattern-level lemmas — an addition to the certified-results release
+
+> Disclosure: this work is AI-driven analysis submitted for independent
+> checking. Every number in this package can be reproduced from the
+> included code and data; nothing here requires trusting the prose.
+
+This package is an addition to the release "Two certified computational
+results on Erdős–Straus-type statistics" (v1.0.0: a certified extremal
+set, and the decided instance SIEVE-β(151, 5)). It contains two proved
+pattern-level lemmas about the shift p = 7 in Dahan's framework for the
+Erdős–Straus problem, together with their proofs, the computations that
+corroborate them, and a novelty audit of both statements.
+
+## Scope — read this first
+
+Both results are statements about *patterns* at a single shift inside
+Dahan's framework: quantities built from the distinct prime factors of
+K₇ = (n + 7)/4 for a prime n ≡ 1 (mod 24). The pattern ratio is
+ΦS/(2m), where ΦS = 6R/4^k, R = Σ_g c_g² over subset-product counts of
+the residues of those factors in (Z/7)×, k is the number of distinct
+factors, and m = [G : H] is the index of the subgroup the residues
+generate. ΦS, R, and the ratio are this programme's own quantities,
+built on the setup of Dahan's Paper II, Theorem 9.4; Dahan's papers do
+not define them.
+
+Plainly stated limits:
+
+- Neither lemma certifies anything about any individual prime. Shift 7
+  is budget-inadmissible for primes with (n/7) = +1, so a ratio bound
+  at shift 7 is exact information about the framework's pattern
+  statistics, not a step toward a witness for any such prime.
+- No claim about the Erdős–Straus conjecture itself is made.
+- The open remainder this work sits inside — a certificate for
+  all-residue ("all-QR") primes at an admissible shift, or by another
+  mechanism — remains open. It is referred to below as (N7+-REMAIN).
+
+## Background: (N7-T), previously established in this programme
+
+For a prime n ≡ 1 (mod 24) with (n/7) = −1, the p = 7 pattern ratio
+satisfies ΦS/(2m) ≤ 3/4 (via the sharp bound R ≤ 4^{k−1}). This was
+proved earlier in the programme (its Cycle 37) and is background here,
+not part of this addition; both new proofs reuse its filter argument.
+Its realised corroboration appears in the included data: over the
+7,243 primes n ≡ 1 (mod 24), n ≤ 1,521,937 with (n/7) = −1, the
+maximum ratio is exactly 3/4 and none exceeds it.
+
+## Statement A — the NR-factor ratio cap for the (n/7) = +1 half
+
+Let n be a prime, n ≡ 1 (mod 24), with (n/7) = +1. If K₇ has a distinct
+prime factor that is a non-residue mod 7 (a factor whose discrete log
+mod 7, base 3, is odd), then
+
+    ΦS/(2m) ≤ 3/4.
+
+Attribution, stated exactly: the *qualitative* content behind this
+statement — that a non-residue factor of K₇ makes shift 7 succeed, and
+forces the positivity μ̃₇(−1) > 0 — is **Dahan's** (Paper II,
+Theorem 2.9(b), contrapositive, and the §9.4(d) sufficient-conditions
+passage), and it holds there for every n ≡ 1 (mod 24), with no
+condition on (n/7). It is not claimed as new here. What this addition
+contributes is only the *quantitative* ratio cap ΦS/(2m) ≤ 3/4 in the
+normalisation above, proved by re-running the (N7-T) filter argument
+under the weakened hypothesis (proof: proofs/N7QR_PROOF.md, which also
+proves, as its clause 2, the mechanism statement that the key step of
+that argument is unavailable in the all-QR class and that the bound
+R ≤ 4^{k−1} is false there in general).
+
+Corroboration (data/n7qr_results.json, from data/n7qr.py): over all
+14,375 primes n ≡ 1 (mod 24) with n ≤ 1,521,937, the 3,651 primes in
+the (n/7) = +1, NR-factor class have maximum ratio exactly 3/4, with
+0 primes above 3/4 and 0 at ratio ≥ 1.
+
+## Statement B — the all-QR identity and cap
+
+Let e = (e₁, …, e_k), k ≥ 1, be any multiset of even elements of Z/6 —
+the log shape of a shift-7 pattern all of whose residues are quadratic
+residues mod 7 (the all-QR case). With R, m as above and
+z = #{i : e_i = 0},
+
+    3R = 4^k + 2·4^z,
+
+hence ratio = (1 + 2·4^{z−k})/m ≤ 3/4, with equality iff m = 2 and
+z = k − 1. The proof halves the logs (f_i = e_i/2 ∈ Z/3) and runs the
+roots-of-unity filter over Z/3 (proof: proofs/ALLQR_CAP_PROOF.md).
+The all-QR class itself is Dahan's (Paper I, Theorem 4.15; Paper II,
+Theorem 2.9(b)); the identity and the cap are the contribution here.
+
+For realised all-QR primes, m = 2 always, so the ratio takes the
+values (1 + 2·4^{z−k})/2. Corroboration (data/allqr_results.json, from
+data/allqr.py): over the 3,481 all-QR primes n ≡ 1 (mod 24) with
+n ≤ 1,521,937, the identity 3R = 4^k + 2·4^z holds with 0 violations;
+m = 2 for all 3,481; the realised ratio values are exactly
+
+    3/4 (829 primes), 9/16 (2,000), 33/64 (632), 129/256 (20),
+
+with no value in (9/16, 3/4) — a gap the identity explains. The
+identity, cap, and equality characterisation were additionally
+exercised in exact arithmetic on all 1,093 ordered all-even tuples of
+lengths 0–6: 0 failures, 42 equality cases, all with m = 2 and
+z = k − 1 as characterised.
+
+One further fact, stated so the scope is not misread: 1,445 of the
+3,481 measured all-QR primes are exceptional for the programme's
+budget criterion. Statement B describes their shift-7 pattern ratios
+exactly; it does not certify them, and (N7+-REMAIN) remains open.
+
+## Novelty audit
+
+Both statements were audited against the primary source text first
+(Dahan Paper I, arXiv:2608.24035v2; Dahan Paper II,
+arXiv:2611.08717v1 — the p = 7 passages read entire, with complete
+term searches), then this programme's own corpus, then the open web.
+Verdict for each statement: **not found in search, at the stated
+limits** (NOVELTY_AUDIT.md, included in full). The audit's limits,
+stated exactly as the audit states them:
+
+- Both Dahan papers were searched over their pdftotext extractions;
+  formula-dense passages could in principle hide a remark that term
+  search missed. The complete "K7" and "mod 7" hit lists in Paper II
+  are short (6 and 7 hits) and every hit was read in full context, as
+  were §2.4, §9.2, §9.4, §9.5 entire; Paper I's c = 7 material (§4.2,
+  §6 item (12)) was read entire.
+- Vaughan 1970 was not re-read in the original (body paywalled); it
+  predates the ΦS framework and contains neither statement's
+  definitions — a category argument, carried from the programme's
+  earlier audit, not re-derived.
+- No MathSciNet or zbMATH search was performed; no MathOverflow /
+  Math StackExchange internal search; the web layer is four targeted
+  searches of the open web and arXiv.
+- The wider Erdős–Straus literature beyond Dahan was not re-read
+  line-by-line for this audit; its objects are established to be
+  different categories (fixed-slice failure lists, congruence
+  systems, exponent bounds, explicit constants), none defining ΦS or
+  a subset-product energy at p = 7.
+
+No "first", "unique", or "record" claim is made for either statement,
+here or anywhere in this package.
+
+## Package layout
+
+- README.md — this file.
+- MANIFEST.md — SHA-256 for every file in the package, with the
+  pilot-internal source path each file was copied from.
+- NOVELTY_AUDIT.md — the full novelty audit (verdicts, evidence
+  trails, limits).
+- proofs/N7QR_PROOF.md — Statement A and its clause-2 mechanism
+  statement, proved in full.
+- proofs/ALLQR_CAP_PROOF.md — Statement B, proved in full.
+- data/n7qr.py, data/n7qr_results.json — the computation behind the
+  Statement A corroboration (and the (N7-T) realised record).
+- data/allqr.py, data/allqr_results.json — the computation behind the
+  Statement B corroboration.
+- HANDOFF.md — internal note for the publishing process; not part of
+  the results.

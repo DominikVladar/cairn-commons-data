@@ -1,0 +1,192 @@
+# RERUN — how an independent checker verifies the Gate B closure
+
+This is a **proof claim**. There is no code reproduction
+of the theorem: verification is by reading the proof
+record. This file gives the reading order, the artefact
+table (hashes and source paths), and — separately — the
+finite exact checks inside the proofs' sanity gates that
+a reader *can* recompute, with exact commands for the
+ones that run from this bundle alone.
+
+## Reading guide
+
+Read in this order; each document is the complete,
+self-contained filing of its cycle's Gate B line,
+including its own status header and (where appended) its
+coordinator Rule 1 sign-off.
+
+1. `cycle42_gateb_FINDINGS.md` — the witness definitions
+   as executed, the population comparison (the 38 are
+   exactly the 36 squares plus 288 and 336), and the
+   per-rep any-bound decision (§3, PROVEN as signed).
+2. `cycle43_gateb_FINDINGS.md` — Lemma A (§2), Lemma B
+   (§3), and the odd-square anatomy (§5): the Type I
+   symmetric system (A)–(E), the Type II residue
+   condition, and the named missing input.
+3. `cycle44_gateb_FINDINGS.md` — Theorem 1 (§3: Type I
+   impossible at every odd square) and Theorem 2 (§4:
+   Type II cornered to branches (α)/(β) at primes
+   dividing gcd(s, e)).
+4. `cycle45_gateb_FINDINGS.md` — Theorem 3: branch (α)
+   descends; a minimal tuple is pure branch (β).
+5. `cycle53_gateb_FINDINGS.md`,
+   `cycle54_gateb_FINDINGS.md`,
+   `cycle55_gateb_FINDINGS.md` — the t = D closures and
+   the two surviving classes (O-remaining) /
+   (O-multi-remaining), with the filed systems PROVEN
+   CONSISTENT there (the interaction note of the claim
+   rests on these three documents).
+6. `cycle60_gateb_FINDINGS.md` — the (β-iii) survivor
+   closed in every gcd-prime scope.
+7. `cycle64_gateb_FINDINGS.md` — (T-both-odd) closed:
+   Lemma D (descent) and Lemma J (Jacobi conflict) for
+   the relaxed equation at even squares.
+8. `cycle66_gateb_FINDINGS.md` — the closing filing:
+   §4 (no second condition at the p | e modulus —
+   dependence PROVEN), §5 (the (T-odd) Type II theorem:
+   Lemmas H and DA, the Jacobi conflict, the 2-adic
+   closer of the residual class), §3 (the Vieta route
+   verdict for Type I), and the coordinator sign-off
+   appended at the end, whose corrected step fixes the
+   final status framing (the Type I half was already
+   decided by document 3 above).
+
+The claim's assembly: Type I at all squares = documents
+2 (Lemma A) + 3 (Theorem 1); Type II at all squares =
+document 2 (Lemma B) + document 7 (even squares'
+(T-both-odd) terminal) + document 8 (odd squares, and
+with it the (T-odd) terminal).
+
+## Artefacts and integrity
+
+All files are byte-identical copies of the originating
+programme's records; source paths are relative to the
+programme's pilot root. Verify with `sha256sum *` and
+compare with this table (hashes were matched against
+the sources at preparation; several are also recorded
+inside the documents themselves — e.g. the Cycle 44 and
+Cycle 66 filings hash their own scripts in their §7/§8,
+and those in-file values agree with the copies here).
+
+| File | Bytes | SHA-256 | Source |
+|---|---|---|---|
+| `cycle42_gateb_FINDINGS.md` | 13,327 | `3179695c62d8a9f7875597fac4c32bd8044cd6e198517c8515d5c4ec8a4afc29` | `cycle42/gateb/FINDINGS.md` |
+| `cycle43_gateb_FINDINGS.md` | 21,207 | `38f6fe6fbfcdf10a3ccc36d1afda73ab668d9dfe4e32687990e756b155004838` | `cycle43/gateb/FINDINGS.md` |
+| `cycle44_gateb_FINDINGS.md` | 24,138 | `ae8fece1a1343148f2183e517cd0c2c5778d125dec3d3b27f6a9b03aa51cd673` | `cycle44/gateb/FINDINGS.md` |
+| `cycle45_gateb_FINDINGS.md` | 25,958 | `eb602cf2d54cfc088d12010b767e944fcbef9acf10e53f04efa6512b3273857c` | `cycle45/gateb/FINDINGS.md` |
+| `cycle53_gateb_FINDINGS.md` | 52,710 | `18e77738d5b51ee81fe2da85c0d73ff2bebb7a39abfc26983691413a73bc72b9` | `cycle53/gateb/FINDINGS.md` |
+| `cycle54_gateb_FINDINGS.md` | 46,821 | `2a9053c2f6f19592a5d835a67966d7d494323c56e5fb7d601218053c2fa74297` | `cycle54/gateb/FINDINGS.md` |
+| `cycle55_gateb_FINDINGS.md` | 53,949 | `b773ae3374f523d9a461de5d8b49463473e62e5ce9e3ff836b41428d3377040e` | `cycle55/gateb/FINDINGS.md` |
+| `cycle60_gateb_FINDINGS.md` | 53,444 | `9f89e3497793efcff62f939f15c03e5397e63419eb848a8b24e45a83cf0e4e0a` | `cycle60/gateb/FINDINGS.md` |
+| `cycle64_gateb_FINDINGS.md` | 16,529 | `fdb2b7b8b6b2d99604d029b213978963ee02b47883b8b8410cc07090b0d41783` | `cycle64/gateb/FINDINGS.md` |
+| `cycle66_gateb_FINDINGS.md` | 38,325 | `e0ff61e5435b56a2c1830c0d84164c0e56578c28b04f3ca6ffce20ab0cbccf91` | `cycle66/gateb/FINDINGS.md` |
+| `second_condition.py` (Cycle 44 sanity gate) | 11,687 | `380c253c71db18ae4945006c69c67559cd98b5435540396a642bd3d7be8428d5` | `cycle44/gateb/second_condition.py` |
+| `second_condition.json` (its filed output) | 9,063 | `421010dd7c8b137141ba91583d1844314ea49796557bfc538fd29fa567c60618` | `cycle44/gateb/second_condition.json` |
+| `verify_jacobi.py` (Cycle 64 second path) | 3,678 | `b5272245311aba34a8483318ea1ffba67d8ddbaed969d224f8ea8c595b92d348` | `cycle64/gateb/verify_jacobi.py` |
+| `t_odd_scoping.py` (Cycle 66 sanity gate) | 10,455 | `03490fe51b25fe972552e2ffbfd046ca28e721fbc54570786ad733fb73734226` | `cycle66/gateb/t_odd_scoping.py` |
+| `t_odd_scoping.json` (its filed output) | 959 | `b4270791d1b08dad4a9c6dd0f5a4417cf3e3545c609f3899d259926622ff09a0` | `cycle66/gateb/t_odd_scoping.json` |
+
+## Finite exact checks recomputable from this bundle
+
+Python 3, standard library only, exact integer
+arithmetic throughout. Run each script from a scratch
+copy (two of them write their output file; do not run
+them in this directory if the filed outputs here are to
+be preserved for comparison).
+
+**Check 1 — the Cycle 44 sanity gate** (guards
+Theorems 1–2):
+
+    cp second_condition.py /tmp/gb/ && cd /tmp/gb
+    python3 second_condition.py
+
+Expected: exit code 0, final line `VERDICT: ALL CHECKS
+PASS`, and the regenerated `second_condition.json`
+byte-identical to the filed copy (SHA-256
+`421010dd…` above). Contents: two independent Jacobi
+implementations agreeing on 44,529 coprime pairs; the
+parity identity for all odd m < 4000; both population
+Type I witnesses (801, 9121) satisfying every identity
+of the proof and escaping at exactly the squareness
+step; complete Type II enumeration returning zero
+witnesses at all 13 odd squares (and at every other odd
+square ≤ 961).
+
+**Check 2 — the Cycle 64 second path** (guards Lemmas
+D and J):
+
+    python3 verify_jacobi.py
+
+Expected: exit code 0 and the lines `PART A PASS: 4630
+(U, V, e1) cases, jacobi(-e1, U*V) == -1 in all; 1398
+cases with v2(e1) odd, U*V % 8 == 7 in all`, `PART B
+PASS: 14 (U, V, E, p) cases, descent divisibility holds
+in all`, `ALL CHECKS PASS`.
+
+**Check 3 — the Cycle 66 sanity gate** (guards the
+§5 theorem):
+
+    mkdir -p /tmp/gb/cycle66/gateb
+    cp t_odd_scoping.py /tmp/gb/ && cd /tmp/gb
+    python3 t_odd_scoping.py
+
+(The script writes its output to the relative path
+`cycle66/gateb/t_odd_scoping.json`, hence the directory
+skeleton.) Expected: exit code 0, `"verdict": "ALL
+CHECKS PASS"` in the output, and the regenerated JSON
+byte-identical to the filed copy (SHA-256
+`b4270791…` above). Contents: complete Type II
+enumeration at the 16 odd squares ≤ 961 returning
+0 tuples; 11,881 control tuples Fraction-verified,
+0 failures; the §5.3 reciprocity evaluation checked on
+3,668 genuine instances, 0 failures; the class tally
+(A 353 / CLOSED 2,262 / B 1,406, with class B at
+n ≡ 1 (mod 8) exactly 0); the §3 swap-ascent checks
+(20, 0 failures); the Lemma DA valuation table
+(32, 0 failures).
+
+## Finite checks NOT recomputable from this bundle alone
+
+Three further sanity gates exist in the record; their
+scripts read other files of the originating programme's
+tree, so they are not bundled, and their tallies stand
+as filed (COMPUTED) in the documents above:
+
+- **Cycle 42 any-B check** (the per-rep decision's
+  second path): a C exhaustive checker plus a Python
+  re-judgement; its recompute line, from
+  `cycle42_gateb_FINDINGS.md`'s header, runs in the
+  pilot tree (`compare_shapes.py`, `anyb_check.c`,
+  `verify_anyb.py`).
+- **Cycle 43 sanity gate S1–S5** (`uniform_check.py`):
+  reads the Cycle 37 Gate B return and Cycle 42's
+  `compare_shapes.json` — population inputs outside
+  this bundle.
+- **Cycle 45 sanity gate** (`branch_descent.py`):
+  imports the programme's root `verify.py`.
+
+## What verification establishes — and what it does not
+
+Reading the documents in the order above verifies the
+theorem as a statement-level proof over the filed
+equations; the three recomputable checks confirm that
+the proofs' load-bearing finite steps behave exactly as
+filed on genuine data (including that the arguments do
+not exclude any witnessed tuple at a non-square). No
+part of the theorem rests on a computation. Nothing in
+this bundle speaks to the Erdős–Straus conjecture
+itself; see the scope section of `../CLAIM.md`.
+
+## Preparation check (performed on the bundle copies)
+
+During package preparation (2026-11-27): every file in
+the table was copied from its source and its SHA-256
+recomputed — all 15 copies byte-identical to their
+sources. The three bundled scripts were then run from
+scratch copies: Check 1 regenerated
+`second_condition.json` byte-identically and printed
+`VERDICT: ALL CHECKS PASS`; Check 2 printed both PASS
+lines and `ALL CHECKS PASS` with the filed tallies;
+Check 3 regenerated `t_odd_scoping.json`
+byte-identically with verdict `ALL CHECKS PASS`. A
+checker's runs should produce the same.

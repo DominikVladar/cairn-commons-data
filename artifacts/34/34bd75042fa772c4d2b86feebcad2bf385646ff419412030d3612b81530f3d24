@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Wave 41 W1 — unequal-cardinality cross-basin transplant census.
+
+Pool: wave33 bank_map (53) + wave38 banked (9) = 62 files, deduped by
+canonical term multiset. Every scheme re-judged by own exact
+reconstruction (full tensor == T over Q) before entering.
+
+For each scheme, all subset sums of sizes 1..4 are computed exactly
+(per-scheme scaled-integer encoding, D^3 scaling). Cross-comparison
+uses a 3-prime modular digest: for primes p_j and fixed random
+coefficients C_j[pos], H_j(v) = sum_pos v_pos * C_j[pos] mod p_j.
+Equal rational vectors ALWAYS give equal digests (no false
+negatives); digest matches are only candidate pairs, each verified
+by exact Fraction recomputation of both subset sums.
+
+Adjacent cardinalities (2,1), (3,2), (4,3); cross-scheme and
+same-scheme. A verified hit = replace the size-k subset of the base
+scheme by the size-(k-1) subset (columns taken from the source
+scheme) -> an (r_base - 1)-term decomposition of T, judged fresh.
+"""
+import json
+import random
+import subprocess
+import sys
+import time
+from fractions import Fraction
+from math import gcd
+
+ROOT = '/home/hatch/workspace/matmul-pilot/'
+W41 = ROOT + 'wave41/'
+PRIMES = [(1 << 61) - 1, 998244353, 1004535809]
+rng = random.Random(20261123)
+CBASE = [rng.getrandbits(64) for _ in range(729)]
+CMOD = [[c % p for c in CBASE] for p in PRIMES]
+
+
+def parse(x):
+    return Fraction(x) if isinstance(x, str) else Fraction(x)
+
+
+def lcm(a, b):
+    return a * b // gcd(a, b)
+
+
+def load(path):
+    d = json.load(open(path))
+    F = {n: [[parse(x) for x in row] for row in d[n]] for n in ('U', 'V', 'W')}
+    return d, F
+
+
+def target():
+    T = {}
+    for i in range(3):
+        for j in range(3):
+            for k in range(3):
+                T[(3 * i + j, 3 * j + k, 3 * i + k)] = Fraction(1)
+    return T
+
+
+TGT = target()
+
+
+def term_tensor(F, t):
+    out = {}
+    for p in range(9):
+        if F['U'][p][t] == 0:
+            continue
+        for q in range(9):
+            if F['V'][q][t] == 0:
+                continue
+            for s in range(9):
+                if F['W'][s][t] != 0:
+                    out[(p, q, s)] = F['U'][p][t] * F['V'][q][t] * F['W'][s][t]
+    return out
+
+
+def primitive(vec):
+    L = 1
+    for x in vec:
+        L = L * x.denominator // gcd(L, x.denominator)
+    ints = [int(x * L) for x in vec]
+    g = 0
+    for v in ints:
+        g = gcd(g, abs(v))
+    if g > 1:
+        ints = [v // g for v in ints]
+    for v in ints:
+        if v != 0:
+            if v < 0:
+                ints = [-w for w in ints]
+            break
+    return tuple(ints)
+
+
+def canon_multiset(F, r):
+    out = []
+    for t in range(r):
+        tt = term_tensor(F, t)
+        vec = [Fraction(0)] * 729
+        for (p, q, s), v in tt.items():
+            vec[p * 81 + q * 9 + s] = v
+        out.append(primitive(vec))
+    return tuple(sorted(out))
+
+
+def fmt(x):
+    return int(x) if x.denominator == 1 else f'{x.numerator}/{x.denominator}'
+
+
+def main():
+    t00 = time.time()
+    bm = json.load(open(ROOT + 'wave33/analysis/bank_map.json'))
+    files = [b['file'] for b in bm['bank']]
+    import os
+    banked = sorted(f for f in os.listdir(ROOT + 'wave38/p1/banked')
+                    if f.endswith('.json'))
+    files += ['wave38/p1/banked/' + f for f in banked]
+    print(f'pool files: {len(files)}', flush=True)
+
+    schemes = []          # dicts with path, F, r, D, terms (scaled int dicts)
+    seen = {}
+    for path in files:
+        d, F = load(ROOT + path)
+        r = len(F['U'][0])
+        # own exact re-judgement: full tensor == T
+        S = {}
+        for t in range(r):
+            for k, v in term_tensor(F, t).items():
+                S[k] = S.get(k, Fraction(0)) + v
+        S = {k: v for k, v in S.items() if v != 0}
+        assert S == TGT, f'{path} does not reconstruct T'
+        ms = canon_multiset(F, r)
+        if ms in seen:
+            print(f'DUP content: {path} == {seen[ms]} (skipped)', flush=True)
+            continue
+        seen[ms] = path
+        D = 1
+        for n in ('U', 'V', 'W'):
+            for row in F[n]:
+                for x in row:
+                    D = lcm(D, x.denominator)
+        D3 = D ** 3
+        terms = []
+        for t in range(r):
+            tt = term_tensor(F, t)
+            st = {}
+            for (p, q, s), v in tt.items():
+                w = v * D3
+                assert w.denominator == 1
+                st[p * 81 + q * 9 + s] = int(w)
+            terms.append(st)
+        schemes.append({'path': path, 'F': F, 'r': r, 'D': D,
+                        'terms': terms})
+    print(f'distinct schemes in census: {len(schemes)} '
+          f'({time.time()-t00:.1f}s)', flush=True)
+
+    # per-term digest contributions
+    for sc in schemes:
+        inv = []
+        for p in PRIMES:
+            m = (sc['D'] ** 3) % p
+            assert m != 0
+            inv.append(pow(m, -1, p))
+        th = []
+        for st in sc['terms']:
+            h = []
+            for j, p in enumerate(PRIMES):
+                acc = 0
+                cj = CMOD[j]
+                for pos, val in st.items():
+                    acc += (val % p) * cj[pos]
+                h.append((acc % p) * inv[j] % p)
+            th.append(tuple(h))
+        sc['termH'] = th
+
+    # subset generation per scheme, sizes 1..4
+    store = {1: {}, 2: {}, 3: {}, 4: {}}
+    counts = {1: 0, 2: 0, 3: 0, 4: 0}
+    for sidx, sc in enumerate(schemes):
+        n = sc['r']
+        terms = sc['terms']
+        th = sc['termH']
+        cur = {}
+        chosen = []
+
+        def gen(start, depth, h):
+            for i in range(start, n):
+                undo = []
+                for pos, val in terms[i].items():
+                    old = cur.get(pos)
+                    undo.append((pos, old))
+                    nv = (old or 0) + val
+                    if nv == 0:
+                        cur.pop(pos, None)
+                    else:
+                        cur[pos] = nv
+                nh = ((h[0] + th[i][0]) % PRIMES[0],
+                      (h[1] + th[i][1]) % PRIMES[1],
+                      (h[2] + th[i][2]) % PRIMES[2])
+                chosen.append(i)
+                d = depth + 1
+                dg = (nh[0], nh[1], nh[2], len(cur))
+                store[d].setdefault(dg, []).append((sidx, tuple(chosen)))
+                counts[d] += 1
+                if d < 4:
+                    gen(i + 1, d, nh)
+                chosen.pop()
+                for pos, old in reversed(undo):
+                    if old is None:
+                        cur.pop(pos, None)
+                    else:
+                        cur[pos] = old
+
+        gen(0, 0, (0, 0, 0))
+    print(f'subset sums: {counts} total={sum(counts.values())} '
+          f'({time.time()-t00:.1f}s)', flush=True)
+
+    def subset_sum_exact(sidx, subset):
+        sc = schemes[sidx]
+        S = {}
+        for t in subset:
+            for k, v in term_tensor(sc['F'], t).items():
+                S[k] = S.get(k, Fraction(0)) + v
+        return {k: v for k, v in S.items() if v != 0}
+
+    def is_zero_term(sidx, t):
+        return len(schemes[sidx]['terms'][t]) == 0
+
+    hits = []
+    cand_pairs = 0
+    for k in (2, 3, 4):
+        small = store[k - 1]
+        for dg, big_refs in store[k].items():
+            small_refs = small.get(dg)
+            if not small_refs:
+                continue
+            for (bs, bsub) in big_refs:
+                for (ss, ssub) in small_refs:
+                    cand_pairs += 1
+                    A = subset_sum_exact(bs, bsub)
+                    B = subset_sum_exact(ss, ssub)
+                    if A != B:
+                        continue
+                    trivial = (any(is_zero_term(bs, t) for t in bsub)
+                               or any(is_zero_term(ss, t) for t in ssub))
+                    hits.append({'base_scheme': schemes[bs]['path'],
+                                 'base_rank': schemes[bs]['r'],
+                                 'big_subset': list(bsub), 'big_size': k,
+                                 'src_scheme': schemes[ss]['path'],
+                                 'small_subset': list(ssub),
+                                 'small_size': k - 1,
+                                 'same_scheme': bs == ss,
+                                 'overlap': sorted(set(bsub) & set(ssub))
+                                 if bs == ss else None,
+                                 'sum_nnz': len(A),
+                                 'trivial_zero_term': trivial})
+        print(f'cardinality ({k},{k-1}) done: candidate pairs so far '
+              f'{cand_pairs}, verified hits so far {len(hits)} '
+              f'({time.time()-t00:.1f}s)', flush=True)
+
+    # construct + judge one candidate per (base, src) group
+    judged = []
+    groups = {}
+    for h in hits:
+        groups.setdefault((h['base_scheme'], h['src_scheme']), []).append(h)
+    for (bpath, spath), hs in sorted(groups.items()):
+        h = hs[0]
+        bs = next(i for i, s in enumerate(schemes) if s['path'] == bpath)
+        ss = next(i for i, s in enumerate(schemes) if s['path'] == spath)
+        bF = schemes[bs]['F']
+        sF = schemes[ss]['F']
+        keep = [t for t in range(schemes[bs]['r'])
+                if t not in set(h['big_subset'])]
+        cols = [(bF, t) for t in keep] + [(sF, t) for t in h['small_subset']]
+        out = {'a': 3, 'b': 3, 'c': 3, 'field': 'Q'}
+        for n in ('U', 'V', 'W'):
+            out[n] = [[fmt(F[n][row][t]) for (F, t) in cols]
+                      for row in range(9)]
+        # exact in-code judgement of the assembled candidate
+        S = {}
+        for (F, t) in cols:
+            for kk, v in term_tensor(F, t).items():
+                S[kk] = S.get(kk, Fraction(0)) + v
+        S = {kk: v for kk, v in S.items() if v != 0}
+        exact_ok = (S == TGT)
+        rec = {'group': [bpath, spath], 'n_hit_pairs_in_group': len(hs),
+               'representative_hit': h, 'candidate_rank': len(cols),
+               'exact_tensor_ok': exact_ok}
+        if h['base_rank'] == 23 and exact_ok:
+            cpath = W41 + f"candidate_{len(judged)}.json"
+            json.dump(out, open(cpath, 'w'))
+            cp = subprocess.run([sys.executable, ROOT + 'verify.py',
+                                 'check', cpath], capture_output=True,
+                                text=True)
+            rec['candidate_file'] = cpath
+            rec['verify_py_cli'] = cp.stdout.strip()
+        judged.append(rec)
+        print(f'GROUP {bpath} <- {spath}: {len(hs)} pairs, '
+              f'candidate rank {len(cols)}, exact_ok={exact_ok}', flush=True)
+
+    result = {'pool_files': files, 'n_distinct_schemes': len(schemes),
+              'scheme_paths': [s['path'] for s in schemes],
+              'subset_counts': counts,
+              'candidate_digest_pairs': cand_pairs,
+              'verified_hits': hits, 'judged_groups': judged,
+              'wall_s': time.time() - t00}
+    json.dump(result, open(W41 + 'w1_results.json', 'w'), indent=1,
+              default=str)
+    print(f'W1 DONE: {len(hits)} verified hits in {len(groups)} groups; '
+          f'{cand_pairs} digest candidate pairs; '
+          f'{time.time()-t00:.1f}s', flush=True)
+
+
+if __name__ == '__main__':
+    main()

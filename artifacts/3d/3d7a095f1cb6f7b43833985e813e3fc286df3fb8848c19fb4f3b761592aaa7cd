@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Wave 12 FINISH-2 quarters driver: one case at a time under an
+external timeout, wall+CPU logged per run to OUTCOMES.md immediately.
+Phase A: cases 46,47,53 at 900s cap. Phase B: remaining cases in
+canonical pattern order at 240s cap; any unknown is immediately
+escalated to a 900s re-run before moving on. Stops starting new runs
+at the deadline given in argv[1] (epoch seconds). On SAT: stops and
+writes SAT.flag.
+"""
+import resource
+import subprocess
+import sys
+import time
+
+BASE = "/home/hatch/workspace/matmul-pilot"
+OUT = f"{BASE}/wave12/finish2/OUTCOMES.md"
+SEED = "wave4/laderman/anneal_best_r22.json"
+OUTJSON = "results/wave12_333_r22_Q.json"
+DEADLINE = float(sys.argv[1])
+
+
+def log(msg):
+    line = f"- [{time.strftime('%H:%M:%S')}] {msg}"
+    print(line, flush=True)
+    with open(OUT, "a") as f:
+        f.write(line + "\n")
+
+
+def run_case(ci, cap):
+    ext = cap + 60
+    tag = f"LAD-Q1-W12-C{ci}"
+    cmd = [".venv/bin/python", "wave8/fractions/fracsplit.py", SEED,
+           "2,3,4", "q1", str(cap), OUTJSON, tag, f"--cases={ci}"]
+    ru0 = resource.getrusage(resource.RUSAGE_CHILDREN)
+    t0 = time.time()
+    p = subprocess.run(["timeout", "--signal=TERM", str(ext)] + cmd,
+                       cwd=BASE, capture_output=True, text=True)
+    wall = time.time() - t0
+    ru1 = resource.getrusage(resource.RUSAGE_CHILDREN)
+    cpu = (ru1.ru_utime + ru1.ru_stime) - (ru0.ru_utime + ru0.ru_stime)
+    out = p.stdout
+    verdict = "NO-VERDICT-LINE"
+    for ln in out.splitlines():
+        if f"case {ci}/" in ln:
+            if "UNSAT in" in ln:
+                verdict = "UNSAT"
+            elif ": SAT in" in ln:
+                verdict = "SAT"
+            elif "NO CONCLUSION" in ln:
+                verdict = "UNKNOWN"
+    log(f"**Q case {ci} cap={cap}s: {verdict}** (exit={p.returncode}; "
+        f"wall {wall:.1f}s, cpu {cpu:.1f}s)")
+    return verdict
+
+
+def main():
+    phase_a = []
+    phase_b = ([34, 35]
+               + [24, 25, 26, 27, 28, 29] + [15, 17, 18, 19, 22, 23]
+               + [9, 10, 11, 12, 13, 14] + [3, 4, 5, 6, 7, 8]
+               + [125, 128, 133, 136, 159, 161]
+               + [106, 107, 111, 112, 113, 114]
+               + [67, 69, 73, 74, 77, 78] + [43, 44, 48, 49, 50, 51]
+               + [162, 164, 165, 166, 169, 170]
+               + [134, 135, 137, 141, 155, 156]
+               + [126, 127, 142, 147, 154, 157]
+               + [123, 124, 148, 149, 153, 158]
+               + [88, 89, 93, 94, 95, 96] + [138, 140, 151]
+               + [130, 131, 143, 146, 150, 152] + [139, 144, 145])
+    log(f"**DRIVER START**: phaseA={phase_a} (900s caps); "
+        f"phaseB={len(phase_b)} cases (240s + 900s escalation); "
+        f"deadline epoch={DEADLINE:.0f}**")
+    decided = 0
+    for ci in phase_a:
+        if time.time() > DEADLINE:
+            log("**DRIVER STOP: deadline reached in phase A**")
+            return 0
+        v = run_case(ci, 900)
+        if v == "SAT":
+            open(f"{BASE}/wave12/finish2/SAT.flag", "w").write(
+                f"quarters case {ci}\n")
+            log(f"**SAT FLAG: quarters case {ci} — CANDIDATE RECORD**")
+            return 0
+        if v == "UNSAT":
+            decided += 1
+    for ci in phase_b:
+        if time.time() > DEADLINE:
+            log(f"**DRIVER STOP: deadline reached in phase B; "
+                f"phase-B cases decided so far this driver: {decided}**")
+            return 0
+        v = run_case(ci, 240)
+        if v == "SAT":
+            open(f"{BASE}/wave12/finish2/SAT.flag", "w").write(
+                f"quarters case {ci}\n")
+            log(f"**SAT FLAG: quarters case {ci} — CANDIDATE RECORD**")
+            return 0
+        if v == "UNSAT":
+            decided += 1
+            continue
+        # unknown / no verdict -> escalate immediately at 900s
+        if time.time() > DEADLINE:
+            log(f"**DRIVER STOP: deadline reached before escalation "
+                f"of case {ci}**")
+            return 0
+        v2 = run_case(ci, 900)
+        if v2 == "SAT":
+            open(f"{BASE}/wave12/finish2/SAT.flag", "w").write(
+                f"quarters case {ci} (900s escalation)\n")
+            log(f"**SAT FLAG: quarters case {ci} — CANDIDATE RECORD**")
+            return 0
+        if v2 == "UNSAT":
+            decided += 1
+    log(f"**DRIVER COMPLETE: all queued quarters cases run; "
+        f"decided this driver: {decided}**")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

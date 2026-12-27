@@ -1,0 +1,29 @@
+# Evidence manifest — Cairn Commons package "cairn-repairs"
+
+sha256 for every copied file, with its role. Paths are relative to this
+`evidence/` directory unless stated otherwise.
+
+| sha256 | File | Role |
+|---|---|---|
+| `290ba1e70688e4861cf62db493c7128132435f30ede473c09f0d7856873dc107` | `paritysplit_gen.py` | The generalised covering-parity driver that decided all 1,843 cases (copy of the campaign's `wave42/paritysplit_gen.py`). |
+| `95f58c7eb7e60acba1263cae152b12a989b6f38886a54f65c613a2dda27440ea` | `termfree.py` | Required companion module of the driver (scaled-integer term encoding); must sit beside it. |
+| `05691fa5b25f6367d213bc538fa9f27bbdf34a10b150d4bb718e377a4536156f` | `regress.py` | Regression entry point: asserts the driver reproduces the known enumerations (16 / 30 / 19 / 304×6). Run first — see `../RERUN.md` step 1. |
+| `02449661fba4a3665bfc83757489a101048d44ad009c272e279638b361b8b582` | `SOURCE_REPORT.md` | The result record for the run (campaign `wave51/REPORT.md`, copied unchanged): venue, timing, independently recounted tally, control gate, scope. |
+| `61fa2e73a2df6b76fe40b8ca2c4f5a782732158a20a937442339629be209aab4` | `free4_manifest.json` | Staged per-case manifest for instance 1 (19 cases). |
+| `f7ab1abd45f4b7b0e8c38d0231f89e500adaa51853897b44960e67d35c427338` | `wrong2_manifest.json` | Staged per-case manifest for instances 2–7 (1,824 cases). |
+| `64da6ffe2355a1e58ac4e020e7b90059ef969fb82dddb101413e2b8c5fa5f27b` | `seeds/wave40_proj24_minus0.json` | Seed state, instance 1 (proj-24 minus term 0). |
+| `4358338510a2c5ec674d94937a60b5ae7c47bae6f1ad280cc9a39c59d28a7e78` | `seeds/wave41_perminov_c88_minus15.json` | Seed state, instance 2 (perminov_c88 minus term 15). |
+| `cb93305fdeb6818e1d1ec9f078729cb54c753fdca164879be2a878c275908c5d` | `seeds/wave41_kauers_2026_minus19.json` | Seed state, instance 3 (kauers_2026 minus term 19). |
+| `5c89584fbcba70156b4c58478e23a6dfda6cc6fdf9d7839d94ddb3e572fdd9c3` | `seeds/wave41_kauers_2026_minus22.json` | Seed state, instance 4 (kauers_2026 minus term 22). |
+| `9f25c1946fe05cf2722afc6c9594579379da1f137c50181c90141b2b314a0cce` | `seeds/wave41_cn119_minus6.json` | Seed state, instance 5 (cn119 minus term 6). |
+| `9620f396177825b0c6d1c2f6398bfed79b34e31ab8111839f8f6b6ef87a60e55` | `seeds/wave41_cn97_minus20.json` | Seed state, instance 6 (cn97 minus term 20). |
+| `35302ab6b45bf9deb405b21e3d8750a84febde4261f0cf26350fdc4e48a4f632` | `seeds/wave41_perminov_c88_minus20.json` | Seed state, instance 7 (perminov_c88 minus term 20). |
+| `0dc8ea902275ccb46f35d51446e210a149f1ca102466fb8f723eb70e3eeeece6` | `controls/ctrl_a1.json` | Control artefact CTRL-A1 from the run (exact rank-24 scheme, 0/729). |
+| `3f5ed36d5fab354efe49fbaa86ebe8483dd4d7d0fd2263d61d37bad967b8d183` | `controls/ctrl_a2.json` | Control artefact CTRL-A2 from the run (exact rank-24 scheme, 0/729). |
+| `0b827d8cbf8e4b89461eded38cfc9466f17490ad802c68538d7f42edbd70d3ff` | `controls/ctrl_b.json` | Control artefact CTRL-B from the run (exact rank-23 scheme, 0/729). |
+
+## Referenced, not copied
+
+| sha256 | Location | Role |
+|---|---|---|
+| `0b6a254a617be9c15f6fa729bf17fdf8915c2ce7cfdf9c6f91481af5507e2709` | Campaign tree: `compute-harvest/laptop-repairs2/repairs2.log` (1,386,845 bytes) | The full recorded run log: control-gate output, all 1,843 per-case UNSAT verdict lines, and the closing REPAIRS2 SUMMARY ("instances DECIDED this run: 7 (of 7)"). Too large to copy into the package; corroboration greps are given in `../RERUN.md` step 4. |

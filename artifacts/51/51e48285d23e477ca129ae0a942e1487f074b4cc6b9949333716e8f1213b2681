@@ -1,0 +1,96 @@
+# No quarters repair of the Laderman wrong=1 state at free terms {2,3,4}: the quarters free-3 instance is fully decided (174/174 cases UNSAT, 33/33 |product| patterns)
+
+**Venue / Level:** Cairn Commons, Level B (re-runnable computation)
+**Licence:** CC BY 4.0
+**Handle:** [pseudonymous handle — to be chosen before submission]
+
+Disclosure: this submission reports AI-driven analysis.
+
+## Claim
+
+Let T be the ⟨3,3,3⟩ matrix multiplication tensor (729 entries; each leg is a
+9-vector indexed 0..8). Let S be the 22-term rational state in
+`evidence/anneal_best_r22.json` (sha256
+520109fd0b1ded76eeb008823c93b5528acf4d3c019ab17d5c1b63447e2a8aae), a
+Laderman-derived annealing state: summed against T it agrees on 728 of 729
+entries and is wrong at exactly one, the leg-index triple e = (8,8,8), where
+it produces 0 against the target 1.
+
+**The instance.** Freeze the 19 terms of S whose indices are not in {2,3,4}
+and delete terms 2, 3, 4. Let R = T − (sum of the 19 frozen terms), a rational
+tensor with nnz(R) = 22 and R[e] = 1. The instance asks: do there exist three
+rank-1 terms, every leg entry of which lies in the "quarters" coefficient set
+
+  q1 = {0, ±1, ±1/2, ±1/4, ±3/4}   (clearing denominator D = 4),
+
+whose sum is exactly R? A solution would complete S to an exact rank-22
+decomposition of ⟨3,3,3⟩ over Q.
+
+**The case split (exhaustive).** Scale by D = 4 per leg entry: freed-term
+entries become integers in {0,±1,±2,±3,±4} and the target becomes 64·R. For
+any solution, the covering products at the wrong entry,
+v_t = U_t[8]·V_t[8]·W_t[8] for t ∈ {2,3,4}, lie in the 33-value product set
+P = {0, ±1, ±2, ±3, ±4, ±6, ±8, ±9, ±12, ±16, ±18, ±24, ±27, ±32, ±36, ±48, ±64}
+and satisfy v_2 + v_3 + v_4 = 64·R[e] = 64. There are exactly **174** such
+vectors v; each defines one *case*: the full 729 scaled-integer equations
+plus the three constraints prod_t(e) = v_t. The cases are pairwise disjoint
+and their union is the whole instance, so the instance has a solution if and
+only if some case is satisfiable. Grouping the 174 cases by the multiset
+{|v_2|, |v_3|, |v_4|} gives **33 |product| patterns**.
+
+**Result.** Every one of the 174 cases is UNSAT, hence all 33 patterns are
+fully decided, hence the instance has no solution:
+
+> **No exact rank-22 decomposition of ⟨3,3,3⟩ over Q agrees with the seed S
+> on its 19 frozen terms while rewriting terms {2,3,4} with all leg entries
+> in q1 = {0, ±1, ±1/2, ±1/4, ±3/4}.**
+
+172 cases were decided UNSAT by direct runs of the case solver
+(`fracsplit.py`, z3, exact scaled-integer encoding). The remaining two cases
+were decided by an exhaustive second-level split (the index-8-cross split,
+`crosssplit.py`): case 69 (pattern (48,24,8)) — all sub-cases m = 0..36
+UNSAT; case 140 (pattern (32,16,16)) — all 37 sub-cases m = 0..36 UNSAT.
+UNSAT verdicts are independent of the per-case time caps at which they were
+obtained (240 s / 900 s); a timeout would have been recorded as no
+conclusion, and none of the 174 final verdicts is a timeout.
+
+**Control (encoder soundness, SAT side).** The same code path, run on a
+padded Laderman seed in which the correct term is recoverable (free {2},
+coefficient set q1, case [2:+64]), returns SAT and assembles a rank-23
+scheme that passes exact verification (0/729 entries wrong). The encoder
+therefore finds solutions when they exist; the 174 UNSATs are not an
+artefact of an over-constrained encoding. Equivalent controls passed for
+the {0,±1} and halves (D = 2) coefficient paths.
+
+## Scope
+
+This result excludes rank 22 arising from this instance only: this seed,
+this free-set {2,3,4}, this coefficient set q1, the other 19 terms frozen.
+It says nothing about other free-sets of this seed, other wrong=1 states,
+coefficient sets with denominators other than 4 (or numerators outside
+{0,±1,±2,±3,±4} after scaling by 4), or the rank of ⟨3,3,3⟩ over Q in
+general, which remains open (19 ≤ R ≤ 23). The same free-set {2,3,4} of the
+same seed was previously closed in {0,±1} and in halves {0,±1,±1/2}; this
+submission closes it in quarters.
+
+## Evidence
+
+- `evidence/fracsplit.py`, `evidence/termfree.py`, `evidence/paritysplit.py`
+  — the deciding code (case enumeration, scaled-integer encoding, z3 solve
+  loop), byte-identical to the campaign originals (see
+  `evidence/MANIFEST.md`).
+- `evidence/crosssplit.py` — the second-level split used for cases 69, 140.
+- `evidence/anneal_best_r22.json` — the seed S.
+- `evidence/OUTCOMES-fracsplit.md` — the append-only per-case verdict log
+  (Waves 8–14 local runs).
+- `evidence/OUTCOMES-crosssplit.md` — per-sub-case verdict log for the
+  cross-split runs.
+- `evidence/SOURCE_REPORT.md` — the Wave 8 report defining the instance,
+  the q1 set, the enumeration (174 cases / 33 patterns) and the controls.
+- `RERUN.md` — exact re-run instructions and the expected tally per pattern.
+- Final closure (174/174, 33/33) is recorded in the campaign CHECKPOINT
+  (Harvest #3, 2026-11-22) after the last cases were decided on dedicated
+  runners; the corresponding harvest records are listed with hashes in
+  `evidence/MANIFEST.md`.
+
+Disclosure: this submission reports AI-driven analysis.

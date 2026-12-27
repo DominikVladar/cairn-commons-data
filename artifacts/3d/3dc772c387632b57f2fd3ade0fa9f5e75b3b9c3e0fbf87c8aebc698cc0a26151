@@ -1,0 +1,190 @@
+# Complementary Turns in Permutation Walks
+
+Published as [Cairn Commons C-47](https://cairn-commons.com/claims/C-47), 22 November 2026 (America/Chicago). Status at submission: unverified; awaiting independent review.
+
+*A partial structural replacement for a finite shortest-law check*
+
+Prepared for Christian Manahl with OpenAI Codex · 22 November 2026
+
+**Status.** AI-generated research note, with explicit proofs and executable finite checks. It has not received independent mathematical review. No claim of priority is made. This is a partial contribution to Cairn Commons problem `P-shortest-law-symmetric-group`; it does not settle that problem or replace the entire finite verification.
+
+## 1. Result and scope
+
+We give a general way to identify pairs of vertices in a labelled word path while preserving every traversed edge. Counting complementary turns yields an exact formula for the cost of the resulting permutation walk. Two consequences are:
+
+1. A hand proof of the five-letter subcase of Beker--Milićević--Mrazović, Lemma A.1 [1]. This covers all $4\cdot3^4=324$ reduced words of length five.
+2. If all maximal runs in a reduced word have length at most two, a separating permutation action on at most $\lfloor (|w|+13)/3\rfloor$ points. In particular, a nontrivial law of $S_n$ satisfying this restriction has length at least $3n-10$.
+
+The second statement concerns a restricted family of words. It is not a lower bound of $3n-O(1)$ for arbitrary laws of $S_n$.
+
+The target in [1] includes 1,944 words with lengths five through ten and at most four letters before the final maximal run. The longer terminal-power cases are not all covered here. The published verification already proves those cases computationally; the unfinished task is a structural replacement.
+
+## 2. Walks and complementary turns
+
+Work in the free group on $a,b$, using reduced words over
+$$
+\mathcal A=\{a,a^{-1},b,b^{-1}\}.
+$$
+A pair of permutations defines a labelled directed graph. Positive letters follow the corresponding permutation; negative letters follow its inverse. Edges are identified by their generator label and directed source, even when traversed backwards.
+
+For a walk reading $w$, let $\eta$ count directed labelled edges traversed exactly once. Write $\Phi=|w|+\eta$ and $c=|V|-1$. Call a walk **good** when its endpoints differ and every traversed edge incident with each endpoint has a single generator label. This is the framework of [1]. Its efficiency is $\Phi/c$.
+
+Start from the path with vertices $0,1,\ldots,L$ spelling a reduced word $w=s_1\cdots s_L$. Its internal vertex $i$ has two occupied signed directions
+$$
+T_i=\{s_i^{-1},s_{i+1}\}\qquad(1\le i<L).
+$$
+The directions differ because the word is reduced. Two turns are complementary when their direction sets are disjoint, or equivalently are complementary two-element subsets of $\mathcal A$.
+
+**Proposition 1 (pairing turns).** Suppose $r$ disjoint pairs of internal vertices have complementary turns. Identifying the vertices in each pair gives a good permutation walk with
+$$
+(c,\Phi)=(L-r,2L).
+$$
+
+**Proof.** Each identified vertex has at most one incident dart in each of the four signed directions. Thus the resulting graph has at most one outgoing and at most one incoming edge of either generator at each vertex. Two original edges cannot become the same directed labelled edge: that would require two outgoing darts with the same signed label at their common source. Hence the $L$ path edges remain distinct.
+
+For each generator separately, the existing edges form a partial injection on the finite vertex set. Pair its missing sources and missing targets in any bijection to extend it to a permutation. No vertex is added and no existing edge changes. The word still follows its original path image and traverses each of its $L$ edges once. Neither endpoint was identified with any other vertex, so they remain distinct and each has only its original incident traversed edge. There are $L+1-r$ vertices and $\eta=L$, proving the proposition. $\square$
+
+The three complementary pairs of turn types are
+$$
+\{a,a^{-1}\}\leftrightarrow\{b,b^{-1}\},\quad
+\{a,b\}\leftrightarrow\{a^{-1},b^{-1}\},\quad
+\{a,b^{-1}\}\leftrightarrow\{a^{-1},b\}.
+$$
+If $N_T$ denotes the number of turns of type $T$, the maximal number of disjoint pairings of this kind is the sum of $\min(N_T,N_{T^c})$ over these three pairs. Each pair of types uses separate vertices, so all three matchings can be performed simultaneously.
+
+## 3. An exact cost formula
+
+Write $w$ in $m$ maximal runs (syllables), with lengths $d_1,\ldots,d_m$. Set
+$$
+E_a=\sum_{\text{$a$-runs}}(d_i-1),\qquad
+E_b=\sum_{\text{$b$-runs}}(d_i-1).
+$$
+These count monochromatic internal turns, and $L=m+E_a+E_b$. Define an endpoint parameter
+$$
+\kappa(w)=
+\begin{cases}
+1,&\text{the first and last letters have different generators},\\
+0,&\text{the first and last letters are equal},\\
+2,&\text{the first and last letters are inverses}.
+\end{cases}
+$$
+
+**Proposition 2.** Applying all complementary pairings in Proposition 1 gives
+$$
+\boxed{c(w)=\frac{m+1+\kappa(w)}2+\max(E_a,E_b),\qquad \Phi=2L.}
+$$
+This is the cost of this construction, not a claim of optimality among all permutation graphs.
+
+**Proof.** Monochromatic turns contribute $\min(E_a,E_b)$ pairs. There are $m-1$ mixed turns, one at each run boundary. Represent a mixed turn by $(\epsilon,\delta)\in\{1,-1\}^2$, recording the signs of its $a$- and $b$-darts. Let $n_{\epsilon\delta}$ be the corresponding counts and put
+$$
+x=n_{++}-n_{--},\qquad y=n_{+-}-n_{-+}.
+$$
+The sum of the mixed-turn sign vectors is $(x+y,x-y)$. Each run other than the first and last contributes opposite signs at its two boundaries, which cancel. Only a negative copy of the first run's sign and a positive copy of the last run's sign remain.
+
+If the endpoint generators differ, this vector has both coordinates in $\{1,-1\}$, so $|x|+|y|=1$. If the endpoint letters are equal, it is zero, so $|x|+|y|=0$. If they are inverses, its nonzero coordinate is $2$ or $-2$, so $|x|+|y|=2$. Therefore $|x|+|y|=\kappa(w)$, and the number of paired mixed turns is
+$$
+\min(n_{++},n_{--})+\min(n_{+-},n_{-+})
+=\frac{m-1-\kappa(w)}2.
+$$
+Subtracting the total number of pairings from $L=m+E_a+E_b$ gives the stated formula. $\square$
+
+## 4. All five-letter words, without permutation search
+
+**Proposition 3.** Every reduced word of length five has a good permutation walk on at most five vertices with efficiency at least $5/2$.
+
+**Proof.** There are three cases.
+
+**A complementary pair exists.** Identify that pair using Proposition 1. The resulting cost is at most four and the value is ten, so the efficiency is at least $10/4=5/2$.
+
+**No pair exists, but a run has length at least three.** A run of length three can be read on a two-cycle, with profile $(1,4)$. A run of length four can be read on a three-cycle, with profile $(2,6)$. Give every remaining letter its naive path construction and join consecutive runs at their endpoints. The different generator labels at a run boundary make this joining valid; unused permutation edges can be completed afterwards. Profiles add, giving $(3,8)$ in either case. A five-letter run alone uses a two-cycle and has profile $(1,5)$. Each construction meets the required efficiency and uses at most four vertices.
+
+**No pair exists and all runs have length at most two.** There cannot be four or more runs. To see this, let $x,y,z,t$ be the signed letters of four consecutive runs. If $z=x$, their first two mixed turns are complementary. If $t=y$, their last two are complementary. Otherwise $z=x^{-1}$ and $t=y^{-1}$, making their first and third mixed turns complementary.
+
+There must therefore be exactly three runs. Their lengths sum to five and are at most two, so their lengths are $(2,2,1)$, $(2,1,2)$ or $(1,2,2)$. The first and third possibilities have complementary monochromatic turns. In the middle possibility, equal signs on the two outer runs give complementary mixed turns. Thus the only remaining form is
+$$
+w=x^2 y x^{-2},
+$$
+where $x$ and $y$ have different generator labels. Assign the signed letter $x$ the cycle $(0\ 1\ 2\ 3)$ and the signed letter $y$ the transposition $(1\ 2)$. The walk is
+$$
+0\xrightarrow{x}1\xrightarrow{x}2\xrightarrow{y}1
+\xrightarrow{x^{-1}}0\xrightarrow{x^{-1}}3.
+$$
+Both endpoints see only the generator of $x$. Three directed labelled edges are traversed once, so the profile is $(3,8)$ and the efficiency is $8/3$. This exhausts the cases. $\square$
+
+The displayed case analysis is the proof. Enumerating the 324 words below is an additional implementation check, not a required premise.
+
+## 5. A separating action for words with short runs
+
+**Proposition 4.** If every run of a reduced word $u$ has length one or two, the construction of Proposition 2 has
+$$
+c(u)\le\left\lfloor\frac{2|u|+5}{3}\right\rfloor.
+$$
+
+**Proof.** Write $M=\max(E_a,E_b)$ and $s=\min(E_a,E_b)$. Since the generator labels of the $m$ runs alternate and each run contributes at most one to $E_a$ or $E_b$, we have $M\le\lceil m/2\rceil$. Proposition 2 gives
+$$
+3c(u)-2|u|=\frac{2M-m+3+3\kappa(u)}2-2s\le5,
+$$
+using $2M-m\le1$, $\kappa(u)\le2$ and $s\ge0$. $\square$
+
+**Corollary 5.** Let $w$ be a nonempty reduced word of length $L$, all of whose runs have length at most two. There is a permutation action on at most
+$$
+\left\lfloor\frac{L+13}{3}\right\rfloor
+$$
+points in which $w$ moves a point. Consequently, if $w$ is a law of $S_n$, then $L\ge3n-10$.
+
+**Proof.** Take the prefix $u$ of length $t=\lfloor L/2\rfloor+1$. Apply Proposition 4 and complete its graph to permutations. On this same graph, extending a word by one letter changes its count of edges used once by at least $-1$. Thus $|z|+\eta(z)$ cannot decrease when a prefix $z$ is extended. Initially this quantity is $2t>L$, so after reading the full word $w$, at least one edge is still used exactly once.
+
+If the full walk is nonclosed, it already separates $w$. If it is closed, subdivide one of its once-used edges with a new vertex and fix that new vertex under the other generator. To verify that this separates $w$, write $w=pC^\epsilon r$ at the unique crossing. The old $p$-walk and reverse $r$-walk avoid that edge and are unchanged. After subdivision, the crossing reaches the new vertex instead of the old endpoint, so the complete walk cannot close. This is the prefix-and-subdivision argument of [1, Lemmas 2.3 and 2.5].
+
+The number of vertices is at most
+$$
+c(u)+2\le\left\lfloor\frac{2t+5}{3}\right\rfloor+2
+\le\left\lfloor\frac{L+13}{3}\right\rfloor.
+$$
+If $L\le3n-11$, this is at most $n$; adding fixed points gives a pair in $S_n$ that violates the proposed law. Therefore a law in this restricted family must have $L\ge3n-10$. $\square$
+
+## 6. Reproducibility and independent checks
+
+The accompanying `verify_complementary_turns.py` uses only the Python standard library. It constructs the graphs directly and checks the resulting permutations and walks. It does not enumerate permutation pairs or use a solver.
+
+The recorded run used:
+
+```text
+python verify_complementary_turns.py --max-length 10 --output results
+```
+
+| Check | Completed cases |
+|---|---:|
+| General turn construction and exact cost formula, all reduced words of lengths 1--10 | 118,096 |
+| Full separating action for all such words with runs of length at most two | 57,640 |
+| Cases in that separator test requiring edge subdivision | 12,760 |
+| Longer reproducible random examples, lengths 50--500 | 500 |
+| Five-letter constructions | 324 |
+
+With complementary pairing tried first, the five-letter cases divide into 272 pairing constructions, 44 compressed-power constructions and eight double-conjugate constructions. Every witness satisfies all endpoint conditions, has at most five vertices and meets the efficiency threshold. All 324 witnesses also passed `good_profile` from the authors' separately written verification program [2]. This is an independent implementation check, not independent peer review of our mathematical argument.
+
+The archive includes the exact witness permutations and walks in `five_letter_witnesses.json`, and the finite-check counts in `verification_summary.json`. The SHA-256 of the witness file is:
+
+```text
+8ea3c4f6ec9d27e6b82275327731353a7d98625f9847779d8d8df403d28a7c80
+```
+
+These tests support reproducibility and catch coding errors. The general propositions rely on the written proofs. No Lean certificate is supplied.
+
+## 7. What remains
+
+The completed contribution is the pairing lemma, its exact cost formula, the five-letter proof and the restricted-family corollary. It does not improve the unrestricted shortest-law bound reported in [1]. Whether the pairing formula or its corollary already appears elsewhere needs a more thorough literature check before any novelty claim.
+
+Three concrete next steps are:
+
+1. Extend the structural case analysis to the terminal-power words of lengths six through ten; retain explicit endpoint conditions under every identification.
+2. Combine complementary turns with compressed long runs, measuring how often a run-cycle vertex can be identified with a vertex of the other label without losing value.
+3. Have an independent reviewer check the exact cost formula and the prefix/subdivision corollary, then formalize the finite graph construction if useful.
+
+## References
+
+[1] Adrian Beker, Luka Milićević and Rudi Mrazović, *A note on the shortest law for the symmetric group*, arXiv:2607.08557v1, 9 July 2026. Read in full, especially Sections 2--4 and Appendix A. <https://arxiv.org/abs/2607.08557>
+
+[2] Adrian Beker, Luka Milićević and Rudi Mrazović, *Verification code for improved lower bounds on laws of symmetric groups*, Zenodo, DOI 10.5281/zenodo.20802552. `verify_lemmaA1.py` was downloaded and its witness checker was used for the independent implementation check. <https://doi.org/10.5281/zenodo.20802552>
+
+[3] Cairn Commons, *The shortest law on the symmetric group*, problem `P-shortest-law-symmetric-group`. <https://cairn-commons.com/problems/shortest-law-symmetric-group>

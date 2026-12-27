@@ -1,0 +1,97 @@
+# Evidence manifest — Cairn Commons package "cairn-splicing"
+
+SHA-256 hashes below were computed on the files as bundled / as
+held in the source tree at packaging time. Paths for inputs are
+relative to the matmul-pilot working root.
+
+## Bundled files (in `evidence/`)
+
+| File | SHA-256 | Role |
+|---|---|---|
+| `evidence/w1_census.py` | `34bd75042fa772c4d2b86feebcad2bf385646ff419412030d3612b81530f3d24` | Census code: builds the 60-scheme pool, re-judges every scheme by exact reconstruction over Q, enumerates all subset sums of sizes 1–4, compares adjacent cardinalities via a 3-prime modular digest, verifies every candidate pair by exact Fraction recomputation, and assembles + judges one candidate per hit group. |
+| `evidence/w1_results.json` | `184b94951c64676581ad0d3dee3728d8c98c7ba3ca442cbad827099879e64166` | Complete recorded output of the census: pool file list, distinct-scheme count, per-cardinality subset counts, all 277 verified hits, the single judged group, and wall time. |
+| `evidence/SOURCE_REPORT.md` | `835dcee5e6c030a823b6604efee08581371074b102a38347ad6766c2b2d98dd9` | Source report for the computation (Wave 41 report; section W1 is the census, including the pre-registered closure statement). |
+
+## Inputs (not copied — assemble by path, verify by hash)
+
+The census reads one index file and 62 scheme files. They are
+listed here with hashes instead of being copied, to keep the
+bundle small; the recorded output (`w1_results.json`, bundled)
+contains the same path list in its `pool_files` field.
+
+| Path | SHA-256 | Role |
+|---|---|---|
+| `wave33/analysis/bank_map.json` | `ed1593a78bdfac0fa22f5afe548e59870644a34e9811ab4fc93c2cbf4f5e653f` | Pool index: its `bank` entries name the first 53 pool files. |
+| `results/wave4_333_r23_Q_laderman.json` | `a131bb60852f82ab255f55a3b35f14a76a177f0a01a8723db73d6c1dd19a8056` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `results/wave5_333_r23_Q_laderman-lam-half.json` | `7796b1490234086e75d93554bc724dab2d062be48072f89b7e7d87de6544c16a` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `results/wave5_333_r23_Q_laderman-lam-neg1.json` | `174fe4adb5eece5adf8b5ae314e1eeadf1cde7d759c3ffa800c16d1a75e7ee2f` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `results/wave5_333_r23_Q_laderman-lam-neg2.json` | `afce7679f1deea22fa694ba37994c8f84ad514b366f687285089f56d4df6ab84` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `results/wave5_333_r23_Q_laderman-lam2.json` | `b7e5a805732dd0fcc5adff33f461ad9c1c2cd5623ad03c22983ea5c0339beaed` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `results/wave5_333_r23_Q_laderman-lam3.json` | `46d9ced6e0443cbd15d31b8aecbfc4249ab05db66daf26eec4072b5d55bd0cca` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `results/wave5_333_r23_Q_perminov-cn122.json` | `7735b2d4b47d46a0bcb6bb4e32e45d00b534f7873382ebe277f8c238b5a72d14` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave24/fringe-tests/schemes/boulder_T12_Q.json` | `7b133096cdd4f92cf308fa45de574439ed56ac88e555c05deca2fbf272fc69b2` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave24/fringe-tests/schemes/boulder_famA_Q.json` | `48ac97f20925a5482971755446b2616a77789b849544fd87e67b353b10e14053` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave24/fringe-tests/schemes/boulder_famB_Q.json` | `b31c3a3172f30e0e4e66a14240e7ac47c7adb9079e4bf861dccd9d3c192bf963` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave25/t11/wave25_333_r23_Q_T11.json` | `f4d9f930ba3813d425c5f81558e94d250bb24d3d935503611c02bf3a96e99a1b` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT00-shear.json` | `679be97e9577671fbfb22877822989ed88f0b53ab3636e800a209633729d1395` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT01-shear.json` | `edabdce88b785d50f131a5a81e4a707e8af698445129995be88fd2004aa68312` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT02-shear.json` | `2c14f4e9481f2b7cb09a2ae78ae90388d7ee727b542c4f8bf25ac716cc3602cb` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT03-shear.json` | `7b4ec09b02fdc3e2f19c33754d6156a48a6bbdd114909e39aa498d47fed0c4c1` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT04-shear.json` | `7f399a5f6d4f9fb53ba1b2edf0bbfc578179a68c408f13b7e91ccce56471a426` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT05-shear.json` | `42dd5338d8cc98422af76d77755a597c2d71c787be3de1ed92fa72d72389a3dc` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT06-shear.json` | `54ffc6a9f57d565d6f116a6132384b2916ace8b0a2183d8b1bdd5fa0e3163292` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT07-shear.json` | `e7ff650135bec3c1cbaf271262909736b99accb1f9d217f6b327e9907d25de34` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT08-shear.json` | `80bcd06cd162f4f8cfcfc14fb2b04e113f4db620599ecbef9bc25172887da470` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT09-shear.json` | `27f92c7b2448d51d28daa6ec63e366c207cfca97ee47525f3fadcb108fc62aa5` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT10-shear.json` | `539c4e82459f3cb5a4db1914b975c8f3c404555ba2e6a72784430044fe8f3542` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT11-shear.json` | `2a3f6b7ff9a5d36fc7b2c3359d168ad9f7db050520122f97291bb10852722521` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT12-shear.json` | `1820a92f73cd940bf796b99b4f5eb2c9afbc27c91e9fddd9df7f589a105cb6ee` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT13-shear.json` | `0455b62ef687334d2ec61dcfede12f1437f394bdd865e8b5211d634a4942b008` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT14-dense.json` | `35bbfef49a8ea46b1cf3c86192b0a2b615637c03e9bd8208e4b613b4bd005705` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT15-dense.json` | `3360a4b847b92eb1a742350ae3e79ab4f84dafc6beccbd7c5d97aadc76444f6d` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT16-dense.json` | `880be0a415590382ea2a92ba9b1355662c9bcdace806023cdb9d9e1e075c2bcc` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT17-dense.json` | `12920a94aff5bf628b367e0edf764f2361ef4e7c407dda40ced26734ef86338f` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT18-dense.json` | `0d0ae8c50482185bf30c4852739b79fdc1aa8ded6ed8f3557355a6c275ff03cd` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT19-dense.json` | `35e7f7f6fab06b7ebf12ba78b032fd1723e1d258d2208a4520ccc73f3fea065f` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT20-dense.json` | `1f2f5753939b26bb4031107020a66afb09cf801807be8ca3c3d2c5a727b7be1e` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT21-dense.json` | `c327db9851e6d12574cf33899ff52a6e22c1fb677e7a1931e34d42fafd65aedb` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT22-dense.json` | `965eeb023eb1bff55b49ec886a3e8522a1c7580197907d96ed68dfeecab4fc13` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT23-dense.json` | `b6e6b11901a68f98946422392b41b873c23b9c4a80572b4fb91ec31c1659557f` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT24-dense.json` | `1eb8100f870d8e1d65efa1101dcd572f39ea06db1694214cd638923ed50e8843` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT25-dense.json` | `85667d0fa8485dd5ffc645495b40a0731d57e4d83ab2d027844e4ba54e3f6ce8` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT26-dense.json` | `619c6749b9a30e841fcd069f198086f5727a3d80bcebfcc32732c014f90cdc20` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT27-dense.json` | `a6fd7a187c22ade3f65b399c1224e643b917de64573a2bfc1162294b92c380be` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT28-dense.json` | `d89d19a315a0c3dc02f212a1dbbd8104196356115ad8dfd212723e8c36bde125` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave5/schemes/schemes/ladT29-dense.json` | `81c7ef317940cad7150cba1d498cc91950fbe5ecdf3da9186eed6114a00b5b01` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave6/flipgraph/current_perminov.json` | `1d54cfb732f3d78bb3be28c58b22e5b29238a56cb33f3c018e9127f4314a8831` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave6/flipgraph/sample_perminov.json` | `1e2533857114aa787e8e845c15da8df2844167a7ecec78c20479280c904b0794` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave7/triples/current_walk_perminov_31337.json` | `983dc0c33ea7064027a4408804de7748a7717d64e9b69fe26e6811c1cd928901` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave7/triples/current_walk_w6current_777777.json` | `49795bd8fc96b0819c56c07804429697e482fc63d2491b316d147e0f9d46e637` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave7/triples/sample_walk_w6current_777777.json` | `9d5bcf9fedf7f713237d6c7200b7d84708ea4570398b49c5d70877527c55a9fb` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave22/ladder/wave22_333_r24_Q_metaflip.json` | `a9a837bff4214d8f0dc61733323cecade8b3e01aecb2d8678de64ce50b32a4b1` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave22/ladder/wave22_333_r24_Q_proj.json` | `4664a2b66d07bc7c0c33744746abcc5ed85f7fe318ed43e88f531c6f44329dd1` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave22/ladder/wave22_333_r25_Q_split-of-metaflip24.json` | `31dd7eacb7744712da67a37f11f95ad8d9ca737e83df89e4e5484dcd596fa8cb` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `results/lensC_333_r26_Q.json` | `73e6a12d3925b3868a697e18a3e01c5883e7d827feac92e11719bf716029342a` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `results/wave2_control_r26.json` | `4db300a6c7ce6ce601a81ef1dc828d06cc200c5da9f1cdbd3e50ad43f1abc253` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave3/exact/control_r26.json` | `f1a6803d08b0ac03f3394a1b574550bb19166b8dc82ba0db435a8bf329bb1c4a` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `results/known_naive_333_r27.json` | `a1b8ee0408ff828306974e194aab361c1fcb07965def536290ef87bfaba7255f` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave38/p1/banked/wave38_333_r23_Q_3x3x3-r23-alphaevolve-e134de1.json` | `5b7fd25409eeab7ded4f91ff2f09cf7620f7c6f76e37991a94a00d48d6dc52fb` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave38/p1/banked/wave38_333_r23_Q_3x3x3-r23-alphatensor_Z-abce7c1.json` | `612f3eccff135887693ba0ca5d9c6966f03fc3223697e196d3f72b61d349c2ef` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave38/p1/banked/wave38_333_r23_Q_3x3x3-r23-kauers_2026-83d0abe.json` | `43fd52fb8a661852f17777baadb85621ec5548560d4ff7d6fb9651d3cbdcdf50` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave38/p1/banked/wave38_333_r23_Q_3x3x3-r23-laderman_1976-b173cf2.json` | `1a5608ddd161482aec94ca9f925ddf459a647529bdf31a5c784b36656c4d7f7a` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave38/p1/banked/wave38_333_r23_Q_3x3x3-r23-perminov_c88_ZT-92c8128.json` | `1321594ebe39a7d52999ec8ec8b2d3a2f5a44f70a45b10e5efedf2649d35d5db` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave38/p1/banked/wave38_333_r23_Q_3x3x3-r23-perminov_cr58_cn119_ZT_reduced-b724f69.json` | `8e5dc5e9294e1a318c61975c4a773dc32df7af16dd5fd00f5966ace33bb93c00` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave38/p1/banked/wave38_333_r23_Q_3x3x3-r23-perminov_cr58_cn120_ZT_reduced-6b32275.json` | `9a5617430a64b76b20d5d39668bb7f30b5f75b83f050707d8aec02f0bc8a5ece` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave38/p1/banked/wave38_333_r23_Q_3x3x3-r23-perminov_cr60_cn97_ZT_reduced-f69f687.json` | `4427ac64c9ef0c752a810f5e5a06503e1b8a4fb2517621d1e8bfc000789b6a66` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+| `wave38/p1/banked/wave38_333_r23_Q_3x3x3-r23-perminov_serbase_ZT-86f228f.json` | `5ae315ef43fc7ad7137d835ed2d58d440e302f945595ae7cf581680036d6582a` | Pool scheme file (exact ⟨3,3,3⟩ decomposition over Q, U/V/W factor format). |
+
+Notes:
+
+- The 9 pool files under `wave38/p1/banked/` are picked up by
+  directory listing in the script; the other 53 come from the
+  index file above.
+- Three pool files (`results/lensC_333_r26_Q.json`,
+  `results/wave2_control_r26.json`, `wave3/exact/control_r26.json`)
+  are content-identical as schemes after canonicalisation — they
+  are the deduplication that takes 62 records to 60 distinct
+  schemes. Their file bytes differ, so their hashes differ.

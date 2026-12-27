@@ -1,0 +1,94 @@
+# RERUN — how an independent checker reproduces the SIEVE-β^FF(P₂, 13) decision
+
+All commands run in this `evidence/` directory. Step 1
+(implementation A) needs Python 3, standard library only.
+Step 2 (implementation B) additionally needs sympy
+(developed and re-run here with sympy 1.12 over GF(3)).
+Expected wall time: seconds for the verify-only checks;
+implementation A's full enumeration (degrees 1–8) also
+runs in seconds.
+
+## Artefacts and integrity
+
+All files are byte-identical copies of the originating
+programme's records; source paths are relative to the
+programme's pilot root. Verify with `sha256sum *` and
+compare with this table (hashes matched against the
+sources at preparation; the same table is filed as
+`../MANIFEST.md`).
+
+| File | Bytes | SHA-256 | Source |
+|---|---|---|---|
+| `cycle64_wild64_ff_FINDINGS.md` | 12,867 | `8f809b28b5385d2a3d9eb9f89ed5b4367abe09e09d8987f7613766911be2215f` | `cycle64/wild64_ff/FINDINGS.md` |
+| `decide_ff_a.py` (implementation A: direct enumeration, tuple arithmetic) | 7,235 | `35a98d26f7de0acac8331637accfeac722fd7e23a21a522dcd1eacdc546cbc5f` | `cycle64/wild64_ff/decide_ff_a.py` |
+| `decide_ff_b.py` (implementation B: sympy GF(3), CRT construction) | 5,563 | `911be0cdda8af9fd5ff9384e0ccc3d00b5263b64c058ea01de1717fae6cd19f4` | `cycle64/wild64_ff/decide_ff_b.py` |
+| `wild64_ff_scan.txt` (the Rule 2 hidden-assumption scan, filed before any number was quoted) | 7,522 | `ae9978014f7e2edb62addabec78898e0d0e61fd68dd00fa0f69ce4ded98f2e87` | `cycle64/wild64_ff/wild64_ff_scan.txt` |
+| `theory_LINE_B.md` (the definition source: shift analogue, admissible f, K_P, logs/strata, the (β-analogue) statement and (B-FF)) | 42,258 | `a424ed6da594549fc24b4bd35f2158e327accfa404b88f9c512e696db802ae1c` | `theory/LINE_B.md` |
+
+## Step 1 — the witness, verified by implementation A
+
+    python3 decide_ff_a.py 1,0,0,2,1,0,0,0,1
+
+The argument is the witness f = t⁸ + t⁴ + 2t³ + 1 as a
+low-to-high coefficient tuple. Expected (exit code 0):
+every clause check `True`, the line
+`K_P = (2, 1, 2, 0, 1, 0, 0, 0, 1)  distinct_factors = [(2, 1, 2, 0, 1, 0, 0, 0, 1)]  logs = [13]  m = 13`,
+and the final line `WITNESS_VALID = True`.
+
+## Step 2 — the witness, verified by implementation B
+
+    python3 decide_ff_b.py 1,0,0,2,1,0,0,0,1
+
+Implementation B is an independent code path (sympy
+polynomials over GF(3); its discovery route is the CRT
+construction described in `../CLAIM.md`, but verify-only
+mode checks the given f against the full filed definition
+from scratch, including a sympy factorisation of K_P(f)).
+Expected (exit code 0): every clause check `True`,
+`logs = [13]  m = 13`, and the final line
+`WITNESS_VALID = True`. Note: B prints the K_P
+coefficients with −1 entries where A prints 2 — a display
+representation only; the polynomials are identical
+coefficient-wise mod 3.
+
+## Step 3 — the full enumeration (implementation A)
+
+    python3 decide_ff_a.py
+
+Expected: degrees ≤ 7 give exactly 3 admissible f, all
+with m = 1 — reproducing the filed `theory/LINE_B.md`
+§3.2 sample at P₂ exactly (the control); degree 8 gives
+8 admissible f, 7 with m = 1 and exactly one — the
+witness above — with m = 13; the run then prints the
+bound-free witness verification of Step 1. Implementation
+B's no-argument run reaches the same witness by its CRT
+route (first hit at degree 8, first candidate tried).
+
+## What a successful re-run establishes — and what it does not
+
+Steps 1–2 establish that the exhibited witness satisfies
+every clause of the filed instance from the definitions,
+by two independent implementations. Step 3 establishes
+that the filed deg ≤ 7 sample is reproduced exactly and
+that the witness is the unique m = 13 admissible f at
+degree ≤ 8. Together they decide the single instance
+(P₂, 13): SIEVE-β^FF(P₂, 13) is TRUE, CHECKED grade.
+They do not establish anything about SIEVE-β^FF(P, d) for
+any other (P, d) — the general statement for d > 1
+remains open — nor about the integer SIEVE-β(p, d),
+(SIEVE-T), Hypothesis T, or the Erdős–Straus conjecture
+itself; see the scope section of `../CLAIM.md`. An empty
+search would have decided nothing: the filed statement
+is an unbounded existential, and both scripts are
+written to print UNDECIDED, never false, in that case.
+
+## Preparation check (performed on the bundle copies)
+
+Both verify-only runs were executed from the copied
+files in this directory during package preparation
+(2026-11-30). Implementation A printed every clause
+`True`, logs = [13], m = 13, `WITNESS_VALID = True`;
+implementation B printed the same verdict via sympy
+GF(3). All five evidence files' SHA-256 hashes were
+matched against their sources at preparation (table
+above). A checker's run should produce the same.

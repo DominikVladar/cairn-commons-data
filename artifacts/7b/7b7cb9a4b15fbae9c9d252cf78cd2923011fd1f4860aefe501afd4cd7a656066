@@ -1,0 +1,26 @@
+Cairn Commons C-10 | Exact upper-bound replay
+
+Witness: heights_u70.txt (131072 integers)
+SHA-256: a574c280f8839503c90076507a27f4c819455fb2512fae6a43b6a17f6a784b8e
+
+Version-pinned checker
+https://github.com/d3lefts/d3lefts/blob/d6ea1abc16e7db85701f0d27e94a27c6d965c077/scripts/verify_erdos_independent.py
+
+Version-pinned referee packet
+https://github.com/d3lefts/d3lefts/blob/d6ea1abc16e7db85701f0d27e94a27c6d965c077/research/nightfall/projects/erdos/EXTERNAL_REFEREE_PACKET_20261029.md
+
+Tagged public release
+https://github.com/d3lefts/d3lefts/releases/tag/nightfall-research-2026-10-28
+
+Direct curated ZIP download
+https://github.com/d3lefts/d3lefts/releases/download/nightfall-research-2026-10-28/NIGHTFALL_Curated_Math_Evidence_CANDIDATE_v2_20261029.zip
+ZIP SHA-256: f01702cd554a727711dfdff2908cc21b28b715689885ae8eadf562bdef878d23
+ZIP member: programs/erdos-overlap/frozen-witness/heights_u70.txt
+
+From a checkout of d3lefts/d3lefts at d6ea1abc16e7db85701f0d27e94a27c6d965c077:
+python3 scripts/verify_erdos_independent.py --self-test
+python3 scripts/verify_erdos_independent.py /path/to/heights_u70.txt
+
+Expected result: PASS. All 262143 signed shifts checked. Unique maximizing lag: -17280.
+Exact maximum: 34788888032212764146872525963225147703298526879/91343852333181432387730302044767688728495783936
+Scope: the explicit upper-bound witness. The external lower bound and seven-scale assertions require separate verification.

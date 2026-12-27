@@ -1,0 +1,100 @@
+function replay(){
+  const rank=(p,start,length)=>{
+    let result=0;
+    for(let i=0;i<length;i++){
+      let smaller=0;
+      for(let j=i+1;j<length;j++)smaller+=p[start+j]<p[start+i];
+      result=result*(length-i)+smaller;
+    }
+    return result;
+  };
+  const bitIndex=bit=>31-Math.clz32(bit);
+  function pairs(adjacency,left){
+    if(!left)return true;
+    const first=left&-left;
+    left^=first;
+    for(let options=adjacency[bitIndex(first)]&left;options;options&=options-1){
+      if(pairs(adjacency,left^(options&-options)))return true;
+    }
+    return false;
+  }
+  const graph=Array.from({length:362880},()=>[]);
+  const a=new Int32Array(10),b=new Int32Array(10),p=new Int32Array(10);
+  let edges=0;
+  function addPatterns(filled,unused){
+    if(unused){
+      for(let bits=unused;bits;bits&=bits-1){
+        const next=bits&-bits;
+        p[filled]=bitIndex(next);
+        addPatterns(filled+1,unused^next);
+      }
+      return;
+    }
+    a.fill(0);b.fill(0);
+    for(let i=0;i<10;i++)for(let j=i+1;j<10;j++){
+      const g=p[i]<p[j]?a:b;
+      g[i]|=1<<j;g[j]|=1<<i;
+    }
+    if(pairs(a,1023)||pairs(b,1023))return;
+    const less=new Int32Array(10);
+    for(let i=0;i<10;i++)for(let j=0;j<10;j++)if(p[i]<p[j])less[i]|=1<<j;
+    graph[rank(p,0,9)].push({to:rank(p,1,9),less});
+    edges++;
+  }
+  addPatterns(0,1023);
+  const heights=new Int8Array(graph.length).fill(-1);
+  function height(v){
+    if(heights[v]===-2)throw Error("cycle");
+    if(heights[v]>=0)return heights[v];
+    heights[v]=-2;
+    let best=0;
+    for(const {to} of graph[v])best=Math.max(best,1+height(to));
+    return heights[v]=best;
+  }
+  let longest=0;
+  for(let i=0;i<graph.length;i++)longest=Math.max(longest,height(i));
+  // Every maximal-length word determines one walk via its successive order types.
+  const maxima=[];
+  function trace(v,path) {
+    if (!heights[v]) { if(path.length===longest) maxima.push(path); return; }
+    for (const edge of graph[v]) if (heights[edge.to]+1===heights[v]) trace(edge.to,[...path,edge]);
+  }
+  for(let v=0;v<graph.length;v++)if(heights[v]===longest)trace(v,[]);
+  const N=longest+9;
+  const byCount={};
+  let total=0n, one;
+  const all=(1n<<BigInt(N))-1n;
+  for(const path of maxima){
+    const pred=Array(N).fill(0n), mask=i=>1n<<BigInt(i);
+    for(let s=0;s<path.length;s++)for(let a=0;a<10;a++)for(let b=0;b<10;b++)
+      if(path[s].less[a]&(1<<b))pred[s+b]|=mask(s+a);
+    // Count all global rank assignments by choosing successive minima in this poset.
+    const mem=new Map([[all,1n]]);
+    function count(used){
+      if(mem.has(used))return mem.get(used);
+      let out=0n;
+      for(let u=0;u<N;u++)if(!(used&mask(u))&&(pred[u]&used)===pred[u])out+=count(used|mask(u));
+      mem.set(used,out); return out;
+    }
+    const n=count(0n); if(!n)throw Error('empty path');
+    byCount[n]=(byCount[n]||0)+1;total+=n;
+    if(!one){
+      let used=0n;one=Array(N);
+      for(let value=1;value<=N;value++)for(let u=0;u<N;u++)
+        if(!(used&mask(u))&&(pred[u]&used)===pred[u]){one[u]=value;used|=mask(u);break;}
+      let windows=0;
+      for(let s=0;s+10<=N;s++){
+        const ab=[new Int32Array(10),new Int32Array(10)];
+        for(let i=0;i<10;i++)for(let j=i+1;j<10;j++){
+          const g=ab[+(one[s+i]>one[s+j])];g[i]|=1<<j;g[j]|=1<<i;
+        }
+        if(ab.some(g=>pairs(g,1023)))throw Error('bad witness');
+        windows++;
+      }
+      if(windows!==longest)throw Error('bad check count');
+    }
+  }
+  if(edges!==132764||longest!==34||maxima.length!==18||total!==10637569800n||byCount[590976100]!==18)throw Error('unexpected enumeration');
+  return {vertices:graph.length,edges,longest,avoiders:total.toString(),localPatternWalks:maxima.length,byCount,example43:one};
+}
+console.log(JSON.stringify(replay(),null,2));

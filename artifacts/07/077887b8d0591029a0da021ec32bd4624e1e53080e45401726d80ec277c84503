@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "3be392d02770c984bb8dd95c4c9e5f949a19e3dc",
+  "submissionSha256": "52aa8d852a938c71af8c318b14d6c0d5833fdf399b425308c44d12b54dd55497",
+  "theorem": "ResearchErdos643.cairn_equality_classification_partial",
+  "sourceDeclarations": [
+    {
+      "name": "ResearchErdos643.classify_extremal_triple_families_of_pair_codegree_le_six",
+      "id": "85e0418c8face7a69eda4c8c599679268bc662b929b1efb5237260f6a3edc8eb",
+      "receipt": "lean-5f35952cc2e2a6c51b9c6683"
+    },
+    {
+      "name": "ResearchErdos643.classify_extremal_triple_families_of_order_le_eleven",
+      "id": "77aa9758cadf90a929d847228a67d57d26b20e558f13e8e5a5fad010962e4aeb",
+      "receipt": "lean-64c96da1b013e106efdafedd"
+    }
+  ]
+}

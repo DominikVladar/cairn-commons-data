@@ -1,0 +1,86 @@
+# RERUN — how an independent checker reproduces the (OGF-PM1) census corroboration
+
+The claim itself is the paper proof in `OGF_PM1_PROOF.md`;
+this document covers only the corroborating census
+(`ogf_census.py`), which exercises the theorem's realised
+content over the full population. Python 3, standard
+library only; exact integer/Fraction arithmetic
+throughout. Expected wall time: seconds (about 15 s on
+the preparing machine).
+
+## Artefacts and integrity
+
+All files are byte-identical copies of the originating
+programme's records; source paths are relative to the
+programme's pilot root (the bundle2 copies are themselves
+byte-identical to the pilot sources listed in
+`publication/bundle2/MANIFEST.md`). Verify with
+`sha256sum *` and compare with this table (hashes matched
+against the sources at preparation; the same table is
+filed as `../MANIFEST.md`).
+
+| File | Bytes | SHA-256 | Source |
+|---|---|---|---|
+| `OGF_PM1_PROOF.md` (the proof: (OGF-PM1) in full, Rule 2 scan in §5, status in §6) | 9,478 | `2e296e6ac81e134f5ba44fa599f01ff4e5622ee4440c12af6c04fb33f355dc21` | `publication/bundle2/proofs/OGF_PM1_PROOF.md` (= `cycle1026/theory/OGF_PM1_PROOF.md`) |
+| `ogf_census.py` (the deciding census, registered in advance in the Cycle 1026 record) | 9,065 | `54e861e13112540208a45177b0ddc333aa0c4c5045f9979c06e0f5c24fe8a3ae` | `publication/bundle2/data/ogf_census.py` (= `cycle1026/ogf/ogf_census.py`) |
+| `ogf_results.json` (the filed census output) | 16,664 | `eeb5c5d392f5e3eeed4acb0ec830a7c5dffc164938acd2ad0a0a4656dcab4f10` | `publication/bundle2/data/ogf_results.json` (= `cycle1026/ogf/ogf_results.json`) |
+| `b5_data_reached.csv` (the population table: all 14,375 primes n ≡ 1 (mod 24), n ≤ 1,521,937, with their filed pattern data) | 747,538 | `a3419ca195e9cef25f1cf084dcd0941f39890f49c777a0d1e854670672306811` | `wild6/data/b5_data_reached.csv` |
+| `bundle2_README.md` (the published bundle2 package README: Statement C in context, with its attribution and fences) | 20,512 | `26fc5dc3e785d3cfaf49fa06a88ff01542305a0250a7e83ccb8732db3ee7e0e0` | `publication/bundle2/README.md` |
+| `NOVELTY_AUDIT_2.md` (novelty audit #2 in full: verdicts, evidence trails, limits, wording fences) | 20,796 | `a5e5424681ace80a97e56640d9f9614dfc54342880fe91e6f9b9c44d9f7d515a` | `publication/bundle2/audit/NOVELTY_AUDIT_2.md` (= `audit_bundle2/NOVELTY_AUDIT_2.md`) |
+
+## The re-run
+
+The script resolves its input relative to its own
+location: it reads the population table at
+`<script_dir>/../../wild6/data/b5_data_reached.csv` and
+writes its output to `<script_dir>/ogf_results.json`.
+Stage the two bundled files in that layout (run from
+this `evidence/` directory):
+
+    mkdir -p /tmp/ogf_check/run/pkg /tmp/ogf_check/wild6/data
+    cp ogf_census.py /tmp/ogf_check/run/pkg/
+    cp b5_data_reached.csv /tmp/ogf_check/wild6/data/
+    python3 /tmp/ogf_check/run/pkg/ogf_census.py
+
+Expected (exit code 0): a per-shift summary on stdout
+ending with the line
+
+    population 14375 exceptional 3054 C3 failures 0 l|K alarms 0
+
+and a written `/tmp/ogf_check/run/pkg/ogf_results.json`.
+The headline entries: shift 19 has `member_count` 201,
+every member ratio `"1/2"`, and `overlap_exceptional`
+empty; shifts 11, 23, and 31 have `member_count` 0;
+`path_disagreements` and `recon_failures` are 0 at every
+shift. Compare the written file with the filed output:
+
+    python3 -c "import json; a=json.load(open('/tmp/ogf_check/run/pkg/ogf_results.json')); b=json.load(open('ogf_results.json')); print(a == b)"
+
+Expected: `True`.
+
+## What a successful re-run establishes — and what it does not
+
+The re-run establishes that the filed census output is
+reproduced exactly from the bundled script and population
+table: over the whole population, the ±1 factor class at
+ℓ = 19 has exactly the 201 members the theorem's
+corollary predicts, each at ratio exactly 1/2, none of
+them exceptional; the class is empty at ℓ = 11 in range
+and at ℓ = 23, 31 (structurally: ℓ ≡ 7 (mod 8) forces
+2 | K_ℓ, and 2 ≢ ±1 (mod ℓ)); and the two independent
+computation paths agree everywhere. It does not by itself
+prove (OGF-PM1) — the proof is `OGF_PM1_PROOF.md` — and
+it establishes nothing about any prime outside the
+population, about (N7+-REMAIN), or about the Erdős–Straus
+conjecture; see the scope section of `../CLAIM.md`.
+
+## Preparation check (performed on the bundle copies)
+
+During package preparation (2026-12-01) the census was
+re-run from copies of the bundled files in exactly the
+layout above: exit code 0, the expected final line, and
+the written JSON identical to the filed
+`ogf_results.json` (parsed-equality check `True`). All
+six evidence files' SHA-256 hashes were matched against
+their sources at preparation (table above). A checker's
+run should produce the same.

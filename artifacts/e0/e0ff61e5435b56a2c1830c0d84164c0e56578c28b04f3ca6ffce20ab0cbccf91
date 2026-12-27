@@ -1,0 +1,728 @@
+status: PROVEN
+provenance: cycle 66, gateb, script cycle66/gateb/t_odd_scoping.py (the sanity gate / second path for the load-bearing steps only; its tallies are COMPUTED and fenced in §6 — every verdict below is a statement-level proof in-file over the filed equations)
+recompute: cd ~/workspace/erdos-straus-pilot && python3 cycle66/gateb/rule2_scan.py cycle66/gateb/t_odd_scoping.py cycle66/gateb/t_odd_scoping_scan_raw.txt && python3 cycle66/gateb/t_odd_scoping.py
+
+# Cycle 66 — Gate B: the (T-odd) SCOPING — Type I route does not close as posed; Type II route DECIDES its shape
+
+**Exact outcome labels, per shape.**
+
+- **Type I shape: SCOPING VERDICT — the Vieta-jumping /
+  descent route on the §5.1 symmetric system does NOT
+  close as posed (PROVEN at statement level, §3).** The
+  precise failing step is identified three ways: no filed
+  equation is quadratic with a nonzero linear term in any
+  variable (the only pure quadratics have the sign-flip
+  root −u resp. −s, same measure, negative); the system's
+  swap involution σ (f ↔ e₀, w ↔ m) does **not** preserve
+  the system at any n > 1 — it preserves it iff n = 1, by
+  exact differences (n−1)(f−1), (n−1)(e₀−1), (n−1)u; and
+  what σ actually produces is a genuine Type I tuple at
+  the strictly **larger**, generally non-square value
+  n′ = e₀(n−1)+1 — an ascent leaving the square class,
+  not a descent. The surviving missing input is named
+  exactly in §3.5: **(MI-Todd-I)**. (T-odd)'s Type I half
+  is NOT decided.
+- **Type II shape: DECIDED — there is no Type II tuple
+  at any odd square (PROVEN at statement level, §5).**
+  This exceeds the scoping brief, and is labelled
+  exactly: the second independent residue condition the
+  brief asked for was found — not at §5.2's modulus
+  p | e, where §4 proves every further reading is
+  **dependent** (the filed system's mod-p solution set is
+  nonempty, and the higher-valuation readings are either
+  §5.2 itself or identities in unfiled unit parts) — but
+  at the denominator moduli (primes dividing uv), the
+  candidate source Cycle 43 §5.3 named. There a Jacobi
+  reciprocity evaluation (§5.3) conflicts with the
+  equation-forced symbol at every tuple except a
+  residual class B (mixed parity, v₂(uv) odd,
+  e ≡ 3 (mod 8), gcd(e, uv) = 1, reached after the
+  both-even halving and a branch-A descent that removes
+  primes dividing both e and u), and a 2-adic valuation
+  reading (§5.4) kills class B outright: at an odd
+  square n′ ≡ 1 (mod 8) with e′ ≡ 3 (mod 8),
+  v₂(n′+e′) = 2, while v₂(4u′v′t′) = 2 + v₂(u′v′) +
+  v₂(t′) with v₂(u′v′) odd ≥ 1. Assembly in §5.5.
+  **Consequence, stated at its exact scope:** the
+  (T-odd) terminal configuration of Cycle 43 Lemma B
+  never occurs, so Lemma B's reduction of Type II at
+  even squares now has **no terminal case left**
+  ((T-both-odd) was decided in Cycle 64; (T-odd) is
+  decided here, Type II shape). The Gate B uniform
+  statement is still NOT decided: its Type I half at
+  odd squares (§3) and the t = D remainders
+  (O-remaining) / (O-multi-remaining) stand untouched.
+  No per-rep status changes: the 38 reps were decided
+  in Cycle 42, every statement here is about the Gate B
+  witness machine only, and every one of the 38 has
+  ordinary Erdős–Straus solutions.
+
+## 1. Boundary, definitions, and the specified-in-advance discipline
+
+**What (T-odd) is.** Cycle 43 §3, Lemma B iteration at an
+even square: the halving descent terminates in exactly
+one of "(T-odd) j = v₂(s) (all factors of 2 divided
+out): N = r² with r odd — an odd-square Type II tuple",
+or (T-both-odd). Cycle 43 §5 then files the odd-square
+anatomy for **both shapes** (Type I §5.1, Type II §5.2),
+and the Cycle 66 target text (CHECKPOINT.md) scopes
+this line as "the (T-odd) scoping (the odd-square case,
+both shapes, against Cycle 43 §5's filed missing
+input: a second independent residue/valuation condition
+at the same moduli, or Vieta jumping on the §5.1
+symmetric system)". This filing follows that scope:
+(T-odd) = the odd-square case, per shape.
+
+**Boundary with decided ground (read at source).**
+(T-both-odd) is DECIDED (Cycle 64, cycle64/gateb/
+FINDINGS.md §§3–5, PROVEN, coordinator-signed): "There
+is no relaxed solution (U, V, E, T, N) satisfying
+(H1)–(H5). Hence the (T-both-odd) disjunct of Cycle 43
+Lemma B's iteration never occurs: every Type II
+closed-form tuple at an even square descends, after
+finitely many both-even halvings, to (T-odd) — an
+odd-square Type II tuple." Nothing below re-opens,
+re-uses, or re-proves that closure; §5 decides the
+remaining disjunct it names. The t = D remainders are
+not a target and are not spoken to.
+
+**Definitions as used (Cycle 43 §1, verbatim).**
+Type II ⇔ ∃ u, v, e: e | u+v and 4uv | n+e, with
+t = (n+e)/(4uv) ∈ ℕ. Type I ⇔ ∃ u, d, f:
+f | 4u²d+1 and 4ud | n+f. Throughout, n = s², s odd,
+so n ≡ 1 (mod 4) and indeed n ≡ 1 (mod 8).
+
+**Specified-in-advance discipline.** Cycle 65 §3.1's
+(S1)–(S4) — a claim has content only once its variable,
+class/ring, coefficient provenance, and evaluation data
+are fixed in advance — is this pilot's standard for
+"specified in advance", and is applied here in adapted
+form. A **Vieta route** on §5.1 must specify in advance:
+(V1) the jumping variable; (V2) a quadratic equation in
+that variable whose other coefficients are determined
+by the remaining filed data; (V3) why the other root is
+an integer and positive; (V4) the descended object (a
+Type I tuple at a smaller square, or at the same square
+with a strictly smaller named measure), its termination
+measure, and its base case. A **second residue/
+valuation condition** must specify in advance: (R1) the
+modulus; (R2) derivation from the filed equations only;
+(R3) independence — it must cut the solution set of the
+first condition, not be a consequence of the same
+single equation read at the same modulus; (R4) the
+conflict it produces. §§3–5 judge the two routes
+against exactly these tests.
+
+## 2. Type I: the §5.1 system as filed
+
+Suppose (u, d, f) satisfies the Type I conditions at
+n = s², s odd. Cycle 43 §5.1 derives, with
+w = (n+f)/(4ud) ∈ ℕ, e₀ = (4u²d+1)/f ∈ ℕ,
+m = (w+nu)/f ∈ ℕ:
+
+  (A)  f·e₀ = 4u²d + 1
+  (B)  n + f = 4ud·w
+  (C)  n·e₀ + 1 = 4ud·m
+  (D)  e₀·w = m + u
+  (E)  f·m = w + n·u
+
+with f ≡ e₀ ≡ 3 (mod 4) (so f, e₀ ≥ 3), gcd(s, u) =
+gcd(s, d) = 1, and −e₀ a quadratic residue mod u and
+mod d (§5.1 (6)). The system has genuine non-square
+solutions (n = 801: (u, d, f) = (2, 101, 7); n = 9121:
+(6, 78, 239) — both used in §6 DUAL), so no argument
+using only (A)–(E) plus positivity can close it
+without using squareness somewhere; a Vieta route
+would have to use it through (V4)'s "smaller square".
+
+## 3. Type I attempt: Vieta jumping / descent — does not close as posed (PROVEN, statement level)
+
+### 3.1 The degree table: no jumping quadratic exists in the filed system
+
+Degrees of each variable in each of (A)–(E), read off
+the displays:
+
+  variable | equations and degree in that variable
+  f        | (A) degree 1 (product f·e₀), (B) 1, (E) 1
+  e₀       | (A) 1, (C) 1, (D) 1
+  w        | (B) 1, (D) 1, (E) 1
+  m        | (C) 1, (D) 1, (E) 1
+  d        | (A) 1, (B) 1, (C) 1
+  u        | (A) degree 2, as the pure square 4d·u²
+           |   with NO linear term; (B), (C), (D) 1
+  s        | via n = s²: (B), (C), (E) are degree 1
+           |   in n, hence pure square in s, NO linear
+           |   term
+
+A Vieta step (V2) needs a quadratic in the jumping
+variable with a nonzero linear term: the other root is
+recovered as (−b/a) − (root) or (c/a)/(root), and both
+formulas need the linear coefficient or a genuine
+two-root structure. The filed system has **none**, for
+any variable. The two pure quadratics give only the
+sign-flip roots: (A) as a quadratic in u has roots
+u and −u; the system as a quadratic in s has roots s
+and −s. The "other root" is negative and has the same
+absolute value: (V3) fails (not a positive tuple) and
+(V4) fails (no measure decreases). Manufactured
+quadratics do not repair this: substituting a linear
+filed equation into (A) — the only degree-2 content —
+e.g. u = e₀w − m from (D) into (A), giving
+4d(e₀w − m)² = f·e₀ − 1 as a quadratic in w, has roots
+w and w′ with e₀w′ − m = −u, i.e.
+w′ = (2m − e₀w)/e₀; its integrality is equivalent to
+e₀ | 2m, which is not a filed condition (at the
+genuine witness n = 801: w′ = (458 − 231)/231 ∉ ℤ),
+and even when integral it encodes −u at the **same**
+n — the sign flip in disguise, not a descended tuple.
+The bilinear equations (A), (D), (E) are hyperbolas in
+two distinct variables: fixing either variable makes
+them linear in the other (unique root, no pair), and
+fixing neither is not a Vieta pair in one variable.
+
+### 3.2 The swap involution: the exact failing step
+
+The natural candidate pair is (f, e₀) / (w, m), with
+product f·e₀ = 4u²d+1 filed in (A) — the pairing
+Cycle 43 §5.3 suggested ("treating ne₀+1 = 4udm and
+fe₀ = 4u²d+1 as a Vieta pair in (f, e₀) / (w, m)").
+Let σ be the swap f ↔ e₀, w ↔ m, with u, d, n fixed.
+(A) is σ-invariant. The other four equations are not:
+σ sends (B) to "n + e₀ = 4ud·m", while the filed (C)
+says n·e₀ + 1 = 4ud·m, and the two right-hand demands
+differ by exactly
+
+  (n·e₀ + 1) − (n + e₀) = (n−1)(e₀−1) > 0
+  (n ≥ 9, e₀ ≥ 3);
+
+σ sends (C) to "n·f + 1 = 4ud·w" against filed (B),
+differing by (n·f + 1) − (n + f) = (n−1)(f−1) > 0;
+σ sends (D) to "f·m = w + u" against filed (E)
+f·m = w + n·u, differing by (n−1)u > 0; and σ sends
+(E) to "e₀·w = m + n·u" against filed (D), differing
+by (n−1)u > 0. Hence **σ preserves the system if and
+only if n = 1**. The self-duality of §5.1 is exact
+only at the trivial square n = 1: the (B)/(C) pair and
+the (D)/(E) pair are dual to each other only after
+replacing n by 1 in one member of each pair. That
+replacement is the precise step at which the descent
+fails to close as posed — the would-be involution is
+not an involution of the system at any n > 1, so
+there is no second solution of the same system to
+jump to, at any measure.
+
+### 3.3 What σ actually produces: an ascent, out of the square class
+
+The dual data is not useless — it is a genuine tuple
+somewhere else, in the wrong direction. Put
+n′ := 4ud·m − e₀ = n·e₀ + 1 − e₀ = **e₀(n−1) + 1**
+(using (C)). Then (u, d, e₀) is a closed-form Type I
+tuple at n′: e₀ | 4u²d+1 by (A) (the quotient is f),
+and 4ud | n′ + e₀ by construction (the quotient is
+m). But n′ − n = (e₀−1)(n−1) > 0 for e₀ ≥ 3, n > 1:
+the dual tuple lives at a strictly **larger** value,
+and n′ is not a square in either genuine instance
+(§6 DUAL: n = 801, e₀ = 231, n′ = 184,801, not a
+square; n = 9121, e₀ = 47, n′ = 428,641, not a
+square). Iterating σ therefore strictly increases n
+and leaves the square class immediately: no
+termination measure decreases, no base case is
+reached, and the descended-object requirement (V4)
+fails on both conjuncts (not smaller, not a square).
+
+### 3.4 Termination / base case, stated for completeness
+
+A descent on this system would have to terminate at a
+minimal square, with the base case excluded directly.
+§§3.1–3.3 show the filed system supplies no strictly
+decreasing step at all: the only root-transformations
+available are the sign flips (measure unchanged,
+negative root) and σ (measure n strictly increased,
+square class left). There is therefore no descent
+whose base case could even be posed.
+
+### 3.5 Type I verdict and the surviving missing input
+
+**Verdict (Type I): the Vieta-jumping / descent route
+on the §5.1 system, as posed, provably does not
+close.** This is a statement about the route as posed
+on the filed equations (A)–(E), proved in §§3.1–3.3;
+it does not assert that no Vieta-style argument on
+some enlarged system could exist — such an argument
+would need the missing input below, which is exactly
+what "as posed" excludes.
+
+**Surviving missing input (Type I), named exactly —
+(MI-Todd-I):** an additional relation on (u, d, f) at
+n = s², independent of (A)–(E), of one of the two
+following forms: (i) a relation that is quadratic in
+some one variable with a **nonzero linear coefficient
+determined by the remaining filed data**, whose other
+root is a positive integer giving a Type I tuple at a
+square strictly smaller than s² (with the base case
+named); or (ii) a filed-data determination of a sum
+such as f + e₀ or w + m, making (f, e₀) resp. (w, m)
+a genuine Vieta pair (product filed in (A) resp.
+derivable) whose swap preserves the full system at a
+smaller square — repairing the (n−1)(f−1) /
+(n−1)(e₀−1) / (n−1)u gaps of §3.2. Cycle 43 §5.1's
+candidate source for an independent condition — the
+S7 route / the second denominator dw·m, which
+(A)–(E) do not constrain beyond positivity — remains
+a named possible source of such a relation; it is
+not attempted in this line.
+
+## 4. Type II at §5.2's own modulus: every further reading is dependent (PROVEN, statement level)
+
+Filed §5.2 condition: at n = s², s odd, e ≡ 3 (mod 4),
+choose a prime p | e with p ≡ 3 (mod 4) and v_p(e)
+odd. In the branch p ∤ u (hence p ∤ v, since
+p | e | u+v): if also p ∤ t, reducing
+s² + e = 4uvt (mod p) gives s² ≡ −4u²t (mod p), i.e.
+**t is a quadratic non-residue mod p**. The brief's
+first reading of "second condition at the same
+moduli" is: another independent condition at this
+same p. There is none in the filed system:
+
+**(a) Mod p, the solution set is nonempty.** Mod p the
+filed equations reduce to e ≡ 0, v ≡ −u, and the
+single equation s² ≡ −4u²t (mod p). For every
+p ≡ 3 (mod 4) this has solutions with p ∤ u: take
+u ≡ 1, v ≡ −1, t any non-residue mod p, and s with
+s² ≡ −4t (mod p) — such s exists because −t is a
+residue ((−1/p) = −1 and (t/p) = −1) and 4 is a
+square. Any condition at modulus p that is a
+consequence of the filed equations holds on this
+nonempty set, so no such condition can exclude the
+branch p ∤ u, p ∤ t. (R3) fails at modulus p for
+every candidate: independence at the same modulus is
+impossible, because there is only one equation there
+and it is already §5.2's.
+
+**(b) Higher powers of p give §5.2 again, or free
+unit parts.** Let p ∤ u (so p ∤ v), α = v_p(s),
+β = v_p(e) (β odd). If p ∤ s: v_p(t) = 0 and the
+content is exactly §5.2's (t/p) = −1. If p | s (so
+p | t, §5.2's second branch): the valuations 2α
+(even) and β (odd) are distinct, so there is no
+cancellation and v_p(t) = min(2α, β) — §5.2's own
+identity, consistent by construction. The unit-part
+reading at the minimum: if β < 2α it reads
+4uv·t̃ ≡ ẽ (mod p), where t̃, ẽ are the unit parts of
+t and e — an identity among unfiled unit parts
+(ẽ mod p occurs in no filed row), imposing no
+residuosity condition on any filed quantity; if
+2α < β it reads (t̃/p) = −1 for the unit part t̃ of
+t — the same Legendre shape as §5.2, applied to a
+different, unconstrained quantity (here v_p(t) = 2α
+> 0, so §5.2's statement about t itself does not
+even apply). No conflict is obtainable from either.
+
+So at the same moduli as §5.2, the filed system
+yields **no** second independent condition, and the
+dependence is explicit: every reading is generated
+by the single equation s² + e = 4uvt read mod p^k
+together with v ≡ −u (mod p). The second condition
+of §5 lives at the other moduli the filed system
+carries — the primes dividing uv, i.e. the moduli of
+the remaining ET denominators nk(n+e)/(4u),
+nk(n+e)/(4v) — which is precisely the candidate
+source Cycle 43 §5.3 named ("an analysis of the
+dw·m (Type I) and nk(n+e)/(4u), nk(n+e)/(4v)
+(Type II) denominators' residue behaviour at the
+same moduli, or a Vieta-jumping argument on the
+§5.1 system").
+
+## 5. Type II: the second condition at the denominator moduli, and the decision (PROVEN, statement level)
+
+Let (u, v, e) be a Type II tuple at n = s², s odd,
+t = (n+e)/(4uv). Then e is odd and e ≡ 3 (mod 4).
+
+### 5.1 Two reductions (lemmas, PROVEN in-file)
+
+**Lemma H (both-even halving at odd n).** If u, v are
+both even, then (u/2, v/2, e) is a Type II tuple at
+the same n, with t replaced by 4t. *Proof.* e is
+odd and e | u+v = 2·((u+v)/2), so e | (u+v)/2. And
+4(u/2)(v/2) = uv divides n+e, since 4uv | n+e; the
+new t is (n+e)/(uv) = 4t ∈ ℕ. ∎ Iterating, any tuple
+reduces at the same n, same e, to one that is not
+both even. The quantities used below are invariant:
+e (hence e (mod 8)); gcd(e, uv) (e odd, uv divided
+by 4); and the parity of v₂(uv) (v₂ drops by exactly
+2 per halving).
+
+**Lemma DA (branch-A descent).** If an odd prime p
+divides both e and u, then p | v, p | s, p² | e, and
+(u/p, v/p, e/p²) is a Type II tuple at the strictly
+smaller odd square (s/p)², with the same t.
+*Proof.* p | v: p | e | u+v and p | u. p | s: mod p
+the equation gives s² + e ≡ 0 (4uvt ≡ 0 mod p) and
+p | e, so p | s², so p | s. p² | e: write
+α = v_p(s) ≥ 1, β = v_p(e) ≥ 1. Now
+v_p(s²+e) = v_p(4uvt) ≥ 2, since p | u and p | v and
+p is odd. If β ≠ 2α, v_p(s²+e) = min(β, 2α) (distinct
+valuations, no cancellation), so min(β, 2α) ≥ 2,
+giving β ≥ 2 (if β < 2α) or β > 2α ≥ 2 (if β > 2α);
+if β = 2α then β ≥ 2 since α ≥ 1. Hence p² | e.
+Descent: (s²+e)/p² = 4uvt/p² = 4(u/p)(v/p)·t, i.e.
+(s/p)² + e/p² = 4(u/p)(v/p)t with the same t; and
+e/p² | (u+v)/p, because u+v = e·k gives
+(u+v)/p = (e/p)k and ((e/p)k)/(e/p²) = pk ∈ ℤ, a
+fortiori e/p² | (u+v)/p. ∎ Invariants under Lemma DA:
+the parity of each of u, v (p odd); v₂(uv) (p odd);
+e (mod 8) and e (mod 4) (e = e′·p² with p² ≡ 1
+(mod 8)); t. Termination: s strictly decreases.
+Iterating Lemma DA while a prime divides both e and
+u ends at a tuple with **gcd(e, uv) = 1** (a prime
+dividing e and v divides u, since e | u+v, so the
+loop's condition covers both). Applied after
+Lemma H, the terminal tuple — at an odd square
+n′ = (s′)², s′ | s, with parameters (u′, v′, e′),
+t′ — satisfies: not both even; gcd(e′, u′v′) = 1;
+e′ ≡ e (mod 8); v₂(u′v′) ≡ v₂(uv) (mod 2).
+
+### 5.2 The equation-forced symbol at primes dividing uv
+
+At the terminal tuple, for every odd prime
+p | u′v′: p ∤ e′ (coprimality), and the equation
+mod p gives s′² + e′ ≡ 0 (4u′v′t′ ≡ 0), i.e.
+s′² ≡ −e′ (mod p). Also p ∤ s′ (p | s′ would give
+p | e′). Hence −e′ is a nonzero square mod p:
+the Legendre symbol (−e′/p) = +1 at every such p,
+and therefore the Jacobi symbol
+
+  **(−e′ / N_odd) = +1,**   N_odd := odd part of u′v′
+
+(empty product, +1, if N_odd = 1). Squareness is
+used at exactly this step: for non-square n the
+congruence reads n′ ≡ −e′ (mod p), which carries no
+residue content. This is the first condition at
+these moduli; §5.2's condition lives at primes
+dividing e, so the two are not the same reading.
+
+### 5.3 The reciprocity evaluation (the second, independent condition)
+
+Purely from e′ | u′+v′, e′ ≡ 3 (mod 4), and
+gcd(e′, u′v′) = 1 — no use of the governing equation
+beyond those filed divisibilities — Jacobi
+reciprocity evaluates the same symbol to
+
+  **(−e′ / N_odd) = −(2/e′)^a,**   a := v₂(u′v′).
+
+*Proof.* Write u′v′ = 2^a·N_odd. First,
+(−e′/N_odd) = (N_odd/e′): indeed
+(−e′/N) = (−1/N)·(e′/N), reciprocity with
+(e′−1)/2 odd gives (e′/N) = (N/e′)·(−1)^{(N−1)/2},
+and (−1/N) = (−1)^{(N−1)/2}; the two signs multiply
+to (−1)^{N−1} = 1 for odd N. Second, (u′v′/e′) = −1:
+mod e′, v′ ≡ −u′, so u′v′ ≡ −u′², and the Jacobi
+symbol (−u′²/e′) = (−1/e′)·(u′²/e′) = (−1)·(+1),
+using e′ ≡ 3 (mod 4) for (−1/e′) = −1 and
+gcd(u′, e′) = 1 for (u′²/e′) = +1. Third,
+(u′v′/e′) = (2/e′)^a·(N_odd/e′) by multiplicativity
+in the numerator, so (N_odd/e′) = −(2/e′)^a
+(the symbol (2/e′) = ±1 is its own inverse).
+Chaining gives the claim. ∎
+
+§§5.2–5.3 conflict iff (2/e′)^a = +1. Since this
+covers a = 0, it excludes: every both-odd terminal
+tuple; every mixed-parity terminal tuple with a
+even; and every terminal tuple with (2/e′) = +1
+(e′ ≡ 7 (mod 8), given e′ ≡ 3 (mod 4)) at any a.
+The only case not excluded is
+
+  **class B: gcd(e′, u′v′) = 1, mixed parity,
+  a = v₂(u′v′) odd, and e′ ≡ 3 (mod 8)**
+  ((2/e′) = −1 with e′ ≡ 3 (mod 4) iff e′ ≡ 3
+  (mod 8)).
+
+Independence (R3), stated explicitly: §5.3's
+evaluation is not a consequence of the governing
+equation read at any one modulus — it is
+reciprocity, a relation **between** the moduli
+dividing e′ and the moduli dividing u′v′, applied
+to the symbol that §5.2 forces; and §4 shows the
+governing equation at §5.2's own modulus p | e
+cannot produce it. (§6 J2 machine-checks the §5.3
+evaluation as a pure symbol identity on 3,668
+genuine control instances; §6 CLS shows the
+§§5.2–5.3 conflict class is populated at non-square
+n — 2,262 control tuples — so squareness in §5.2
+is load-bearing and the argument does not overreach
+to non-squares.)
+
+### 5.4 The 2-adic closer of class B
+
+Let the terminal tuple be in class B. Then
+e′ ≡ 3 (mod 8) and n′ = s′² ≡ 1 (mod 8) (s′ odd),
+so n′ + e′ ≡ 4 (mod 8) and **v₂(n′+e′) = 2**
+exactly. But n′ + e′ = 4u′v′t′ gives
+v₂(n′+e′) = 2 + v₂(u′v′) + v₂(t′) = 2 + a + v₂(t′)
+with a odd, hence a ≥ 1, so v₂(n′+e′) ≥ 3 —
+contradiction. Class B is empty at odd squares.
+(The closer is exactly a valuation condition at
+the prime 2, the one prime where class B's freedom
+lived: the factor (2/e′)^a = −1. Its control-side
+shadow is machine-checked in §6 B8: among the
+n ≡ 1 (mod 4) controls, class B occurs only at
+n ≡ 5 (mod 8) — 1,406 tuples — and never at
+n ≡ 1 (mod 8) — 0 tuples — because at n ≡ 1
+(mod 8) the same v₂ computation already forces
+a = 0. Odd squares are all ≡ 1 (mod 8).)
+
+### 5.5 Assembly (THEOREM, PROVEN in-file)
+
+**Theorem (T-odd, Type II shape — DECIDED).** There
+is no Type II tuple (u, v, e) at any odd square
+n = s², s odd.
+
+*Proof.* Any such tuple reduces by Lemma H (same n)
+and then Lemma DA (strictly decreasing s) to a
+terminal tuple at an odd square n′ = (s′)² with
+gcd(e′, u′v′) = 1, not both even, and the invariants
+of §5.1. At the terminal tuple §5.2 forces
+(−e′/N_odd) = +1 and §5.3 evaluates it to
+−(2/e′)^a; these conflict unless the terminal tuple
+is in class B, and §5.4 shows class B is empty at
+odd squares. Hence no terminal tuple exists, hence
+no tuple exists. ∎
+
+Fences, exactly:
+- Squareness is used at exactly two points: §5.2
+  (s′² ≡ −e′ (mod p) carries residue content only
+  because the left side is a square) and §5.4
+  (n′ ≡ 1 (mod 8) because n′ is an odd square).
+  Both are essential: at non-square n ≡ 1 (mod 4)
+  the classification of §5.3 is populated in every
+  class (§6 CLS: A 353, CLOSED 2,262, B 1,406 among
+  the controls), including genuine witnesses such
+  as 845:(1, 2, 3) in class B at n ≡ 5 (mod 8).
+- No bound on u, v, e, t, s is assumed anywhere in
+  §§5.1–5.5. T is used only through the governing
+  equation and v₂(t′) ≥ 0 in §5.4.
+- This decides the Type II half of the odd-square
+  case and, with it, the (T-odd) terminal
+  configuration of Lemma B. It does not decide the
+  Type I half (§3), the t = D remainders, or the
+  Gate B uniform statement as a whole.
+
+## 6. Machine checks (script t_odd_scoping.py; COMPUTED, sanity gate only)
+
+File: `t_odd_scoping.json` — verdict "ALL CHECKS
+PASS". Boxes stated before the run (script
+docstring); the Rule 2 scan (§8) was filed BEFORE
+the scored run. Exact arithmetic only (integers and
+Fractions). ~6 s wall. The standard Gate B sanity
+gate is S + C; J2, CLS/B8, DUAL, VAL check the
+load-bearing steps of §§3–5 on genuine or abstract
+data, as labelled. No verdict above rests on these
+tallies; they are the guard against overreach and
+transcription slips.
+
+- **S (odd squares):** complete Type II enumeration
+  at the 16 odd squares s², s odd ≤ 31 (n ≤ 961),
+  completeness via the proved forcing 4uv ≤ n+u+v:
+  **16 squares, 0 tuples** — the §5.5 theorem does
+  not "prove" non-existence where a tuple is on
+  record in the bounded box.
+- **C (controls):** all Type II tuples at odd
+  n ≤ 999 plus {20, 36}: **11,881 tuples, 0 ET
+  failures** (Fraction-verified), known witnesses
+  20:(1,3,4), 33:(3,3,3), 63:(3,6,9) all present.
+- **J2 (§5.3 evaluation, genuine controls):** for
+  every control tuple with n ≡ 1 (mod 4) and
+  gcd(e, N_odd) = 1, the directly computed Jacobi
+  symbol (−e/N_odd) equals −(2/e)^{v₂(uv)}:
+  **3,668 checks, 0 failures**.
+- **CLS (classification, genuine controls with
+  n ≡ 1 (mod 4)):** every one of the 4,021 tuples
+  falls in exactly one class — **A (gcd(e,uv) > 1):
+  353; CLOSED (gcd = 1, (2/e)^{v₂(uv)} = +1):
+  2,262; B (gcd = 1, (2/e) = −1, v₂(uv) odd):
+  1,406** — so all three classes are populated at
+  non-square n and the §5 argument's use of
+  squareness is essential, not decorative.
+  **B8 sub-tally:** class B at n ≡ 1 (mod 8):
+  **0**; at n ≡ 5 (mod 8): **1,406** (all of B) —
+  the §5.4 closer's shadow on controls; the genuine
+  tuple 845:(1,2,3) is in class B, as filed.
+- **DUAL (§3.3 swap-ascent, genuine Type I
+  witnesses):** both population witnesses
+  (801:(2,101,7), e₀ = 231, w = 1, m = 229;
+  9121:(6,78,239), e₀ = 47, w = 5, m = 229)
+  satisfy the §5.1 identities, the §3.2 swap
+  differences (n−1)(f−1) and (n−1)(e₀−1), and the
+  dual data (u, d, e₀) is a closed-form Type I
+  tuple at n′ = e₀(n−1)+1 (184,801 resp. 428,641),
+  with n′ > n and n′ not a perfect square:
+  **20 checks, 0 failures**.
+- **VAL (Lemma DA valuation forcing, ABSTRACT case
+  table, not genuine tuples):** for all α ∈
+  {1,2,3,4}, β ∈ {1,…,8}, the case split
+  v_p(s²+e) = β / 2α / ≥2α according as β ⋚ 2α is
+  consistent with "v_p(s²+e) ≥ 2 ⇒ β ≥ 2" (β = 1
+  forces case value exactly 1 and cannot reach the
+  equal case): **32 checks, 0 failures**.
+
+## 7. Exact remaining Gate B state as this line leaves it
+
+- **(T-odd), Type II shape: DECIDED** (§5.5) — no
+  Type II tuple at any odd square. Combined with
+  Cycle 64's (T-both-odd) closure, Lemma B's
+  reduction of Type II at even squares has no
+  surviving terminal configuration: **the Type II
+  half of the Gate B uniform square statement is
+  decided for all squares** (even squares by
+  Lemmas B + Cycle 64 + this §5.5; odd squares by
+  §5.5 directly).
+- **(T-odd), Type I shape: NOT decided.** The
+  Vieta/descent route does not close as posed
+  (§3); the odd-square Type I half stands exactly
+  where Cycle 43 §5.1 left it, with its missing
+  input sharpened to (MI-Todd-I) (§3.5): an
+  independent relation of form (i) or (ii), with
+  the S7 route / dw·m denominator as a named
+  possible source. Type I at even n remains
+  excluded by Lemma A (Cycle 43), unchanged.
+- **(O-remaining) and (O-multi-remaining):
+  unchanged in full, not attempted.** The t = D
+  remainders stand with their Cycle 63/65 named
+  inputs; nothing in §§3–5 speaks to them (§5 is
+  about arbitrary t at odd squares for the Gate B
+  witness machine, not about the t = D filed
+  systems, whose consistency results are statements
+  about those systems and are not contradicted by
+  §5.5: a filed system can be consistent as a
+  system of residue rows while the tuples it
+  describes do not exist — the rows Cycles 53–57
+  studied do not include the §5.2/§5.3 symbol at
+  the uv moduli, which is the new input here; the
+  coordinator may wish to note this interaction
+  explicitly when integrating).
+- **The Gate B uniform statement as a whole: NOT
+  decided** — it stands or falls now with the
+  Type I half at the 13 odd squares alone.
+
+## 8. Rule 2 scan, provenance, hashes
+
+- `t_odd_scoping.py` — scan `t_odd_scoping_scan.txt`
+  (scanner `rule2_scan.py`, copied unchanged from
+  cycle55/gateb, byte-identical by `cmp`; raw output
+  `t_odd_scoping_scan_raw.txt`), run **before** the
+  scored run; the script was not modified between
+  its scored run and this filing (one earlier draft
+  scan was superseded after the B8 sub-tally was
+  added, and the scan re-run on the final bytes —
+  recorded in the scan file itself). Every hit
+  named in the scan file: AST float literals none;
+  AST Div nodes none (all divisions are `//` exact
+  integer divisions, `Fraction` constructions, or
+  modular powering via `pow(a, (p-1)//2, p)`); grep
+  float hits (2) are the shebang and an output path
+  string; bounds hits (9) are exactly the stated
+  boxes of §6 plus the trial-division helper and the
+  proved enum forcing; truncation hits (14) are
+  ordinary returns and the two stated-scope
+  `continue`s of the J2/CLS classification; defaults
+  hits (2) are the factor-counting `dict.get(d, 0)`
+  in prime_factors, exact counting, no data
+  fallback. No exception handlers, no environment
+  reads, no randomness.
+- Files (SHA-256): t_odd_scoping.py
+  03490fe51b25fe972552e2ffbfd046ca28e721fbc54570786ad733fb73734226
+  (10,455 B); t_odd_scoping.json
+  b4270791d1b08dad4a9c6dd0f5a4417cf3e3545c609f3899d259926622ff09a0
+  (959 B); t_odd_scoping_scan.txt
+  7901bc8db77493f2616e694234575f394ecbc7e04fc35684d07d94702d2a8d6a
+  (2,453 B); t_odd_scoping_scan_raw.txt
+  44cd6776f89374211a5714876bd2fe93774872e4fcc74ba3612c63f493181a06
+  (1,088 B); rule2_scan.py
+  c8876efc843637c75aa3b5c96554eae645addaac05f0fa3b0b11962bd39c2210
+  (1,678 B; byte-identical to cycle55/gateb's scanner).
+- Novelty record: no novelty claim is made.
+  Definitions and sources relied on, read at source
+  for this filing: cycle43/gateb/FINDINGS.md in full
+  (§1 witness definitions; §3 Lemmas A/B and the
+  (T-odd)/(T-both-odd) terminal configurations; §5
+  the odd-square anatomy — §5.1 the Type I system
+  (A)–(E) and its missing input, §5.2 the Type II
+  residue condition and its missing input, §5.3 the
+  failure anatomy naming the denominator-residue /
+  Vieta candidates); cycle64/gateb/FINDINGS.md
+  (the (T-both-odd) closure, §§1–5, quoted in §1);
+  cycle65/gateb/FINDINGS.md §3.1 (the (S1)–(S4)
+  specified-form discipline, adapted as (V1)–(V4) /
+  (R1)–(R4) in §1); CHECKPOINT.md Cycle 66 target 2
+  (this line's scope). No file outside
+  cycle66/gateb/ was created or edited, and nothing
+  was staged to the laptop. Nothing public was made
+  of any part of this work.
+- fidelity: UNSIGNED — coordinator to sign after
+  re-checking. (No Rule 1 sign-off is claimed or
+  written by this line.) The statements the
+  coordinator is asked to re-check first, in order
+  of load: §5.1 Lemma DA's p² | e forcing and the
+  descended divisibility e/p² | (u+v)/p; §5.3's
+  reciprocity chain (−e′/N_odd) = (N_odd/e′) =
+  −(2/e′)^a; §5.4's v₂(n′+e′) = 2 at e′ ≡ 3 (mod 8);
+  §3.2's four swap differences; §4(a)'s mod-p
+  solution construction. The interaction note in
+  §7 (t = D filed systems vs §5.5) is flagged for
+  the coordinator's integration, not decided here.
+
+## Proposed registry integration
+
+For the coordinator to integrate into CHECKPOINT.md
+(this line does not edit it):
+
+- **Gate B uniform square obstruction entry:
+  (T-odd) Type II DECIDED; (T-odd) Type I scoped —
+  route does not close as posed.** (a) Type II: no
+  Type II tuple exists at any odd square (Cycle 66,
+  cycle66/gateb/FINDINGS.md §5, PROVEN in-file,
+  Rule 1 sign-off pending): both-even halving
+  (Lemma H) and a branch-A descent on primes
+  dividing both e and u (Lemma DA: p | v, p | s,
+  p² | e, descent to (s/p)² with the same t) reduce
+  to gcd(e, uv) = 1, where the Jacobi symbol
+  (−e/uv_odd) is +1 by the equation (squareness)
+  and −(2/e)^{v₂(uv)} by reciprocity (v ≡ −u
+  (mod e), e ≡ 3 (mod 4)); the sole residual class
+  (mixed parity, v₂(uv) odd, e ≡ 3 (mod 8)) is
+  killed by v₂(s²+e) = 2 at odd squares. With
+  Cycle 64's (T-both-odd) closure, Lemma B's
+  reduction is complete: **the Type II half of the
+  uniform statement is decided for all squares.**
+  At §5.2's own modulus p | e, no second independent
+  condition exists (Cycle 66 §4, dependence proved).
+  (b) Type I: the Vieta/descent route on the §5.1
+  system does NOT close as posed (Cycle 66 §3,
+  PROVEN as a statement about the filed system):
+  no filed equation is quadratic with a nonzero
+  linear term in any variable (only sign-flip pure
+  quadratics in u and s); the swap σ (f ↔ e₀,
+  w ↔ m) preserves the system iff n = 1 (exact
+  gaps (n−1)(f−1), (n−1)(e₀−1), (n−1)u) and
+  otherwise produces a genuine Type I tuple at the
+  strictly larger non-square n′ = e₀(n−1)+1 — an
+  ascent, not a descent. Surviving missing input:
+  **(MI-Todd-I)** — an independent relation on
+  (u, d, f) at n = s², quadratic with filed-determined
+  nonzero linear coefficient and integral positive
+  other root descending to a smaller square, or a
+  filed determination of a sum such as f + e₀ /
+  w + m making a genuine Vieta pair; named possible
+  source unchanged (the S7 route / dw·m
+  denominator, Cycle 43 §5.1). **Gate B remainder
+  after this filing: the Type I half at the 13 odd
+  squares (via (MI-Todd-I)), plus (O-remaining) +
+  (O-multi-remaining) unchanged.** Sanity gate
+  (Cycle 66 §6, COMPUTED): 16 odd squares ≤ 961 →
+  0 tuples; 11,881-tuple control population,
+  ET-verified, 0 failures; J2 3,668 checks /
+  CLS 4,021 classified / DUAL 20 checks /
+  VAL 32 checks, 0 failures throughout.
+
+fidelity: signed by coordinator (Cycle 66, non-author checker), definitions at cycle43/gateb/FINDINGS.md §1 (Type II ⇔ ∃ u, v, e: e | u+v and 4uv | n+e — matched verbatim in §1 of this file), §5.1 (the system (A)–(E)), §5.2 (the residue condition), §5.3 (the failure anatomy naming the denominator moduli as the candidate source — the source §5 of this file spends), cycle64/gateb/FINDINGS.md §§3–5 (the (T-both-odd) closure this file's §5.5 combines with), and cycle44/gateb/FINDINGS.md §3 (Theorem 1 — see the corrected step below). Coordinator checks, itemised: I re-derived Lemma H (e odd ⇒ e | (u+v)/2; 4(u/2)(v/2) = uv | n+e; v₂(uv) drops by exactly 2, parity invariant); Lemma DA in full (p | v from p | e | u+v; p | s from the equation mod p; p² | e by the valuation split — v_p(s²+e) = v_p(4uvt) ≥ 2 with min(β, 2α) in the distinct case and β = 2α ≥ 2 in the equal case; the descended divisibility e/p² | (u+v)/p via u+v = e·k; invariants e′ ≡ e (mod 8) since p² ≡ 1 (mod 8), parities and v₂(uv) unchanged, t unchanged, s strictly decreasing; the loop's end condition covers primes dividing e and v as well, so gcd(e′, u′v′) = 1); §5.2 (s′² ≡ −e′ (mod p) at every odd p | u′v′, p ∤ s′, hence (−e′/N_odd) = +1, empty product included); §5.3's reciprocity chain line by line ((−e′/N) = (N/e′) since the two (−1/N) factors cancel at e′ ≡ 3 (mod 4); (u′v′/e′) = (−1/e′)·(u′²/e′) = −1 via v′ ≡ −u′ (mod e′) and gcd(u′, e′) = 1; hence (N_odd/e′) = −(2/e′)^a) — including the N_odd = 1 edge, which forces (2/e′)^a = −1 from the divisibility alone and lands in class B, where §5.4 kills it; §5.4 (n′ ≡ 1 (mod 8), e′ ≡ 3 (mod 8) ⇒ v₂(n′+e′) = 2, against 2 + a + v₂(t′) ≥ 3 at a odd); §4's dependence argument (the mod-p solution construction: u ≡ 1, v ≡ −1, t a non-residue, s² ≡ −4t a residue since (−1/p) = (t/p) = −1; the higher-power readings reduce to §5.2 or to identities in unfiled unit parts — the 2α < β reading gives (t̃/p) = −1 via (uv/p) = (−1/p) = −1, as filed); §3.2's four swap differences ((n−1)(e₀−1), (n−1)(f−1), (n−1)u twice) and §3.3's ascent (n′ = e₀(n−1)+1 via (C); (u, d, e₀) a genuine tuple at n′ by (A) and construction). I re-ran t_odd_scoping.py myself: t_odd_scoping.json byte-identical (SHA-256 b4270791… before and after), ALL CHECKS PASS (16 odd squares → 0 tuples; 11,881 controls, 0 ET failures; J2 3,668/0; CLS A 353 / CLOSED 2,262 / B 1,406 with B at n ≡ 1 (mod 8) exactly 0; DUAL 20/0; VAL 32/0). On this sign-off, §5.5's Theorem stands PROVEN as written: there is no Type II tuple at any odd square.
+ONE CORRECTED STEP, on the record (status framing, not mathematics): §7's statement that the Type I half of (T-odd) is "NOT decided" and that "the Gate B uniform statement as a whole is NOT decided — it stands or falls with the Type I half at the 13 odd squares" is superseded. The Type I half was already DECIDED at odd squares by Cycle 44 Theorem 1 (cycle44/gateb/FINDINGS.md §3: no Type I tuple at any odd square, via the second condition at the dual moduli f and e₀), and with Cycle 43 Lemma A the Type I half of the uniform statement was recorded DECIDED in Cycle 44; this line's read record (§8) did not include cycle44. §3's verdict stands exactly as filed — the VIETA route does not close as posed, and (MI-Todd-I) correctly names what a Vieta-shaped argument would still need — but it is a route verdict on decided ground, not a surviving undecided case. Corrected Gate B state after this filing: Type I decided at all squares (Lemma A + Cycle 44 Thm 1); Type II decided at all squares (Lemma B + Cycle 64 (T-both-odd) + this §5.5); the (α)/(β)/(β-iii) branch scopes and the t = D remainders (O-remaining)/(O-multi-remaining) are closed as tuple scopes by §5.5 (vacuous — no tuple exists for them to describe), while their filed-system consistency results (Cycles 53–57) stand as filed and are NOT contradicted: those systems never contained the uv-moduli symbol row that §5.5 spends, exactly as §7's interaction flag states. The uniform square statement is therefore DECIDED in full for square reps; 288/336 stand as before (DECIDED per-rep, Cycle 42; Type I excluded uniformly by Lemma A; Type II per-rep only, outside the uniform argument by Cycle 43's filed reason).

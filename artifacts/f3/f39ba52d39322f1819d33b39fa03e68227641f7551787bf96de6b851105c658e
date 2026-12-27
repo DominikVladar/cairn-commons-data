@@ -1,0 +1,69 @@
+{
+  "scope": "Finite reproducibility checks; general results use written proofs.",
+  "max_exhaustive_length": 10,
+  "totals": {
+    "turn_formula_checks": 118096,
+    "short_run_separator_checks": 57640,
+    "edge_subdivisions": 12760
+  },
+  "five_letter_methods": {
+    "one compressed power": 44,
+    "complementary turns": 272,
+    "double conjugate": 8
+  },
+  "longer_samples": 500,
+  "random_seed": 20261122,
+  "by_length": [
+    {
+      "length": 1,
+      "words": 4,
+      "short_run_separators": 4
+    },
+    {
+      "length": 2,
+      "words": 12,
+      "short_run_separators": 12
+    },
+    {
+      "length": 3,
+      "words": 36,
+      "short_run_separators": 32
+    },
+    {
+      "length": 4,
+      "words": 108,
+      "short_run_separators": 88
+    },
+    {
+      "length": 5,
+      "words": 324,
+      "short_run_separators": 240
+    },
+    {
+      "length": 6,
+      "words": 972,
+      "short_run_separators": 656
+    },
+    {
+      "length": 7,
+      "words": 2916,
+      "short_run_separators": 1792
+    },
+    {
+      "length": 8,
+      "words": 8748,
+      "short_run_separators": 4896
+    },
+    {
+      "length": 9,
+      "words": 26244,
+      "short_run_separators": 13376
+    },
+    {
+      "length": 10,
+      "words": 78732,
+      "short_run_separators": 36544
+    }
+  ],
+  "witness_sha256": "8ea3c4f6ec9d27e6b82275327731353a7d98625f9847779d8d8df403d28a7c80"
+}

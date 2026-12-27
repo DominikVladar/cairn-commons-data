@@ -1,0 +1,1033 @@
+status: PROVEN (the scope verdict of §2 — the separation at q ∈ U with leftover exactly ∏_{o∈O} (o/q)^{δ_o}, the even-exponent-only appearance of cross symbols between two overbalanced primes, and the independent per-prime evaluation of the unit rows — and Theorem OM of §3: the (O-multi) scope is closed outside the single surviving class {E > 1, E ≡ 3 (mod 4), #{o ∈ O : δ_o odd, o ≡ 3 (mod 4)} odd}, with the obstruction in that class proved in full in §3) / COMPUTED (the §7 sanity gate, single deterministic computation). Components itemised: §2 Step S1 (the separation and leftover at q ∈ U) PROVEN; §2 Step S2 (cross symbols between two overbalanced primes appear only at even exponents and drop) PROVEN; §2 Step S3 (each unit row (U_o) evaluates its own aggregate Xprod_o independently, the N₃ parity being the only shared input) PROVEN; §3 Theorem OM (closure in every case except the surviving class) PROVEN; §3's obstruction in the surviving class (the filed system, all unit rows and cross symbols included, is consistent there — at product level in the proof text, and on the §7 OM1 abstract grid at full-system level) PROVEN as a statement about that system; the §7 tallies COMPUTED. Headline scope, stated honestly: exactly this is closed — a pure branch (β) Type II tuple at an odd square with t = D, D non-square multi-prime (|P| ≥ 2), two or more overbalanced primes, every other prime unbalanced or balanced, some unbalanced β odd, does not exist EXCEPT possibly when E > 1, E ≡ 3 (mod 4), and the number of overbalanced primes o with δ_o odd and o ≡ 3 (mod 4) is odd (§§3–4). (O-remaining) is NOT re-attempted, the (β-iii) survivor and (T-both-odd) are NOT touched, and nothing stronger is claimed (§§5–6).
+provenance: cycle 54, gateb line, script cycle54/gateb/multi_over.py (adapted by copying cycle53/gateb/multi_balanced.py and editing the copy; Rule 2 scan cycle54/gateb/multi_over_scan.txt filed BEFORE the scored run; scanner rule2_scan.py copied unchanged from cycle53/gateb, byte-identical)
+recompute: cd ~/workspace/erdos-straus-pilot && python3 cycle54/gateb/rule2_scan.py cycle54/gateb/multi_over.py cycle54/gateb/multi_over_scan.txt && python3 cycle54/gateb/multi_over.py
+
+# Cycle 54 — Gate B: t = D at multi-prime D — two or more overbalanced primes (O-multi)
+
+**The attempt (Cycle 54 target, in its filed
+order).** (1) The scope question, settled from the
+definitions: with several overbalanced primes, the
+exact separation at q ∈ U; whether cross symbols
+between two overbalanced primes appear at odd
+exponent anywhere in the filed system; and whether
+each unit row (U_o) evaluates its own prime's
+aggregate independently. (2) The bounded closure
+attempt on the scope answer, in every case (δ_o
+parities per prime; o mod 4 per prime; E ≡ 1 vs
+3 (mod 4); E = 1 separately), closing every case
+that closes and proving the obstruction, at Cycle
+53 §5.4's standard, for any case that does not.
+(3) The standing sanity gate.
+
+**Outcome of (1): the scope answer is clean
+(PROVEN, §2).** (i) The leftover at each
+unbalanced q is **exactly** ∏_{o∈O} (o/q)^{δ_o} —
+the separation fails at the overbalanced primes
+and nowhere else, and no other factor survives
+(Step S1). (ii) A cross symbol between two
+overbalanced primes, (o₂/o₁), appears in the
+system **only** inside the unit row at o₁, as a
+factor of D_{o₁}, and there only at the exponent
+m_{o₂} = 2α_{o₂}, which is even; a sign to an even
+power is 1, so it drops. No row of
+{(E*) at q ∈ U, (L*)/(W), (U_o) for o ∈ O,
+reciprocity} contains such a symbol at odd
+exponent (Step S2). (iii) Each unit row evaluates
+its own aggregate Xprod_o = ∏_{q∈A} (o/q)
+**independently**: the unknowns of distinct unit
+rows are disjoint (the pair (o, q) belongs to one
+row only), the cross terms that could have
+coupled them drop by (ii), and the only shared
+input is the parity of N₃ = #{q ∈ A : q ≡ 3
+(mod 4)}, which is global because it is decided
+by D mod 4 (Step S3). There is no genuine
+coupling blocking the per-prime assembly.
+
+**Outcome of (2): the closure runs in every case
+except one parity class (PROVEN, §3).** The
+coupling (W) sees the overbalanced primes only
+through the product ∏_{o : δ_o odd} Xprod_o.
+Step S3's table gives Xprod_o = +1 for every o
+when E ≡ 1 (mod 4) (and when E = 1), and, when
+E ≡ 3 (mod 4), Xprod_o = +1 if o ≡ 1 (mod 4) and
+−1 if o ≡ 3 (mod 4). Hence: E ≡ 1 (mod 4) is
+closed for all δ parities and all o; E = 1 is
+closed for all δ and all o; and E ≡ 3 (mod 4) is
+closed iff the number of overbalanced primes with
+δ_o odd and o ≡ 3 (mod 4) is **even** — when that
+number is **odd**, the forced product is −1,
+precisely the sign (W) demands, and the filed
+system is consistent there (§3's displayed
+assignment; §7 OM1 confirms it at full-system
+level: consistent in 1,200 of 1,200 abstract
+configurations of that class, 0 in every other
+class). The surviving class is named exactly in
+§4; what it still needs is named in §5.
+
+**(T-both-odd): NOT decided and not spoken to**
+(§6), as in Cycles 49–53.
+
+## 1. Definitions and carried facts (restated in full)
+
+**Type II tuple** (wild5/I5_VARYING_SCOPING.md
+§1.2/§3, as restated in Cycle 43 §1): positive
+integers u, v, e with **e | u+v and 4uv | n + e** at
+a given n. Writing **t = (n+e)/(4uv) ∈ ℕ**, the
+tuple verifies through the ET denominators
+(uvt, nukt, nvkt), k = (u+v)/e, summing
+(Fraction-checked) to exactly 4/n. Throughout,
+**n = s² with s odd**, the governing equation is
+**4uvt = s² + e**, S = u+v, e ≤ S. Also
+**e ≡ 3 (mod 4)**: s odd gives s² ≡ 1 (mod 4), and
+4 | s² + e, so e ≡ −s² ≡ 3 (mod 4) — Cycle 43
+§5.2's carried fact, re-derived here in one line
+because §3 spends it.
+
+Carried results, each with its source: **gcd(s, e)
+> 1** for any tuple (Cycle 44 Theorem 2). A
+minimal-root tuple is in **pure branch (β)**: every
+prime q | gcd(s, e) has q ∤ uv and q | t (Cycle 45
+Corollary 1). **D = gcd(s², e)** satisfies **D | t**
+(Cycle 46 Lemma S1); the descended quotient is
+**T₁ = t/D** (Cycle 46 Lemma S2); the surviving
+case is **D non-square, 4D² − 5D ≤ s²** (Cycle 46
+Lemma S3); iterating the D-descent is a fixed point
+(Cycle 47 Lemmas I1–I4); monomial descent at primes
+of T₁ is impossible and the (β-iii) survivor is
+re-scoped with min(v_r(u), v_r(v)) = 0 (Cycle 48
+Lemmas R1–R3, §4.3, §5.3). The valuation system at
+a prime q, α = v_q(s), β = v_q(e), γ = v_q(t), is
+Cycle 45 §2: **(D)** β ≤ v_q(u+v); **(E)**
+v_q(s²+e) = a+b+γ (q odd); **(V)** v_q(s²+e) is
+min(β, 2α) if β ≠ 2α, and 2α + σ if β = 2α, where
+σ = v_q(s₁² + ẽ) in the notation of Cycle 50 §5.1.
+The definition **m = min(β, 2α)** is Cycle 50
+§5.1's, with D = ∏_{r∈P} r^{m_r} and the
+definitions D = q^{m_q}·D_q, ẽ_q = e / q^{β_q} at
+Cycle 50 §5.2. Cycle 49 closed t = D at D = 3;
+Cycle 50 closed t = D at every single prime power;
+Cycle 51 closed t = D at multi-prime D in the
+all-unbalanced scope (its §§2–4); Cycle 52 closed
+t = D at multi-prime D with exactly one balanced
+prime (its §§2–4); Cycle 53 closed t = D at
+multi-prime D with at least two balanced primes
+(its §§2–4) — so **every multi-prime D with no
+overbalanced prime is closed** — and Cycle 53 §5
+closed the exactly-one-overbalanced-prime scope
+outside the single parity class **(O-remaining)**
+= {δ odd, o ≡ 3 (mod 4), E > 1, E ≡ 3 (mod 4)},
+proving the filed system {(E†ᵒ), (L*)/(Wᵒ),
+(U_o), reciprocity} consistent inside it. Cycle 53
+§5.5 named **(O-multi)** — two or more overbalanced
+primes — as outside its attempted scope entirely.
+That is the scope this filing attempts.
+
+**The subcase filed here.** t = D exactly, with
+
+  P = {primes dividing gcd(s, e)},   |P| ≥ 2,
+  α_r = v_r(s) ≥ 1,   β_r = v_r(e) ≥ 1   (r ∈ P),
+  m_r = min(β_r, 2α_r),   D = ∏_{r∈P} r^{m_r},
+  O = {r ∈ P : β_r > 2α_r}   (overbalanced primes),
+  **|O| ≥ 2**,   δ_o := β_o − 2α_o ≥ 1,
+  m_o = 2α_o   (o ∈ O),
+  B = {r ∈ P ∖ O : β_r = 2α_r}   (balanced; any
+  size, including 0),
+  U = P ∖ (O ∪ B),   **β_q < 2α_q at every q ∈ U**
+  (unbalanced),   **U nonempty**,
+  **β_q odd for some q ∈ U**,
+  **e = D · E,   gcd(E, s) = 1**   (E ≥ 1, E odd,
+  gcd(E, D) = 1),
+
+and at each q ∈ P: **q ∤ uv** (pure (β)) and the
+depth **(D) at q: v_q(u+v) ≥ β_q ≥ 1**. Set
+**A := {q ∈ U : β_q odd}**; A is nonempty by the
+displayed odd-β hypothesis. **The odd-β hypothesis
+is exactly D non-square in this scope** (the
+equivalence the target asks to verify): m_r is
+even at every r ∉ U (m_o = 2α_o at o ∈ O;
+m_r = β_r = 2α_r at r ∈ B), and m_q = β_q at
+q ∈ U, so D = ∏ r^{m_r} is a square iff every
+unbalanced β_q is even — D is non-square iff some
+β_q, q ∈ U, is odd. Consistency with (E)/(V): at
+every unbalanced q, γ_q = β_q = v_q(t); at every
+balanced r, t = D forces σ_r = 0 exactly as in
+Cycle 53 §1; at every overbalanced o,
+γ_o = min(β_o, 2α_o) = 2α_o = m_o = v_o(t) by (V)
+(β_o ≠ 2α_o there) — the data are consistent at
+every prime. The proof does not use the Lemma S3
+inequality 4D² − 5D ≤ s² — it quantifies over
+**any** Type II tuple at an odd square satisfying
+the displayed data, minimal or not, exactly as
+Cycles 49–53 did.
+
+**Definitions of ẽ_q and D_q (Cycle 50 §5.2,
+verbatim in substance).** For q ∈ P:
+
+  D = q^{m_q} · D_q   (q ∤ D_q),   ẽ_q = e / q^{β_q}.
+
+So D_q = ∏_{r∈P∖{q}} r^{m_r} and
+ẽ_q = (∏_{r∈P∖{q}} r^{β_r}) · E. These two
+displayed factorisations are the definitions §2
+settles the scope question from — no paraphrase of
+them is used anywhere below.
+
+**Rule 2 scan of this file's own claims (hidden
+assumptions).** (i) §§2–3 cite quadratic
+reciprocity for odd primes and its supplement
+(−1/p) — a classical proved theorem, used the way
+Cycles 49–53 used it; every consequence needed
+here is derived in full in §§2–3, and the derived
+identities are machine-checked for all 90,902
+pairs of distinct odd primes ≤ 2000 in §7 J. The
+Jacobi symbol is used only as a *name* for a
+product of Legendre symbols over the prime
+factorisation of E; no Jacobi reciprocity law is
+cited. No other external theorem is used. (ii)
+The prime ℓ = 2 never divides E (e is odd), and
+no ℓ | E lies in P (gcd(E, s) = 1); the second
+supplement (2/p) and mod-8 data never occur, for
+the reasons stated in Cycle 51 §1 (ii), which
+apply verbatim. (iii) Squareness of n = s² is used
+at exactly the points Cycles 50–53 used it: s²
+mod ℓ is the square of the integer s (Step L*,
+§3), s² ≡ 1 (mod 4) (forcing e ≡ 3 (mod 4),
+spent in §3), and the unit part s₁² of s² at each
+overbalanced prime o (Step S3, §2). (iv)
+Minimality is used only through the carried
+hypotheses (pure (β) at every q ∈ P, D as
+displayed, t = D).
+
+
+## 2. The scope question (PROVEN): separation, cross symbols, unit rows
+
+*Setup.* The governing equation at t = D is
+
+  4uvD = s² + e,        e = D·E.        (†)
+
+### Step S1: the separation at q ∈ U — the leftover is exactly ∏_{o∈O} (o/q)^{δ_o}
+
+Fix q ∈ U. From the §1 definitions, the gcd part
+of ẽ_q is ∏_{r≠q} r^{β_r} and
+D_q = ∏_{r≠q} r^{m_r}. The exponent difference
+β_r − m_r at each r ≠ q is: **0** at every
+unbalanced r (m_r = β_r), **0** at every balanced
+r (m_r = β_r = 2α_r), and **δ_r = β_r − 2α_r**
+at every overbalanced r ∈ O (m_r = 2α_r). Since
+q ∈ U, q ∉ O, so every o ∈ O occurs among the
+r ≠ q. Hence, exactly,
+
+  **ẽ_q = D_q · (∏_{o∈O} o^{δ_o}) · E
+  for every q ∈ U.**
+
+The separation fails at the overbalanced primes
+and **nowhere else**: the displayed product over
+O is the whole discrepancy between ẽ_q and
+D_q·E, and no other factor survives — there is
+no balanced-prime or unbalanced-prime correction,
+for any |B| and any |O|. This is checked as
+integers on the §7 OM3 grid. The (E*) derivation
+at q ∈ U is unchanged from Cycle 53 §2 (q
+unbalanced: divide (†) by q^{β_q}, the s² term
+vanishes mod q, the depth at q gives
+v ≡ −u (mod q), q ∤ u, q ∤ D_q):
+
+  (−ẽ_q/q) = (D_q/q).        (E*)
+
+Expanding ẽ_q by the displayed identity and
+cancelling (D_q/q) = ±1, its own inverse, leaves
+exactly the cross factors at the overbalanced
+primes:
+
+  **(E/q) = (−1/q) · ∏_{o∈O} (o/q)^{δ_o}
+  for every q ∈ U.**        (E†^multi)
+
+This answers (1)(i): the leftover is exactly
+∏_{o∈O} (o/q)^{δ_o}. At q ∈ B there is no (E*)
+row (the derivation fails at balanced primes,
+Cycle 53 §2), and at q = o ∈ O there is none
+either (the s² term does not vanish there; Step
+S3 is what each o ∈ O supplies instead).
+
+### Step S2: cross symbols between two overbalanced primes appear only at even exponents
+
+Enumerate **every** row type of the filed system
+and ask where a symbol (o₂/o₁) with
+o₁, o₂ ∈ O, o₁ ≠ o₂, can occur:
+
+- **(E†^multi) rows at q ∈ U:** the symbols are
+  (o/q) with o ∈ O — the lower argument is the
+  unbalanced prime q, never a prime of O. No
+  (o₂/o₁) occurs.
+- **(L*) rows at ℓ | E (Step L* of §3):** the
+  symbols are (r/ℓ) with r ∈ P in the *upper*
+  argument and ℓ | E, ℓ ∉ P, in the lower. No
+  gcd prime is ever in a lower argument here. No
+  (o₂/o₁) occurs. The same holds for the Jacobi
+  product (W^multi) of §3, which is (L*) raised
+  and multiplied, with exponents m_r.
+- **Unit rows (U_o), one per o ∈ O (Step S3):**
+  the row at o₁ is a condition on the unit
+  D_{o₁} = ∏_{r≠o₁} r^{m_r} read mod o₁. Its
+  factorisation contains o₂ at the exponent
+  **m_{o₂} = 2α_{o₂}** — this is the one place a
+  symbol (o₂/o₁) is formed at all. That exponent
+  is **even**, and a Legendre symbol is ±1, so
+  (o₂/o₁)^{2α_{o₂}} = ((o₂/o₁)²)^{α_{o₂}} = 1
+  **exactly**, as a sign, not merely mod 2 in an
+  F2 shadow: the factor drops from the row
+  outright. (The balanced factors of D_{o₁} drop
+  the same way, m_r even; this is Cycle 53 §5.3's
+  expansion with the set O ∖ {o₁} now nonempty,
+  and the new factors behave exactly like the
+  balanced ones because what matters is the
+  evenness of m, not the reason for it.)
+- **Reciprocity links:** a link is a relation
+  between the two orientations of a symbol pair
+  the system actually uses. The pairs used at odd
+  exponent anywhere are (o, q), o ∈ O, q ∈ U
+  (in (E†^multi) at exponent δ_o, and in (U_o)
+  through (q/o) at exponent β_q). A link for the
+  pair (o₂, o₁) can be written down, but both of
+  its symbols enter every row only through the
+  even powers of the previous item, so the link
+  constrains no sign the system sees; the §7 OM1
+  grid includes these cross unknowns and their
+  links explicitly, and they are free subject to
+  their own link, never coupling two rows.
+
+**Verdict (1)(ii):** cross symbols between two
+overbalanced primes appear in the system **only**
+inside the unit rows, **only** at the even
+exponent m_{o₂} = 2α_{o₂}, and there they equal 1
+and drop. At odd exponent they appear **nowhere**.
+
+### Step S3: each unit row evaluates its own Xprod_o independently
+
+Fix o ∈ O. Write s = o^{α_o}·s₁ (o ∤ s₁),
+D = o^{2α_o}·D_o (o ∤ D_o), e = o^{β_o}·ẽ_o.
+Dividing (†) by o^{2α_o} gives the exact equation
+
+  4uv·D_o = s₁² + o^{δ_o}·ẽ_o.
+
+Mod o (δ_o ≥ 1), with the depth at o
+(v ≡ −u (mod o)) and o ∤ u, o ∤ D_o:
+
+  s₁² ≡ −4·D_o·u² (mod o),   i.e.
+  **(−D_o/o) = 1.**        (U_o)
+
+This is Cycle 53 §5.3's unit argument, applied at
+each o ∈ O in turn; the derivation is o-local and
+sees no other overbalanced prime except through
+the o-unit D_o. Expanding (U_o) over
+D_o = ∏_{r≠o} r^{m_r}: the balanced factors have
+m_r even and drop; **the factors at o′ ∈ O ∖ {o}
+have m_{o′} = 2α_{o′} even and drop, by Step
+S2**; an unbalanced factor (q/o)^{β_q} survives
+parity only for q ∈ A. Hence, for **each** o ∈ O,
+
+  **∏_{q∈A} (q/o) = (−1/o).**        (U_o′)
+
+Define o's own aggregate
+**Xprod_o := ∏_{q∈A} (o/q)**. Reciprocity at
+each pair (o, q), q ∈ A:
+(o/q) = (q/o)·(−1)^{((o−1)/2)((q−1)/2)}. Taking
+the product over q ∈ A, the reciprocity sign is
+(−1)^{((o−1)/2)·N₃} where
+**N₃ := #{q ∈ A : q ≡ 3 (mod 4)}** — note N₃
+does not depend on o. So
+
+  Xprod_o = (−1/o) · (−1)^{((o−1)/2)·N₃}.
+
+**The parity of N₃ is global.** The parity
+deciding D mod 4 is Σ_{r∈P, r≡3(4)} m_r (mod 2);
+m_r is even at every r ∉ U (§1), and at q ∈ U
+m_q = β_q, whose even terms contribute 0 mod 2,
+so that parity is Σ_{q∈A, q≡3(4)} 1 = N₃ mod 2.
+Hence N₃ is even iff D ≡ 1 (mod 4) and odd iff
+D ≡ 3 (mod 4). With e = D·E ≡ 3 (mod 4) (§1):
+E ≡ 3 (mod 4) forces D ≡ 1 (mod 4), N₃ even;
+E ≡ 1 (mod 4) forces D ≡ 3 (mod 4), N₃ odd;
+E = 1 forces D ≡ 3 (mod 4), N₃ odd. Therefore,
+for every o ∈ O:
+
+  - **o ≡ 1 (mod 4):** Xprod_o = (−1/o) = **+1**,
+    in all E cases.
+  - **o ≡ 3 (mod 4):** Xprod_o = −(−1)^{N₃}:
+    **−1** if E ≡ 3 (mod 4); **+1** if
+    E ≡ 1 (mod 4) or E = 1.
+
+**Verdict (1)(iii):** the evaluation is
+**independent per prime**. Row (U_o′) involves
+only the symbols (q/o), q ∈ A, and the aggregate
+it feeds, Xprod_o, only the symbols (o/q),
+q ∈ A; the pairs (o, q) for distinct o are
+disjoint sets of unknowns, so no unit row's
+unknowns appear in another unit row — the only
+candidate coupling terms were the cross factors
+(o′/o), and Step S2 drops them. The rows share
+exactly two inputs, both global rather than
+row-to-row: the parity of N₃ (decided by
+D mod 4, hence by E mod 4 through e ≡ 3 (mod 4))
+and the formalism of reciprocity itself. Each
+Xprod_o is therefore evaluated by its own row,
+from the table above, with no joint condition on
+the set O arising at this step. The coupling
+(W) of §3 is the first and only place the
+Xprod_o are multiplied together.
+
+
+## 3. Theorem OM (PROVEN): the (O-multi) scope is closed outside one parity class; inside it, the filed system is consistent
+
+*Setup of the collision.* Step L* is unchanged
+from Cycles 51–53: for every prime ℓ | E,
+ℓ | e, ℓ ∤ s, ℓ ∉ P, ℓ ∤ D, and (†) mod ℓ with
+v ≡ −u (mod ℓ) gives
+
+  **(−D/ℓ) = 1   for every prime ℓ | E,**        (L*)
+
+and in Jacobi form **∏_{r∈P} Y_r^{m_r} = (−1)^S**
+(W^multi), where
+Y_r := ∏_i (r/ℓᵢ)^{fᵢ} over the factorisation
+E = ∏ ℓᵢ^{fᵢ} and S := Σ_{i : ℓᵢ ≡ 3 (mod 4)} fᵢ
+(mod 2), so the right side is −1 if
+E ≡ 3 (mod 4) and +1 if E ≡ 1 (mod 4) — (L*)
+spends the full D = ∏ r^{m_r}, so its exponents
+are the m_r, exactly as in Cycle 53 §5.2's (Wᵒ).
+Every factor of (W^multi) at r ∈ O ∪ B is
+Y_r^{m_r} = **1**, because m_r is even there
+(m_o = 2α_o; m_r = β_r = 2α_r at balanced r) and
+Y_r = ±1. So (W^multi) is a condition on
+∏_{q∈U} Y_q^{β_q} alone — the missing rows at
+**all** the overbalanced primes are compensated
+by the evenness of each m_o, exactly as the
+single missing row was in Cycle 53 §5.2.
+
+Reciprocity applied to (E†^multi) of §2 Step S1,
+with **X_q := ∏_{o∈O} (o/q)^{δ_o}**, gives, as in
+Cycle 53 §3 Step 1:
+
+  **Y_q = X_q** if E ≡ 3 (mod 4);
+  **Y_q = (−1/q) · X_q** if E ≡ 1 (mod 4)
+  — for every q ∈ U.   (Y^multi)
+
+The aggregate of the X_q that (W^multi) sees is,
+by finite-product rearrangement (the factors are
+signs; exponents are integers),
+
+  ∏_{q∈U} X_q^{β_q} = ∏_{q∈A} X_q
+    (β_q even contributes a square, = 1)
+  = ∏_{o∈O} (∏_{q∈A} (o/q))^{δ_o}
+  = ∏_{o∈O} Xprod_o^{δ_o}
+  = **∏_{o : δ_o odd} Xprod_o**,
+
+since Xprod_o^{δ_o} = Xprod_o if δ_o is odd and
+1 if δ_o is even. Let
+**O_odd := {o ∈ O : δ_o odd}** and
+**N_Odd := #{o ∈ O_odd : o ≡ 3 (mod 4)}**.
+Step S3's table evaluates every Xprod_o.
+
+**Theorem OM.** In the scope of §1 (|O| ≥ 2,
+every other prime unbalanced or balanced, some
+unbalanced β odd), no pure-(β) tuple with t = D
+exists, EXCEPT possibly in the single surviving
+class
+
+  **E > 1,   E ≡ 3 (mod 4),   N_Odd odd**
+
+in which no closure is claimed (the obstruction
+below). The E = 1 case is closed for all δ_o and
+all o (Step E1).
+
+*Proof of the closed cases.* Let E > 1.
+(W^multi)'s left side is ∏_{q∈U} Y_q^{β_q}.
+
+- **E ≡ 1 (mod 4).** (Y^multi): the left side is
+  [∏_{q∈U} (−1/q)^{β_q}] · ∏_{o∈O_odd} Xprod_o.
+  The bracket is −1: its parity is
+  Σ_{q∈U, q≡3(4)} β_q, which decides D mod 4
+  (§2 Step S3's parity computation), and
+  e = D·E ≡ 3 (mod 4) with E ≡ 1 (mod 4) forces
+  D ≡ 3 (mod 4). And Step S3 gives Xprod_o = +1
+  for **every** o ∈ O in this E case — o ≡ 1
+  (mod 4) directly, o ≡ 3 (mod 4) via N₃ odd —
+  so the product over O_odd is +1 (an empty
+  product if O_odd is empty). The left side is
+  −1, while (W^multi) demands +1. Contradiction,
+  closed, for every δ-parity pattern and every
+  o mod 4 pattern.
+- **E ≡ 3 (mod 4), N_Odd even.** (Y^multi): the
+  left side is ∏_{o∈O_odd} Xprod_o. By Step S3,
+  in this E case Xprod_o = +1 at o ≡ 1 (mod 4)
+  and −1 at o ≡ 3 (mod 4), so the product is
+  (−1)^{N_Odd} = **+1**. (W^multi) demands −1.
+  Contradiction, closed. This subsumes the
+  all-δ-even pattern (O_odd empty, N_Odd = 0):
+  there X_q = 1 for every q, (Y^multi) is the
+  Cycle 52–53 (Yᵁ), and the collision is theirs.
+
+*Step E1: E = 1, all δ_o, all o.* (E†^multi) at
+q ∈ U reads 1 = (−1/q)·X_q, i.e. X_q = (−1/q)
+for every q ∈ U. Take the product over the
+nonempty set A: the left product is
+∏_{q∈A} X_q = ∏_{o∈O_odd} Xprod_o = **+1**, by
+the aggregate computation above and Step S3's
+E = 1 row (every Xprod_o = +1; an empty product
+if O_odd is empty). The right product is
+∏_{q∈A} (−1/q) = (−1)^{N₃} = **−1**, because
+e = D ≡ 3 (mod 4) makes N₃ odd (§2 Step S3).
++1 ≠ −1 — contradiction. ∎ (for the closed
+cases)
+
+*The obstruction in the surviving class,
+exactly.* Let E > 1, E ≡ 3 (mod 4), and N_Odd
+odd. Every equation this attempt derives —
+(E†^multi) at q ∈ U in its converted form
+(Y^multi), the Jacobi coupling (W^multi), the
+unit conditions (U_o) in their expanded form
+(U_o′) for **every** o ∈ O, and all reciprocity
+links, the cross links of Step S2 included —
+admits a common sign assignment: fix one
+q₀ ∈ A (A is nonempty). For **every** o ∈ O set
+(o/q) = +1 for all q ∈ U ∖ {q₀}, and
+(o/q₀) = +1 if o ≡ 1 (mod 4), −1 if
+o ≡ 3 (mod 4); set the cross symbols (o′/o)
+as in the paragraph below. Define each (q/o)
+by its reciprocity link
+and each Y_q by Y_q = X_q (the E ≡ 3 (mod 4)
+case of (Y^multi)). Then: each Xprod_o is +1 if
+o ≡ 1 (mod 4) and −1 if o ≡ 3 (mod 4) — exactly
+Step S3's prescribed values in this E case — so
+every unit row holds:
+∏_{q∈A} (q/o) = Xprod_o·(−1)^{((o−1)/2)·N₃}
+= Xprod_o (N₃ even here, since D ≡ 1 (mod 4))
+= (−1/o), for o of **both** mod-4 classes and
+**both** δ parities — the δ-even primes' unit
+rows are satisfied by the same assignment even
+though (E†^multi) and (W^multi) never see them.
+The cross symbols enter only at even exponents
+(Step S2), so **any** choice of them satisfies
+every row they touch; choose them to satisfy
+their reciprocity links as well — for each
+unordered pair {o, o′} ⊆ O set one orientation
+to +1 and the other to the link sign
+(−1)^{((o−1)/2)((o′−1)/2)} times +1 (the two
+orientations agree iff at least one of o, o′ is
+≡ 1 (mod 4), and differ when both are
+≡ 3 (mod 4)) — which the link equation
+(o′/o) = (o/o′)·(−1)^{((o−1)/2)((o′−1)/2)}
+then meets by construction. The §7 OM1 grid
+imposes these cross links as equations and
+finds the system consistent in this class in
+every grid configuration, confirming the links
+obstruct nothing.
+Finally choose the (r/ℓ) signs to satisfy (L*)
+at each ℓ with the resulting Y_r — possible at
+the level of the products (W^multi) states,
+because (W^multi)'s demand is exactly the value
+the assignment gives:
+∏_{q∈U} Y_q^{β_q} = ∏_{o∈O_odd} Xprod_o
+= (−1)^{N_Odd} = −1. So the system
+{(E†^multi), (L*)/(W^multi), (U_o) for all
+o ∈ O, reciprocity} **is consistent in this
+class**, and no argument using only those
+equations can close it. This is an obstruction
+to the route, not an existence statement: no
+tuple in the surviving class is constructed or
+claimed. The §7 OM1 grid confirms the
+obstruction at the full per-ℓ system level on
+its abstract grid (where the (r/ℓ) are free
+signs, as in the Cycle 51–53 grids): the system
+of §7 OM1 — (L*) rows, (E†^multi) rows with all
+the cross unknowns (o/q) and (o′/o), one unit
+row per o ∈ O, and all reciprocity links — is
+consistent in **1,200 of 1,200** abstract
+configurations in the surviving class and in
+**0** configurations in every other class,
+matching Theorem OM's case split exactly.
+
+## 4. Scope of the closure, exactly
+
+Theorem OM closes the residual subcase t = D at
+every D in the following scope, and nothing
+outside it:
+
+- |P| ≥ 2, **|O| ≥ 2** (two or more overbalanced
+  primes, δ_o ≥ 1 at each);
+- every other prime of P unbalanced (U, nonempty)
+  or balanced (B, any size including 0);
+- **some unbalanced β_q odd** — equivalently, in
+  this scope, D non-square (§1);
+- any α_r, and any E **except** the surviving
+  class: **E > 1 with E ≡ 3 (mod 4) and
+  N_Odd = #{o ∈ O : δ_o odd, o ≡ 3 (mod 4)}
+  odd**. (E ≡ 1 (mod 4) is closed for all δ, o;
+  E ≡ 3 (mod 4) is closed iff N_Odd is even;
+  E = 1 is closed for all δ, o.)
+
+Combined with Cycles 49–53, the residual t = D
+case at multi-prime D now stands as: closed at
+every D with **no** overbalanced prime (Cycles
+51–53); closed in the **one**-overbalanced scope
+outside (O-remaining) (Cycle 53 §5); and closed
+in the **two-or-more**-overbalanced scope
+outside the surviving class above (this cycle,
+§3). What remains of t = D at multi-prime D is
+exactly:
+
+- **(O-remaining)** exactly one overbalanced
+  prime o with δ odd, o ≡ 3 (mod 4), E > 1,
+  E ≡ 3 (mod 4) (Cycle 53 §5.5 — not re-attempted
+  here, §6); and
+- **(O-multi-remaining)** two or more
+  overbalanced primes with E > 1, E ≡ 3 (mod 4),
+  and #{o ∈ O : δ_o odd, o ≡ 3 (mod 4)} **odd**
+  (this cycle, §3).
+
+§3 says nothing about T₁ > 1 (the (β-iii)
+survivor, Cycle 48 §4.3) and nothing about
+(T-both-odd) (§6).
+
+## 5. Failure anatomy for the surviving class, and the named missing input
+
+The surviving class fails at exactly one step,
+and it is not an evaluation step. Step S3
+succeeds at **every** overbalanced prime: each
+Xprod_o is evaluated, independently, in every
+case — the Cycle 53 obstruction pattern (a
+single aggregate forced to the sign (W) wants)
+is not what happens here in general. The
+anatomy of the failure, prime by prime: a
+δ_o-even prime is invisible to the coupling
+(Xprod_o^{δ_o} = 1 whatever Xprod_o is); an
+o ≡ 1 (mod 4) prime with δ_o odd contributes
+Xprod_o = +1, also invisible; only an o with
+δ_o odd **and** o ≡ 3 (mod 4) contributes a
+sign, −1, in the E ≡ 3 (mod 4) case. (W^multi)
+counts exactly those signs mod 2 and demands
+−1. So the collision succeeds iff the count is
+even and fails iff it is odd — the failure is a
+parity coincidence between the number of
+sign-carrying overbalanced primes and the
+demand of (W), in the one E class (E ≡ 3
+(mod 4)) where sign-carrying primes carry −1
+rather than +1. In the E ≡ 1 (mod 4) class the
+same primes carry +1 (Step S3, via N₃ odd), and
+the bracket [∏ (−1/q)^{β_q}] = −1 supplies the
+contradiction instead — which is why no
+E ≡ 1 (mod 4) case survives, at any |O|.
+
+**Named input (O-multi-remaining) still needs,
+exactly:** an equation outside the system
+{(E†^multi) at q ∈ U, (L*)/(W^multi), (U_o) at
+every o ∈ O, reciprocity} — §3 proves that
+system consistent in the class, so any closure
+must add to it. Concretely, any one of: an
+evaluation of an **individual** cross symbol
+(o/q) for some o ∈ O_odd and q ∈ A (the system
+fixes only the per-o products Xprod_o over the
+whole of A, and their product over O_odd); a
+product condition over a **proper nonempty
+subset** of A for some o, or over a proper
+nonempty subset of O_odd (the unit rows at
+balanced primes give none, and the (E*) rows at
+q ∈ U and unit rows at o ∈ O are already in the
+system); or a condition at some ℓ | E involving
+a gcd prime in the lower argument (no filed
+step forms one: (L*) puts gcd primes only in
+the upper argument). None is derived here, and
+none is claimed to exist. The inputs spent were
+only those the target allowed: the per-prime
+unit arguments at the overbalanced primes
+(spending each s₁² unit part) and the leftover
+cross symbols of the filed system — no new
+external input was introduced.
+
+## 6. Not attempted: (O-remaining), the (β-iii) survivor, (T-both-odd)
+
+**(O-remaining) is not re-attempted** in this
+filing: its Cycle 53 §5.5 named inputs (an
+equation outside {(E†ᵒ), (L*)/(Wᵒ), (U_o)} —
+an individual (o/q) evaluation, a product over a
+proper nonempty subset of A, or an L-prime
+condition with a gcd prime in the lower
+argument) stand unchanged, and no step of §§2–3
+adds an equation to that one-prime system (the
+per-prime assembly of §2 needs |O| ≥ 2 only for
+its scope statement; its Step S3 at a single o
+is Cycle 53's Step O2 verbatim). The **(β-iii)
+survivor** (Cycle 48 §4.3, T₁ > 1) is untouched
+throughout: every step here is at t = D exactly.
+**(T-both-odd) is not decided and not spoken
+to**, in one paragraph as Cycles 49–53 did:
+§§2–3 spend the exact equation 4uvt = s² + e at
+three kinds of primes — the divided equation's
+unit parts at the unbalanced gcd primes (Step
+E*, via the depths at primes of a square), the
+equation mod ℓ with the squareness of s² mod ℓ
+and s² ≡ 1 (mod 4) (Step L* and §3), and the
+divided equation's s₁² unit part at each
+overbalanced prime (Step S3) — while the
+relaxed (T-both-odd) equation has no tuple
+(u, v, e) at a square, no depths at gcd primes
+of a square, and no square residue to read
+mod ℓ or at any o. The brief's condition for
+including it (an argument speaking to the
+relaxed equation directly) is not met by any of
+§§2–3, so it is excluded from scope, and its
+status and missing input are unchanged from
+Cycle 53 §5.5/§6.
+
+
+## 7. Sanity gate (script multi_over.py; COMPUTED)
+
+File: `multi_over.json` — verdict
+"ALL CHECKS PASS". Boxes stated before the run
+(script docstring): complete enumeration (forcing
+4uv ≤ n+u+v) at the odd squares s², s odd ≤ 31
+(n ≤ 961, the Cycles 44–53 bounded box); controls
+at all odd n ≤ 999 plus n ∈ {20, 36}; the OM1/OM2
+abstract grid (P ⊆ {3, 5, 7, 11}, |P| ∈ {3, 4},
+overbalanced set O ⊆ P with |O| ≥ 2, α_o ∈ {1, 2}
+and δ_o ∈ {1, 2, 3} at o ∈ O, balanced set
+B ⊆ P ∖ O of any size with α_r ∈ {1, 2},
+β_r = 2α_r, U = P ∖ (O ∪ B) nonempty with
+α_q ∈ {1, 2, 3} and β_q ∈ {1, 2, 3},
+β_q < 2α_q, some unbalanced β_q odd; L-prime sets
+of size ≤ 2 from the odd primes ≤ 17 outside P,
+multiplicities f_ℓ ∈ {1, 2}, keeping only
+D·E ≡ 3 (mod 4)); the reciprocity pair sweep over
+all distinct odd prime pairs ≤ 2000. ~12 s wall.
+
+- **S (odd squares ≤ 961; the RED FLAG check).**
+  At all 16 odd squares s² (s odd, 1 ≤ s ≤ 31):
+  **zero** Type II tuples — reproducing the
+  Cycles 44–53 bounded-box datum. No tuple was
+  found, so no red flag arises and Theorem OM has
+  no square instance to be tested on in the box
+  (its steps are exercised on controls, part M1,
+  and its algebra on the abstract grids, parts
+  OM1–OM3 — labelled as abstract below).
+- **C (controls).** 502 values of n, **11,881**
+  Type II tuples — the Cycle 45–53 control total,
+  reproduced — all Fraction-verified through the
+  ET form (0 failures); known witnesses found
+  (20:(1,3,4) t=2, 33:(3,3,3) t=1, 63:(3,6,9)
+  t=1), so the enumerator is not vacuously
+  negative.
+- **M1 (the (E*) identity on genuine multi-prime
+  control tuples).** Exactly Cycle 51–53's M1:
+  control tuples with D* = gcd(n, e) having ≥ 2
+  distinct prime factors and t = D*: **2 tuples**
+  (n = 825, (1, 14, 15) and its swap, D* = 15),
+  carrying **2** prime instances q with
+  v_q(e) < v_q(n) and q ∤ uv, on both of which the
+  (E*) identity (−ẽ_q/q) = (D_q/q) holds exactly,
+  **0 failures**. Population small (2), stated
+  plainly, as in Cycles 51–53.
+- **GOM (genuine controls carrying the (O-multi)
+  hypotheses).** Control tuples carrying the
+  formal control analogue of §1's hypotheses
+  (t = D*, at least two r ∈ P* with v_r(n) even
+  and v_r(e) > v_r(n) — the overbalanced analogue,
+  v_r(n) playing the role of 2α_r — every other
+  r ∈ P* balanced-analogue (v_r(e) = v_r(n),
+  v_r(n) even) or unbalanced-analogue
+  (v_r(e) < v_r(n)), at least one
+  unbalanced-analogue r, some unbalanced-analogue
+  r with v_r(e) odd, r ∤ uv for all r ∈ P*):
+  **0 tuples**. So — the honest note the target
+  requires — **0 genuine controls carry the
+  (O-multi) hypotheses**, and the algebra of
+  §§2–3 is verified instead on the constructed
+  abstract grids OM1–OM3 below, **labelled as
+  abstract configurations, not genuine tuples**.
+  Theorem OM's proof does not rest on the box.
+- **OM1 (the F2-linear algebra of the (O-multi)
+  symbol system WITH all cross unknowns, one unit
+  row per overbalanced prime, and all reciprocity
+  links — the computational form of §§2–3;
+  ABSTRACT grid).** Unknowns x_{r,ℓ} as in the
+  Cycle 51–53 grids; y_{o,q} ((o/q)) and z_{o,q}
+  ((q/o)) for o ∈ O, q ∈ U; c_{o,o′} ((o′/o)) for
+  ordered pairs o ≠ o′ in O. Rows: (L*) per ℓ
+  with coefficients m_r mod 2 (0 at every
+  r ∈ O ∪ B); reduced (E†^multi) per q ∈ U:
+  Σ_ℓ f_ℓ x_{q,ℓ} + Σ_{o∈O} (δ_o mod 2) y_{o,q}
+  = c_q (mod 2), c_q as in the earlier grids; the
+  unit row per o ∈ O: Σ_{q∈U} (β_q mod 2) z_{o,q}
+  + Σ_{o′≠o} (m_{o′} mod 2) c_{o,o′} = (o−1)/2
+  (mod 2) — every cross coefficient is
+  m_{o′} mod 2 = 0, the F2 shadow of Step S2;
+  the reciprocity links y_{o,q} + z_{o,q} =
+  ((o−1)/2)((q−1)/2) (mod 2); and the cross
+  reciprocity links c_{o,o′} + c_{o′,o} =
+  ((o−1)/2)((o′−1)/2) (mod 2). Tallied by class
+  (E mod 4, N_Odd parity) over **125,820
+  configurations**: consistent configurations
+  occur **only** in the surviving class
+  (E ≡ 3 (mod 4), N_Odd odd) — **1,200
+  configurations there, all 1,200 consistent** —
+  and **0 consistent configurations in every
+  other class** (E ≡ 1 (mod 4), N_Odd even:
+  57,600 configurations; E ≡ 1 (mod 4), N_Odd
+  odd: 65,520; E ≡ 3 (mod 4), N_Odd even: 1,500).
+  This is the machine check of Theorem OM's case
+  split, including the §3 obstruction: in the
+  surviving class the full filed system, all
+  unit rows, cross symbols and links included,
+  admits an assignment in every grid
+  configuration.
+- **OM2 (the E = 1 case of the (O-multi) system,
+  §3 Step E1; ABSTRACT grid).** All OM1
+  configuration data (P, O, B, α, β, δ) with
+  D ≡ 3 (mod 4): **14,040 configurations**, the
+  F2 system with unknowns y_{o,q}, z_{o,q},
+  c_{o,o′}, rows Σ_{o∈O} (δ_o mod 2) y_{o,q}
+  = (q−1)/2 (mod 2) per q ∈ U, the unit rows and
+  the reciprocity and cross links of OM1 —
+  **inconsistent in every one: 0 consistent
+  configurations**, as Step E1 proves in general.
+- **OM3 (the §2 Step S1 separation identity,
+  integer form; ABSTRACT grid).** For every OM1
+  configuration and every q ∈ U: **30,240 prime
+  instances**, in every one the gcd part of ẽ_q,
+  ∏_{r≠q} r^{β_r}, equals D_q · ∏_{o∈O} o^{δ_o},
+  ∏_{r≠q} r^{m_r} · ∏_{o∈O} o^{δ_o}, **as
+  integers — 0 failures**. This is Step S1's
+  verdict (the exponent difference β_r − m_r is
+  δ_r at overbalanced r and 0 elsewhere) checked
+  without any symbol manipulation.
+- **J (the reciprocity identities).** For **all
+  90,902 pairs** of distinct odd primes q, ℓ
+  ≤ 2000, by Euler's criterion (exact integer
+  powering): (ℓ/q) = (q/ℓ)·(−1)^{((q−1)/2)((ℓ−1)/2)},
+  and (−1/q) = (−1)^{(q−1)/2} for all 302 odd
+  primes q ≤ 2000 — **0 failures**. This checks
+  the exact derived forms §§2–3 rely on; the
+  proofs of §§2–3 stand on reciprocity itself,
+  not on this sweep.
+
+## 8. Rule 2 scan, provenance, hashes
+
+- `multi_over.py` — scan `multi_over_scan.txt`
+  (scanner `rule2_scan.py`, copied unchanged from
+  cycle53/gateb, byte-identical by `cmp`), run
+  **before** the scored run, and the script was
+  not modified between its scored run and this
+  filing. Every hit named: AST float literals
+  **none**; AST Div nodes **none** (all divisions
+  are `//` integer divisions, `Fraction`
+  constructions, or modular inverses via
+  `pow(a, (p - 1) // 2, p)` — exact; the F2
+  elimination is integer XOR arithmetic). Grep
+  float hits (8) are the shebang, the docstring
+  provenance line, two docstring reciprocity
+  lines, the ET helper's docstring, the F2
+  helper's docstring, a docstring line of the
+  grid generator, and the output-file path
+  string — none is floating-point arithmetic.
+  Bounds hits (18): the factoriser's and prime
+  sieve's trial division, and the **stated**
+  boxes of §7 (s ≤ 31; odd n ≤ 999 plus {20, 36};
+  the OM-grid prime pool P ⊆ {3,5,7,11}, L-primes
+  ≤ 17, α ≤ 3, β ≤ 3, δ ≤ 3, f ≤ 2; reciprocity
+  primes ≤ 2000) and the enumeration bounds,
+  which are the proved forcing 4uv ≤ n+u+v, i.e.
+  completeness bounds, not caps; no scored claim
+  rests on a box (Theorem OM is proved in §§2–3;
+  OM1–OM3 check its algebra on the stated finite
+  grids, whose ranges are check grids, not
+  hypotheses of the proof). Truncation hits (31):
+  ordinary returns, the sieve's `break` on a
+  found divisor (exact primality test), the ET
+  helper's early `False` returns on failed
+  divisibility (a check, not a search
+  truncation), the F2 elimination's pivot-search
+  `break`/`continue` (exact linear algebra, no
+  approximation), and `continue`s skipping
+  out-of-scope tuples, configurations failing a
+  stated hypothesis (unbalanced β_q < 2α_q, the
+  odd-β condition, the filed D·E ≡ 3 (mod 4)
+  condition, the OM2 D ≡ 3 (mod 4) condition), or
+  primes failing a stated hypothesis, as labelled
+  in §7. Defaults hits (1): a `dict.setdefault`
+  initialising an OM1 tally entry's counters to 0
+  (bookkeeping for the class tally; it substitutes
+  no data value on any verdict path) — no data
+  loads, no fallbacks on data, no exception
+  handlers, no randomness, no environment reads.
+- Files (SHA-256): multi_over.py
+  0aba51bf6f72feb61b2b734606f2d8f5b86f8ed25a6745555598026d94d2d65c
+  (23,419 B); multi_over.json
+  07afd54cedd1f42fd9294982f8690ccd3e3bc55ceed94055ebfae81b6be1c47c
+  (1,352 B); multi_over_scan.txt
+  c406ff3c1724e92876014a10d41559bde4687b15c117733b390e4d6de0b4162f
+  (2,109 B); rule2_scan.py
+  c8876efc843637c75aa3b5c96554ea645addaac05f0fa3b0b11962bd39c2210
+  (copied from cycle53/gateb, byte-identical).
+- Fidelity (Mechanism Rule 1): status per
+  component as in the header — the scope verdict
+  of §2 (Steps S1–S3), Theorem OM and its
+  obstruction statement are PROVEN (complete
+  proofs in §§2–3, checkable without the code;
+  their single external input, quadratic
+  reciprocity for odd primes with its supplement,
+  is derived to the exact forms used and
+  machine-checked in §7 J); the §7 tallies are
+  COMPUTED (single deterministic computation; the
+  tuple verification inside it is double-pathed in
+  aggregate, ET Fraction form plus the matching
+  11,881 total of Cycles 45–53). No coordinator
+  sign-off has been sought. UNSIGNED.
+- Fidelity: SIGNED — coordinator, Cycle 54,
+  Rule 1 (non-author checker). Checks itemised:
+  the §1 definitions and carried facts re-read
+  against Cycle 50 §5.1–§5.2 (m, D_q, ẽ_q
+  verbatim in substance) and Cycle 53 §§5.1–5.5
+  (Steps O1/O2, Theorem O, the (O-remaining)
+  obstruction standard); the D non-square ⟺
+  some unbalanced β odd equivalence re-derived
+  from the displayed m-parities. §2 re-derived
+  line by line: Step S1's exponent comparison
+  (β_r − m_r = δ_r at overbalanced r, 0
+  elsewhere) from the §1 factorisations; Step
+  S2's row-by-row enumeration — the only
+  occurrence of a cross symbol (o₂/o₁) is
+  inside (U_{o₁})'s expansion of D_{o₁}, at the
+  even exponent m_{o₂} = 2α_{o₂}, where it is
+  exactly 1 as a sign; Step S3's per-prime unit
+  argument (Cycle 53 §5.3 at each o, the other
+  overbalanced factors dropping by S2), the
+  (U_o′) expansion, the reciprocity evaluation
+  Xprod_o = (−1/o)·(−1)^{((o−1)/2)·N₃}, and the
+  global N₃ parity (decided by D mod 4, since
+  m_r is even off U) — the table of §2 Step S3
+  matches Cycle 53 §5.3's values in the
+  one-prime specialisation. §3 re-derived: the
+  (W^multi) reduction (exponents m_r, factors
+  at O ∪ B equal to 1 by evenness), the
+  aggregate ∏_{q∈U} X_q^{β_q} =
+  ∏_{o : δ_o odd} Xprod_o, both closed E cases
+  and Step E1 (each sign checked against the
+  S3 table, including the E = 1 row: N₃ odd,
+  every Xprod_o = +1, right product −1). The
+  §3 obstruction assignment re-verified
+  directly: with (o/q₀) = −1 iff o ≡ 3 (mod 4)
+  at one fixed q₀ ∈ A and +1 elsewhere, every
+  Xprod_o takes Step S3's prescribed value,
+  every unit row holds (N₃ even in this class),
+  the (W^multi) demand is met exactly, and the
+  cross-link construction satisfies its links
+  by construction while touching no row at odd
+  exponent — the filed system is consistent in
+  the surviving class, as stated. The script
+  was re-run by the coordinator:
+  multi_over.json BYTE-IDENTICAL after the
+  re-run (SHA-256 07afd54c…, matching §8), ALL
+  CHECKS PASS, with the tallies read directly
+  from the JSON (OM1: 125,820 configurations,
+  consistent only in the surviving class,
+  1,200/1,200 there and 0 in the other three
+  classes 57,600 + 65,520 + 1,500; OM2 14,040,
+  0 consistent; OM3 30,240 instances, 0
+  failures; S 0 tuples; C 11,881 controls,
+  0 ET failures; M1 2/2; GOM 0 genuine controls
+  carrying the (O-multi) hypotheses, recorded
+  plainly; J 90,902 pairs, 0 failures). File
+  SHAs recomputed — multi_over.py 0aba51bf…,
+  multi_over_scan.txt c406ff3c…, rule2_scan.py
+  c8876efc… (byte-identical to Cycle 53's
+  scanner) — all MATCH §8; mtimes confirm the
+  scan was filed before the scored run and the
+  script unmodified between run and filing.
+  The verdict signed is exactly the header's:
+  §2's scope verdict, Theorem OM and its
+  obstruction PROVEN; §7 COMPUTED; the
+  surviving class is exactly (O-multi-
+  remaining) as §4 names it, and (O-remaining),
+  the (β-iii) survivor and (T-both-odd) are
+  untouched, as §§5–6 state.
+- Novelty note: no novelty claim is made.
+  Nothing public was made of any part of this
+  work. No file outside cycle54/gateb/ was
+  created or edited, and nothing was staged to
+  the laptop.
+
+## Proposed registry integration
+
+For the coordinator to integrate into CHECKPOINT.md
+(this line does not edit it):
+
+- **Uniform square theorem entry: update.** Type II
+  at odd squares, pure branch (β), surviving case
+  D = gcd(s², e) non-square, 4D²−5D ≤ s²: the
+  **residual subcase t = D (T₁ = 1) at multi-prime D
+  is CLOSED in the (O-multi) scope outside one
+  parity class** (Cycle 54 §§2–4): |P| ≥ 2, two or
+  more overbalanced primes (set O, δ_o = β_o − 2α_o
+  ≥ 1 at each), every other prime unbalanced or
+  balanced, some unbalanced β odd (equivalently D
+  non-square in this scope). Mechanism: the
+  separation at q ∈ U fails at the overbalanced
+  primes only, with leftover exactly
+  ∏_{o∈O} (o/q)^{δ_o} (Step S1); cross symbols
+  between two overbalanced primes appear only
+  inside a unit row, at the even exponent
+  m_{o′} = 2α_{o′}, and drop (Step S2); each unit
+  row (U_o) therefore evaluates its own aggregate
+  Xprod_o = ∏_{q∈A} (o/q) independently, the only
+  shared input being the parity of
+  N₃ = #{q ∈ A : q ≡ 3 (mod 4)}, decided by
+  D mod 4 (Step S3: Xprod_o = +1 at o ≡ 1 (mod 4)
+  always; at o ≡ 3 (mod 4), −1 if E ≡ 3 (mod 4),
+  +1 if E ≡ 1 (mod 4) or E = 1). The coupling
+  (W) sees only ∏_{o : δ_o odd} Xprod_o, so:
+  E ≡ 1 (mod 4) closed for all δ, o; E = 1 closed
+  for all δ, o; E ≡ 3 (mod 4) closed iff
+  N_Odd = #{o ∈ O : δ_o odd, o ≡ 3 (mod 4)} is
+  even. The surviving class **(O-multi-remaining)**
+  is exactly: E > 1, E ≡ 3 (mod 4), N_Odd **odd**
+  — there the forced product is −1, precisely the
+  sign (W) demands, and the filed system
+  {(E†^multi), (L*)/(W^multi), (U_o) for all
+  o ∈ O, reciprocity} is PROVEN consistent
+  (abstract grid: consistent in 1,200/1,200
+  configurations of that class, 0 in every other
+  class, of 125,820). The uniform theorem
+  therefore stands or falls with: pure branch (β)
+  with D non-square and D ≤ s — split into the
+  (β-iii) survivor (Cycle 48 §4.3) and the residual
+  t = D case at **multi-prime D with at least one
+  overbalanced prime**, narrowed to: (O-remaining)
+  exactly one overbalanced prime with δ odd,
+  o ≡ 3 (mod 4), E > 1, E ≡ 3 (mod 4) (Cycle 53
+  §5.5, not re-attempted); and (O-multi-remaining)
+  two or more overbalanced primes with E > 1,
+  E ≡ 3 (mod 4) and an odd number of overbalanced
+  primes o with δ_o odd and o ≡ 3 (mod 4) — and
+  (T-both-odd). Next missing inputs, named: for
+  (O-multi-remaining), an equation outside the
+  filed system — concretely an individual
+  cross-symbol evaluation (o/q) for some
+  o ∈ O_odd, q ∈ A, a product condition over a
+  proper nonempty subset of A for some o or over
+  a proper nonempty subset of O_odd, or a
+  condition at an L-prime with a gcd prime in the
+  lower argument (Cycle 54 §5); for (O-remaining),
+  the Cycle 53 §5.5 inputs, unchanged; for the
+  (β-iii) survivor, a non-monomial construction
+  or an r-to-gcd-prime coupling (Cycle 48 §5.3).
+- **13 odd squares entry:** unchanged in status —
+  the t = D subcase is now additionally closed at
+  multi-prime D in the (O-multi) scope outside
+  the one named parity class (Cycle 54);
+  complete-enumeration zero at all 13 stands
+  (re-derived COMPUTED in the ≤ 961 box by
+  Cycle 54 §7 S), per-rep status unchanged
+  (Cycle 42, DECIDED).
+- The 38 reps' per-rep status is unchanged (Cycle
+  42, DECIDED); this line adds no witness, removes
+  none, and makes no statement about Erdős–Straus
+  at any n. Every rep involved has ordinary ES
+  solutions; this filing is about the Gate B
+  varying-divisor framework only.

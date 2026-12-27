@@ -1,0 +1,9 @@
+{
+  "source_doi": "10.5281/zenodo.20802552",
+  "source_filename": "verify_lemmaA1.py",
+  "source_sha256": "4f19e474acc9aea2150f5705f003649cc9bbbeee964cad13b96f7cd26a9b64b3",
+  "function": "good_profile",
+  "witnesses_checked": 324,
+  "all_passed": true,
+  "note": "Independent implementation check, not independent mathematical peer review."
+}

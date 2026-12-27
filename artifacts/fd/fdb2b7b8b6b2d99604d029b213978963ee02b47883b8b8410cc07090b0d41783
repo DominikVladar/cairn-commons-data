@@ -1,0 +1,344 @@
+status: PROVEN
+provenance: cycle 64, gateb, script ~/workspace/erdos-straus-pilot/cycle64/gateb/verify_jacobi.py
+recompute: cd ~/workspace/erdos-straus-pilot/cycle64/gateb && python3 verify_jacobi.py
+
+# Cycle 64 — Gate B: (T-both-odd) via the missing link (ML-62b) — CLOSED
+
+**Outcome: (T-both-odd) is decided, in the contradiction form
+of (ML-62b).** The relaxed equation has no solution at an even
+square. The proof is elementary and complete in §§3–5 below:
+a descent (§3) reduces any relaxed solution to one with
+gcd(E/4, UV) = 1, and at a coprime solution a Jacobi-symbol
+computation (§4) gives the symbol (−E/4 / UV) two conflicting
+values, +1 from the equation and −1 from reciprocity. The
+header status PROVEN is for that in-file, statement-level
+proof over the filed equations; it is labelled exactly as
+such, rests on no computation, and awaits the coordinator's
+Rule 1 sign-off (this line claims none). The script in the
+header is a second-path check of the two load-bearing steps
+only; its own status is COMPUTED and it is fenced in §6.
+Nothing here speaks to (O-remaining) or (O-multi-remaining)
+(not this line's target), to (T-odd), or to Erdős–Straus at
+any n: every Gate B rep has ordinary ES solutions, and this
+filing adds no witness and removes none.
+
+fidelity: definitions re-read at source by this worker —
+cycle43/gateb/FINDINGS.md §1 (Type II, verbatim: "Type II ⇔
+∃ u, v, e: e | u+v and 4uv | n+e", with "t = (n+e)/(4uv) ∈ ℕ")
+and §3 (Lemma B and its iteration, quoted verbatim in §1
+below); cycle62/wild62b/FINDINGS.md §2 (the (T-both-odd)
+target statement) and §4 (the (ML-62b) statement, quoted
+verbatim in §1 below), with cycle62/wild62b/
+rules_inventory.json (rules R11/R12: R12 is the only rule
+producing a RELAXED_BOTH_ODD object; no rule consumes one);
+cycle63/gateb/FINDINGS.md §7 and its remainder section
+((T-both-odd) "not attempted", "untouched and not spoken
+to"; remainder = (O-remaining) + (O-multi-remaining) +
+(T-both-odd), all three named inputs of Cycle 53 §5.5 /
+Cycle 54 §5 scoped in Cycles 62–63). Coordinator sign-off
+is the coordinator's to add.
+
+## 1. Scoping: (ML-62b) against Lemma B's disjunct
+
+**Production site (filed, verbatim).** Cycle 43 §3, Lemma B
+iteration at an even square n = s², s even: the halving
+descent terminates "at a tuple for N = (s/2ʲ)², some j ≥ 0,
+whose parameters are not both even", in exactly one of two
+configurations, the second being:
+
+> "(T-both-odd) some j < v₂(s): N still an even square,
+> U, V both odd, 4 | E, E | U+V, N+E = 4UVT. Dividing by 4:
+> UVT = N/4 + E/4 with E/4 | (U+V)/4 — a solution of the
+> *relaxed* equation (the factor 4 missing from the
+> divisibility) at the square N/4."
+
+**The missing link (filed, verbatim).** Cycle 62 §4:
+
+> "(ML-62b) A proved implication whose hypotheses are
+> satisfied by a relaxed solution (U, V, E, T, N) —
+> U, V odd, 4 | E, N an even square, UVT = N/4 + E/4,
+> E/4 | (U+V)/4 — and whose conclusion decides it: either
+> a contradiction (no such solution), or a lift of the
+> relaxed solution to a genuine Type II tuple (to which
+> R13–R17 could then apply), or a second independent
+> residue/valuation condition on the relaxed equation
+> conflicting with a first one."
+
+**Discrepancy note (filed version used).** The Cycle 64
+target text in CHECKPOINT.md (§"Cycle 64 targets", item 2)
+names (ML-62b) but does not state the equation; the
+paraphrase in this line's tasking omitted two filed
+components — "N an even square" and the undivided
+hypothesis E | U+V (equivalently, that (U+V)/4 in the
+divided divisibility is an integer, i.e. 4 | U+V, which
+Lemma B's stage data carries explicitly). The filed
+version above is what is used throughout. The omission
+matters: §5 notes a relaxed solution with N/4 not a
+square, so "N an even square" is load-bearing, and §3
+uses E | U+V in its undivided form.
+
+**Exactly which hypotheses the relaxed solution carries**
+(used in §§3–5, nothing else): positive integers
+U, V, E, T, N with
+
+- (H1) U, V odd;
+- (H2) 4 | E; write e₁ = E/4 ≥ 1;
+- (H3) N an even square; write N = 4M² with M ≥ 1 an
+  integer (N = (2M)²; in Lemma B's notation M = s/2^{j+1});
+- (H4) E | U+V (hence 4 | U+V and e₁ | (U+V)/4);
+- (H5) UVT = N/4 + E/4, i.e. UVT = M² + e₁
+  (equivalently N + E = 4UVT).
+
+**Exactly which conclusion forms close (T-both-odd):**
+the three (ML-62b) forms quoted above. This attempt takes
+the first form — contradiction — reached through the
+third form's mechanism: §4 derives a second, independent
+residue condition on the relaxed data (a Jacobi-symbol
+identity forced by reciprocity) that conflicts with the
+first (the quadratic-residue condition the equation itself
+forces at every prime dividing UV). No lift is claimed
+and none is needed. Closing (T-both-odd) removes exactly
+that disjunct from Lemma B's reduction: Type II at even
+squares is then reduced to (T-odd) alone. (T-odd) — an
+odd-square Type II tuple — is NOT decided by anything
+here, and the Gate B uniform statement is not claimed.
+
+## 2. The attempt, in one paragraph
+
+Two steps. (§3, descent) If a prime p divides both e₁ and
+U, then p divides V, M and p² divides e₁, and dividing
+(U, V, e₁, M) by (p, p, p², p) yields a strictly smaller
+relaxed solution; iterating, any relaxed solution descends
+to one with gcd(e₁, UV) = 1. (§4, Jacobi) At a coprime
+solution, M² ≡ −e₁ (mod p) at every prime p | UV makes
+−e₁ a nonzero square mod p, so the Jacobi symbol
+(−e₁ / UV) equals +1; but reciprocity, using V ≡ −U both
+mod e₁'s odd part and mod 4, evaluates the same symbol to
+−1. Contradiction. Hence no relaxed solution exists.
+
+## 3. Descent lemma (PROVEN, in-file)
+
+**Lemma D.** Let (U, V, E, T, N) satisfy (H1)–(H5) and let
+p be an odd prime dividing both e₁ and U. Then p | V,
+p | M, p² | e₁, and (U/p, V/p, E/p², T, N/p²) again
+satisfies (H1)–(H5) (with e₁′ = e₁/p², M′ = M/p), and
+U/p + V/p < U + V.
+
+**Proof.** (1) p | V: e₁ | (U+V)/4 by (H4), so e₁ | U+V,
+so p | U+V, and p | U gives p | V. (2) p | M:
+M² = UVT − e₁ by (H5); p | UV (by p | U) and p | e₁, so
+p | M², so p | M. (3) p² | e₁: p² | UV (p divides each of
+U, V), hence p² | UVT; p² | M² (by (2)); so
+p² | UVT − M² = e₁. (4) The descended data: U/p, V/p are
+odd (p odd); E/p² = 4e₁′ with e₁′ = e₁/p² ≥ 1 an integer
+by (3); N/p² = 4(M/p)² is an even square; the equation
+(U/p)(V/p)T = UVT/p² = (M² + e₁)/p² = (M/p)² + e₁′ is
+(H5); and (H4) for the descended data, in genuine form
+(E/p²) | (U+V)/p, is equivalent after multiplying both
+sides by p to (E/p) | (U+V), which holds because E/p is a
+divisor of E (p | e₁) and E | U+V by (H4) — transitivity
+of divisibility. In particular 4 | (U/p + V/p), so the
+divided form e₁′ | ((U/p + V/p))/4 is meaningful and
+holds. (5) U/p + V/p = (U+V)/p ≤ (U+V)/3 < U+V. ∎
+
+**Iteration.** Starting from any relaxed solution, apply
+Lemma D while some prime divides gcd(e₁, U). Each
+application strictly decreases the positive integer U+V,
+so the process terminates, at a relaxed solution with no
+prime dividing both e₁ and U. That terminal solution has
+gcd(e₁, UV) = 1: a prime dividing e₁ and UV divides U or
+V; if it divides V it divides U by step (1)'s argument
+(e₁ | U+V), and either way it divides both e₁ and U,
+contrary to termination. ∎
+
+## 4. Jacobi lemma (PROVEN, in-file)
+
+**Lemma J.** No relaxed solution (H1)–(H5) has
+gcd(e₁, UV) = 1.
+
+**Proof.** Suppose gcd(e₁, UV) = 1. Write n = UV and
+e₁ = 2^f · m with f ≥ 0 and m ≥ 1 odd.
+
+Preliminaries. 4 | U+V by (H4) and V ≡ −U (mod 4), so
+n = UV ≡ −U² ≡ −1 ≡ 3 (mod 4) (an odd square is ≡ 1
+(mod 4)); in particular (n−1)/2 is odd. Also m | U+V
+(m | e₁ and e₁ | U+V), so V ≡ −U (mod m), and
+gcd(U, m) = gcd(V, m) = 1 (since m | e₁ and
+gcd(e₁, UV) = 1).
+
+(i) The equation forces (−e₁ / n) = +1 (Jacobi symbol).
+For every prime p | n: p | U or p | V, and (H5) gives
+p | M² + e₁, i.e. M² ≡ −e₁ (mod p). Also p ∤ e₁
+(coprimality), so −e₁ ≢ 0 (mod p); and p ∤ M, for
+p | M with p | M² + e₁ would give p | e₁. Hence −e₁ is
+a nonzero square mod p, the Legendre symbol
+(−e₁ / p) = 1, and the Jacobi symbol — the product of
+these over the prime factorisation of n — is +1.
+
+(ii) Reciprocity forces (−e₁ / n) = −(2/n)^f.
+(−e₁ / n) = (−1/n)·(e₁/n). Since n ≡ 3 (mod 4),
+(−1/n) = −1. Split (e₁/n) = (2/n)^f · (m/n). For the
+odd part, Jacobi reciprocity with (n−1)/2 odd gives
+(m/n) = (n/m)·(−1)^{(m−1)/2}. Mod m, UV ≡ −U² (above),
+so (n/m) = (−1/m)·(U/m)² = (−1)^{(m−1)/2} · 1
+= (−1)^{(m−1)/2}, using gcd(U, m) = 1 so (U/m)² = 1.
+Hence (m/n) = (−1)^{(m−1)/2}·(−1)^{(m−1)/2} = 1 (also
+trivially true if m = 1), and (−e₁/n) = −(2/n)^f.
+
+(iii) But (2/n)^f = 1 under (H1)–(H5), in all cases.
+If f is even, (2/n)^f = (±1)^f = 1. If f is odd, then
+e₁ is even, so (U+V)/4 = e₁·k (where k = (U+V)/E ≥ 1)
+is even, so U+V ≡ 0 (mod 8), so V ≡ −U (mod 8) and
+n = UV ≡ −U² ≡ −1 ≡ 7 (mod 8) (an odd square is ≡ 1
+(mod 8)); for n ≡ ±1 (mod 8) the Jacobi symbol
+(2/n) = +1, hence (2/n)^f = 1.
+
+(i) and (ii)–(iii) give +1 = −1, a contradiction. ∎
+
+## 5. Assembly (PROVEN, in-file) and scope fences
+
+**Theorem (T-both-odd closed).** There is no relaxed
+solution (U, V, E, T, N) satisfying (H1)–(H5). Hence the
+(T-both-odd) disjunct of Cycle 43 Lemma B's iteration
+never occurs: every Type II closed-form tuple at an even
+square descends, after finitely many both-even halvings,
+to (T-odd) — an odd-square Type II tuple.
+
+**Proof.** Any relaxed solution descends by §3 to one
+with gcd(e₁, UV) = 1, which §4 excludes. ∎
+
+This is (ML-62b) in its contradiction form, proved from
+the filed rule set's production site (Lemma B, R12) plus
+elementary exact arguments (divisibility descent and
+Jacobi reciprocity) only; no filed rule needed to consume
+the relaxed object, which is exactly the gap Cycle 62
+machine-checked (0 of 18 rules consume RELAXED_BOTH_ODD,
+0 produce its negation) — the implication is new, and it
+is an implication about the equation, not a composition
+of filed rules, so it does not contradict Cycle 62's
+bounded negative, which is fenced to chains over the
+18-rule set.
+
+Fences, exactly:
+- Squareness is used at exactly one point: (H3), the
+  existence of the integer M with M² = N/4, which §4(i)
+  reads modulo the primes dividing UV. It is essential:
+  without it relaxed solutions exist — e.g. the filed
+  both-odd Type II witness (u, v, e) = (1, 3, 4) at
+  n = 20 (Cycle 43 §3) is a relaxed solution in divided
+  form (UVT = 6 = 5 + 1 = N/4 + E/4 with T = 2, and
+  E/4 = 1 | (1+3)/4 = 1) at N/4 = 5, not a square. The
+  theorem is therefore a statement about squares, not
+  about the relaxed equation in general, and it does not
+  touch the both-odd witnesses at non-square n ≡ 0
+  (mod 4) that Cycle 43 §3 records (565 in its
+  population).
+- T is used only through (H5); no bound on T, U, V, E
+  or N is assumed anywhere in §§3–5.
+- (T-odd) stands exactly as before (its missing input,
+  Cycle 43 §5.2, is unchanged). (O-remaining) and
+  (O-multi-remaining) are not spoken to. The Gate B
+  uniform theorem is NOT decided by this filing: with
+  (T-both-odd) removed, it stands or falls with the
+  odd-square case for both shapes, as Cycle 43 left it.
+
+## 6. Verification (COMPUTED, second path only)
+
+`verify_jacobi.py` (integer arithmetic only) checks the
+two load-bearing steps of §§3–4 on finite ranges; it is
+a sanity gate, not part of the proof. Run after the
+Rule 2 scan of §7 was filed. Output, verbatim:
+
+- Part A (Lemma J's symbol identity): all odd U, V ≤ 99
+  with 4 | U+V and every e₁ | (U+V)/4 with
+  gcd(e₁, UV) = 1 — 4,630 (U, V, e₁) cases: the directly
+  computed Jacobi symbol (−e₁ / UV) equals −1 in all
+  4,630, and in the 1,398 cases with v₂(e₁) odd,
+  UV ≡ 7 (mod 8) in all, confirming step (iii)'s
+  mod-8 claim on the checked range.
+- Part B (Lemma D, step (4)): all odd U, V ≤ 45 and
+  E ∈ {4, 8, …, 180} with E | U+V — 14 (U, V, E, p)
+  cases with p | e₁, p | U, p² | e₁: p | V and
+  (E/p²) | (U/p + V/p) hold in all 14. (14 is small
+  because the hypotheses are restrictive at this range;
+  the step is proved in §3 and the check is a guard
+  against a transcription slip, nothing more.)
+- Verdict line: "ALL CHECKS PASS".
+
+## 7. Rule 2 scan, provenance, hashes
+
+- `verify_jacobi.py` — scan `verify_jacobi_scan.txt`
+  (scanner `rule2_scan.py`, copied unchanged from
+  cycle43/gateb; raw output `verify_jacobi_scan_raw.txt`),
+  filed BEFORE the scored run. AST: float literals none,
+  true-division nodes none. Every grep hit is named in
+  the scan file with its effect: (a) 4 hits — the shebang
+  and docstring prose ("(U+V)/4", "E/4", "(E / p^2)"),
+  no float arithmetic anywhere (the code uses %, //, *
+  only), effect nil; (b) 12 hits — exactly the bounds
+  stated in §6 (Part A: U, V < 100, e₁ a divisor of
+  (U+V)/4; Part B: U, V < 46, E ≤ 180, sieve limit 180),
+  effect: the §6 checks are fenced to those ranges and
+  the proof is not; (c) 13 hits — ordinary returns and
+  scope-filter `continue`s (the hypotheses of the steps
+  being checked), no truncated range, effect nil;
+  (d) defaults/fallbacks: 0 hits. No exception handlers,
+  no environment reads, no randomness.
+- Files (SHA-256): verify_jacobi.py
+  b5272245311aba34a8483318ea1ffba67d8ddbaed969d224f8ea8c595b92d348
+  (3,678 B); verify_jacobi_scan.txt
+  5675bb8116dc2c625117ff4a5cd43f03e87c56b52abaf8051268fbc9a2d36d52
+  (2,029 B); verify_jacobi_scan_raw.txt
+  a81ce4f3a43dd10ac9aad9236d8583d325de9b281ee2c77aa6adcdd2c93d6231
+  (1,118 B); rule2_scan.py
+  c8876efc843637c75aa3b5c96554eae645addaac05f0fa3b0b11962bd39c2210
+  (1,678 B; byte-identical to cycle43/gateb's scanner).
+- Novelty record: no novelty claim is made; (ML-62b)
+  asked for a proved implication of exactly this shape,
+  and this filing supplies one. No file outside
+  cycle64/gateb/ was created or edited. Nothing public.
+
+## Proposed registry integration
+
+For the coordinator to integrate into CHECKPOINT.md
+(this line does not edit it):
+
+- **(T-both-odd): DECIDED — no relaxed solution exists
+  at any even square (Cycle 64, Gate B, §§3–5, PROVEN
+  in-file, Rule 1 sign-off pending).** The (ML-62b)
+  missing link is supplied in its contradiction form:
+  descent on primes dividing both E/4 and U (Lemma D)
+  reduces to gcd(E/4, UV) = 1, where the Jacobi symbol
+  (−E/4 / UV) is +1 by the equation and −1 by
+  reciprocity (Lemma J). Lemma B's reduction of Type II
+  at even squares now terminates only in (T-odd).
+  Gate B remainder after this filing: (O-remaining) +
+  (O-multi-remaining) + (T-odd) (the odd-square case,
+  both shapes) — (T-both-odd) leaves the remainder list.
+
+## Coordinator Rule 1 sign-off (Cycle 64)
+
+fidelity: signed by the Cycle 64 coordinator — definitions re-read at
+source: cycle43/gateb/FINDINGS.md §3 (Lemma B and its iteration; the
+relaxed equation as filed there carries "N still an even square" and
+the undivided E | U+V, confirming this line's discrepancy note — the
+filed version is the one proved against) and cycle62/wild62b/
+FINDINGS.md §4 ((ML-62b) verbatim; this filing supplies its
+contradiction form). The proof was re-derived line by line by the
+coordinator: Lemma D steps (1)–(5) (including the descended (H4) via
+E/p | U+V by transitivity, and 4 | U′+V′ from 4 | E′ | U′+V′);
+termination and the gcd(e₁, UV) = 1 conclusion; Lemma J (i)
+(p ∤ M is automatic from coprimality), (ii) (the reciprocity
+computation (m/n) = 1 via (n/m) = (−1)^{(m−1)/2} and (U/m)² = 1),
+(iii) (f odd ⇒ U+V ≡ 0 (mod 8) ⇒ UV ≡ 7 (mod 8) ⇒ (2/UV) = +1).
+The n = 20 fence checks: (1, 3, 4) satisfies the divided relaxed
+equation at N/4 = 5, not a square, so (H3) fails there and no
+conflict with Cycle 43 §3's witnessed population arises. Second
+path re-run by the coordinator: python3 verify_jacobi.py →
+PART A PASS (4,630 cases; 1,398 odd-v₂ cases all ≡ 7 (mod 8)),
+PART B PASS (14 cases), ALL CHECKS PASS; FINDINGS.md SHA-256
+08a3d29f… and verify_jacobi.py SHA-256 b5272245… match the values
+recorded in §7. Status confirmed: PROVEN (in-file, statement level
+over the filed equations), exactly as labelled. (T-both-odd) is
+DECIDED; the Gate B registry entry is updated in place in the
+Cycle 64 synthesis edit.

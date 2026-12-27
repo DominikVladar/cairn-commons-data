@@ -1,0 +1,13 @@
+#!/bin/sh
+# Build the Lean component of this bundle.
+# Requirements: Lean 4.36.0 on PATH (e.g. via elan:
+#   elan toolchain install leanprover/lean4:v4.36.0).
+# Core Lean only; no Mathlib, no other dependencies.
+# Run from this evidence/ directory.
+set -e
+cd "$(dirname "$0")"
+lean -o SieveBeta.olean SieveBeta.lean
+LEAN_PATH=. lean -o SieveBetaWitness.olean SieveBetaWitness.lean
+echo "BUILD OK"
+# Expected output of the second command includes exactly:
+#   'sieveBeta151_5_witness' depends on axioms: [propext, Quot.sound]

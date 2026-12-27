@@ -1,0 +1,18 @@
+{
+  "platform": "TheoremOS",
+  "status": "evaluated_passed",
+  "solutionCommit": "08ab20567f74c59ee0ee14986d6f1c1027a18944",
+  "sourceSha256": "7cbfdcf55f8bc8fae5d21d007a092e6c3144cca103dadff69fc1d6f94bb41a79",
+  "lean": "v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "checkedAt": "2026-11-28T17:19:10.942000+00:00",
+  "theoremName": "ResearchErdos561.sizeRamsey_three_four",
+  "sorryCount": 0,
+  "admitCount": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "kernelStatus": "kernel_verified"
+}

@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""W64-6, implementation B (independent code path: sympy GF(3)
+polynomials; discovery by the K-prime CRT construction).
+
+Same filed statement as decide_ff_a.py (theory/LINE_B.md S1.4/S4.3):
+SIEVE-beta^FF(P2, 13) holds iff some admissible irreducible f in
+F_3[t] has every distinct prime factor of K_P(f) = f + P2 (char 3,
+4 = 1) with log_{2t^2}(factor mod P2) divisible by 13, and the gcd
+of those logs with 26 exactly 13.
+
+DIFFERENT CONSTRUCTION from A: A enumerated f directly. B
+enumerates a monic irreducible Q (the intended sole prime factor
+of K_P) in the CRT class
+    Q = -1 (mod P2),   Q = P2 + 1 (mod M24),
+modulo L = M24 * P2 (degree 7), sets f = Q - P2, and then verifies
+the candidate against the FULL filed definition from scratch
+(sympy factorisation of K_P(f); admissibility checked directly on
+f; logs computed by repeated multiplication in F_3[t]/(P2)).
+The CRT class is a search device only: the verdict rests on the
+bound-free verification printed at the end, not on the class.
+
+Exact finite-field arithmetic only (sympy GF(3)); no floats.
+Usage: python3 decide_ff_b.py [f as comma-separated coeffs,
+low-to-high]  -- with an argument, verifies that f only.
+"""
+import sys
+from math import gcd
+from itertools import product as cart
+
+from sympy import symbols, Poly, GF
+
+t = symbols("t")
+F3 = GF(3)
+P2 = Poly(t**3 + 2 * t**2 + t + 1, t, domain=F3)
+M24 = Poly(t**4 + t**3, t, domain=F3)          # t^3 (t + 1)
+GEN = Poly(2 * t**2, t, domain=F3)             # primitive root 2t^2
+N = 26
+D = 13
+DEG_BOUND = 8                                  # discovery only
+
+
+def coeffs(p):
+    return tuple(int(c) for c in p.all_coeffs()[::-1])
+
+
+def from_coeffs(cs):
+    return Poly(sum(int(c) * t**i for i, c in enumerate(cs)), t, domain=F3)
+
+
+def rem(a, m):
+    return a.rem(m)
+
+
+def log_table():
+    tbl = {}
+    cur = Poly(1, t, domain=F3)
+    for e in range(N):
+        tbl[cur.as_expr()] = e
+        cur = rem(cur * GEN, P2)
+    assert len(tbl) == N
+    # primitivity of 2t^2 checked, not assumed:
+    assert rem(GEN**2, P2) != Poly(1, t, domain=F3)
+    assert rem(GEN**13, P2) != Poly(1, t, domain=F3)
+    return tbl
+
+
+LOGS = log_table()
+
+
+def verify(f):
+    """Full filed-definition verification of one candidate f."""
+    checks = {}
+    checks["f_monic"] = f.is_monic
+    checks["f_irreducible"] = bool(f.is_irreducible)
+    checks["f_eq_1_mod_M24"] = rem(f, M24) == Poly(1, t, domain=F3)
+    # Euler criterion: f^13 mod P2 must be the constant -1 = 2
+    checks["legendre_f_mod_P_eq_-1"] = (
+        rem(f**13, P2) == Poly(2, t, domain=F3))
+    kp = f + P2  # K_P = (f + P)/4 and 4 = 1 in F_3
+    unit, faclist = kp.factor_list()
+    assert int(unit) == 1
+    facs = [fac for fac, _exp in faclist]
+    logs = [LOGS[rem(qfac, P2).as_expr()] for qfac in facs]
+    m = N
+    for e in logs:
+        m = gcd(m, e)
+    checks["every_distinct_factor_irreducible"] = all(
+        bool(qfac.is_irreducible) for qfac in facs)
+    checks["all_factor_logs_divisible_by_13"] = all(e % D == 0 for e in logs)
+    checks["gcd_logs_union_26_eq_13"] = m == D
+    return checks, kp, facs, logs, m
+
+
+def main():
+    if len(sys.argv) > 1:
+        f = from_coeffs([int(x) for x in sys.argv[1].split(",")])
+        checks, kp, facs, logs, m = verify(f)
+        print("VERIFY-ONLY f coeffs (low-to-high) =", coeffs(f))
+        for k, v in checks.items():
+            print(" ", k, "=", v)
+        print("  K_P coeffs =", coeffs(kp), " distinct_factors =",
+              [coeffs(q) for q in facs], " logs =", logs, " m =", m)
+        print("  WITNESS_VALID =", all(checks.values()))
+        return
+    assert P2.is_irreducible
+    L = M24 * P2
+    # CRT base: search residues B of degree < 7 with
+    # B = P2 + 1 (mod M24) and B = -1 = 2 (mod P2).
+    base = None
+    target_m = rem(P2 + Poly(1, t, domain=F3), M24)
+    for cs in cart(range(3), repeat=7):
+        cand = from_coeffs(cs)
+        if rem(cand, M24) == target_m and rem(cand, P2) == Poly(2, t, domain=F3):
+            base = cand
+            break
+    assert base is not None
+    print("CRT base B coeffs (low-to-high) =", coeffs(base),
+          " modulus L degree =", L.degree())
+    found = None
+    for n in range(7, DEG_BOUND + 1):
+        tried = 0
+        for cs in cart(range(3), repeat=n - 7):
+            s = from_coeffs(cs + (1,)) if n > 7 else Poly(1, t, domain=F3)
+            Q = base + L * s
+            if Q.degree() != n or not Q.is_monic:
+                continue
+            tried += 1
+            if not Q.is_irreducible:
+                continue
+            f = Q - P2
+            if f.degree() != n or not f.is_monic or not f.is_irreducible:
+                continue
+            found = (n, Q, f, tried)
+            break
+        print("degree", n, ": CRT-class candidates tried =", tried,
+              " witness_found =", found is not None)
+        if found:
+            break
+    if not found:
+        print("VERDICT: UNDECIDED at discovery bound", DEG_BOUND)
+        return
+    n, Q, f, tried = found
+    checks, kp, facs, logs, m = verify(f)
+    print("WITNESS f coeffs (low-to-high) =", coeffs(f))
+    print("WITNESS Q coeffs (low-to-high) =", coeffs(Q))
+    for k, v in checks.items():
+        print(" ", k, "=", v)
+    print("  K_P coeffs =", coeffs(kp), " distinct_factors =",
+          [coeffs(q) for q in facs], " logs =", logs, " m =", m)
+    print("  K_P equals Q:", kp == Q)
+    print("VERDICT: SIEVE-beta^FF(P2, 13) is TRUE (witness exhibited"
+          " and verified); WITNESS_VALID =", all(checks.values()))
+
+
+if __name__ == "__main__":
+    main()

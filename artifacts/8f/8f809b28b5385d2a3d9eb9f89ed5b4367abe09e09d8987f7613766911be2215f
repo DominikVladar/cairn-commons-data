@@ -1,0 +1,254 @@
+status: CHECKED
+provenance: cycle 64, wild64_ff, script cycle64/wild64_ff/decide_ff_a.py, cycle64/wild64_ff/decide_ff_b.py
+recompute: cd ~/workspace/erdos-straus-pilot/cycle64/wild64_ff && python3 decide_ff_a.py && python3 decide_ff_b.py && python3 decide_ff_a.py 1,0,0,2,1,0,0,0,1 && python3 decide_ff_b.py 1,0,0,2,1,0,0,0,1
+
+# W64-6 — SIEVE-β^FF(P₂, d = 13) over F₃: DECIDED, TRUE (this instance only)
+
+## 1. The filed definition, verbatim (Rule 1 — read before any computation)
+
+Registry entry, CHECKPOINT.md line 4506:
+
+> - **SIEVE-β^FF(P, d) — function-field analogue of
+>   the (β-prime) missing input** — status: OPEN for
+>   d > 1. The (β-analogue) is PROVEN for d = 1 at
+>   every shift analogue (Theorem B2, theory/LINE_B.md,
+>   analogue category); for d > 1 the wall is proved to
+>   transplant: (B-FF) proves the all-factor indicator
+>   Φ_d has unbounded conductor (theory/LINE_B.md
+>   §4.3, Rule 1 signed with one recorded repair), so
+>   no fixed-modulus / Weil-bound input decides it.
+>   Smallest instance: (P₂ = t³ + 2t² + t + 1 over F₃,
+>   d = 13) — stratum 13 predicted by the transported
+>   gcd criterion, unrealised in the computed sample
+>   (a finite observation, not a counterexample).
+>   Decider: no decider yet (candidate experiments
+>   E-a/E-b of theory/LINE_B.md §5).
+
+Passage at CHECKPOINT.md line 12809 (Cycle 30 synthesis, LINE 3(a)):
+
+>   registry entries are ADDED in this edit, at
+>   their exact labels: "Coset closed form for N"
+>   (C3's form REFUTED on non-identity cosets;
+>   decider = the w_t(a) fit experiment) and
+>   "SIEVE-β^FF(P, d)" (open for d > 1; smallest
+>   instance (P₂, 13); decider: no decider yet).
+
+The definition itself, theory/LINE_B.md §4 (statement of the
+(β-analogue)) and §4.3 (final paragraph):
+
+> Statement (analogue of (β-prime), exact): for a shift analogue
+> P (§1.4) and odd d | G, there exists an admissible f (§1.4)
+> whose rad pattern is genuine-admissible with m(f) = d.
+
+> **Status of (β-analogue), exact:** PROVEN for d = 1 at every
+> shift analogue (§4.2); PROVEN at pattern level for all d
+> (§1.5, (β-pat) transport); **open for d > 1 at the prime level**,
+> smallest undecided instance in this file's data: (P_2, d = 13)
+> — predicted by G = 26, unrealised in the deg ≤ 7 sample of
+> §3.2, with (B-FF) as the named obstruction. The missing input
+> is the exact analogue of SIEVE-β(p, d), call it
+> SIEVE-β^{FF}(P, d): existence of one admissible irreducible f
+> with Φ_d(K_P(f)) = 1 and gcd exactly d. No result read for
+> this line (§2) implies it, in either world.
+
+The objects, theory/LINE_B.md §1.4:
+
+> Fix a **shift analogue**: a monic irreducible P ∈ F_q[t],
+> q ≡ 3 (mod 4), deg P **odd**. … Here the group is
+> (F_q[t]/(P))^*, cyclic of order N_P = q^{deg P} − 1, and
+> q ≡ 3 (mod 4) with deg P odd gives q^{deg P} ≡ 3 (mod 4), hence
+> N_P ≡ 2 (mod 4). For q = 3, deg P = 3: N_P = 26 = 2·13.
+
+> **Admissible f** (rebuilt analogue of "prime n ≡ 1 (mod 24),
+> (n/p) = −1"): f monic irreducible, and
+> - f ≡ 1 (mod 𝔪_24), where 𝔪_24 := t³(t+1) ∈ F_q[t] is this
+>   line's chosen analogue of the modulus 24 …
+> - (f/P) = −1, where (·/P) is the quadratic character of
+>   (F_q[t]/(P))^*: (f/P) = f^{(N_P)/2} mod P ∈ {+1, −1} (Euler
+>   criterion, exact in F_q[t]).
+
+> **K_P** := (f + P)/4 ∈ F_q[t]. Unlike the integer case there is
+> no divisibility question: 4 is a unit constant (char ≠ 2), so
+> K_P is a polynomial for every f.
+
+> **Logs and strata.** Fix a primitive root g of (F_q[t]/(P))^*
+> (computed exactly in §3). For a monic irreducible Q ∤ P,
+> log_g(Q mod P) ∈ Z/N_P is defined; Q mod P ∈ H_d iff
+> d | log_g(Q). The **rad pattern** of admissible f is the multiset
+> of residues mod P of the distinct monic prime factors of K_P;
+> m(f) := gcd(all rad-pattern logs, N_P); **forced set** = primes
+> dividing K_P for every admissible f; G := gcd(forced logs, N_P)
+> (gcd(∅, N_P) := N_P); predicted genuine strata = odd divisors
+> of G.
+
+And §3.2, the filed data at this shift (primitive root and sample):
+
+> - **P_2 = t³ + 2t² + t + 1.** Admissible f found: **3**. No
+>   forced factor within the sample (P_2(−1) = 1, so t+1 is not
+>   forced: f + P_2 ≡ 2 (mod t+1)). With the empty forced set,
+>   G = 26 by convention, predicted strata = {1, 13}. Observed:
+>   **m = 1 for all 3** (logs [19], [2, 1], [2, 5]); stratum 13
+>   is **not realised within this sample** — a finite
+>   observation at deg f ≤ 7 (3 admissible f), NOT a
+>   counterexample to (β-analogue) at d = 13, which §4.3 leaves
+>   open.
+
+theory/SYNTHESIS.md §3 (Line B summary) carries the same instance
+at the same label: "the missing input is named SIEVE-β^FF(P, d),
+smallest undecided instance (P_2, d = 13)", and its §5 registry
+proposal repeats "Smallest instance (P_2 = t³ + 2t² + t + 1 over
+F_3, d = 13). Decider: no decider yet".
+
+The integer-side statement it transplants, SIEVE-β(p, d),
+lens1/CYCLE22_BETAPRIME_FINDINGS.md §2 (quoted in CHECKPOINT.md
+at line 4195 as the named decider of the gcd-stratum entry):
+
+> **SIEVE-β(p, d).** For p ≡ 3 (mod 4) prime and odd d | G
+> with d > 1, there exists a prime n such that
+> (i) n ≡ 1 (mod 24);
+> (ii) (n/p) = −1;
+> (iii) EVERY prime divisor q of (n+p)/4 satisfies
+> d | log_g q, i.e. q mod p ∈ H_d;
+> (iv) gcd({log_g q : q | (n+p)/4} ∪ {p−1}) = d exactly,
+> not a proper multiple of d;
+> (v) every forced prime divides (n+p)/4.
+> (Clauses (i)+(ii) imply (v) by the definition of forced,
+> and imply the NR-factor condition by the Legendre
+> argument of (S4); so a SIEVE-β(p, d) instance is exactly
+> a (β-prime) instance for (p, d). The difficulty is
+> (iii): a condition on ALL prime factors of the shifted
+> value (n+p)/4, for a single prime n.)
+
+### Fidelity assessment — the instance IS pinned; one point of care, resolved
+
+Every object in the instance is fixed by the filed text: q = 3;
+P₂ = t³ + 2t² + t + 1; 𝔪_24 = t³(t+1) (a *choice*, but made once
+in §1.4 and used consistently in §3.2 — it is part of the filed
+definition, not a free parameter left to this worker); g = 2t²
+(the primitive root computed in §3 for both §3.2 shifts);
+N_P = 26; d = 13; K_P = (f + P)/4 = f + P in char 3. No parameter
+had to be invented.
+
+The one point of care: the filed statement is an **unbounded**
+existential (no degree bound on f), and the registry says
+"Decider: no decider yet". An unbounded existential cannot be
+decided FALSE by any finite search — but it is decided TRUE by a
+single exhibited witness, verified clause by clause with no
+bound anywhere in the verification. That is the pilot's own
+standing precedent for the integer twin: SIEVE-β(151, 5) was
+decided TRUE by the witness n = 1321 (CHECKPOINT.md, Cycle 34
+update to the gcd-stratum entry: "The existence statement was
+finite-verified all along"). The W64-6 programme text's phrase
+"finite, computable" is therefore accurate for the outcome
+obtained here (a witness exists at degree 8, one degree past the
+filed deg ≤ 7 sample) and would NOT have been accurate had the
+search come up empty: both scripts are written to print
+UNDECIDED, never false, in that case (see the Rule 2 scan).
+
+A second point of care, also resolved without new assumptions:
+deciding the instance does not require proving G = 26 in general
+(i.e. that the forced set over ALL admissible f is empty). The
+witness's m is computed directly from its own rad pattern, and
+the clause-(v) analogue is automatic for any admissible f
+(a forced prime divides K_P of *every* admissible f, this one
+included, by the definition of "forced").
+
+fidelity: definitions re-read — CHECKPOINT.md registry entry at
+line 4506 and passage at line 12809; theory/LINE_B.md §1.4
+(shift analogue, admissible f, K_P, logs/strata, 𝔪_24), §3.2
+(P₂ data, g = 2t²), §4 (statement), §4.3 (Φ_d, (B-FF),
+SIEVE-β^FF naming sentence) including the coordinator's Rule 1
+sign-off appended to that file; theory/SYNTHESIS.md §§3, 5;
+integer side: lens1/CYCLE22_BETAPRIME_FINDINGS.md §2
+(SIEVE-β(p, d), clauses (i)–(v)) and CHECKPOINT.md line 4195.
+
+## 2. Rule 2 scan
+
+Filed as the sibling `wild64_ff_scan.txt`, run BEFORE any number
+below was quoted. Headline: AST pass — 0 float constants, 0
+true-division BinOps in either script; the only cap anywhere is
+the discovery bound DEG_BOUND = 8, traced in the scan to the
+filed definition (the statement has no degree range; the
+positive verdict rests on the bound-free witness verification;
+an empty search would have printed UNDECIDED). Every other hit
+(counter default, padding `max`, trial-division break, CRT-base
+break, asserts) is named in the scan with its effect.
+
+## 3. Decision
+
+**SIEVE-β^FF(P₂, 13) is TRUE.** Witness (coefficient tuples are
+low-to-high; polynomials written in the usual order):
+
+- f = t⁸ + t⁴ + 2t³ + 1, tuple (1, 0, 0, 2, 1, 0, 0, 0, 1),
+  degree 8 — one degree past the filed deg ≤ 7 sample.
+- K_P(f) = f + P₂ = t⁸ + t⁴ + 2t² + t + 2, tuple
+  (2, 1, 2, 0, 1, 0, 0, 0, 1), which is itself monic irreducible,
+  so the distinct prime factors of K_P are exactly {K_P}.
+
+Clause-by-clause verification (performed independently by both
+scripts; every line True in both):
+
+- f monic irreducible — True (A: trial division; B: sympy
+  `is_irreducible` over GF(3); B also asserts P₂ irreducible).
+- f ≡ 1 (mod 𝔪_24) — True. (Hand-checkable: f − 1 =
+  t³(t⁵ + t + 2), and t⁵ + t + 2 vanishes at t = −1 in F₃, so
+  t³(t+1) | f − 1.)
+- (f/P₂) = −1 by the Euler criterion f¹³ mod P₂ = −1 — True.
+- K_P = (f + P₂)/4 = f + P₂ (4 = 1 in F₃) — True.
+- Φ₁₃(K_P) = 1: the sole distinct prime factor Q = K_P has
+  Q mod P₂ = −1 (the constant 2), so with g = 2t²,
+  log_g(Q mod P₂) = 13 (g¹³ is the unique order-2 element −1),
+  and 13 | 13, i.e. Q mod P₂ ∈ H₁₃ — True.
+- gcd exactly 13: gcd({13} ∪ {26}) = 13, so m(f) = 13 — True.
+
+Control (implementation A, direct enumeration of ALL monic f,
+degrees 1–8): degrees ≤ 7 give exactly 3 admissible f, all with
+m = 1 — reproducing the filed §3.2 sample at P₂ exactly. Degree 8
+gives 8 admissible f: 7 with m = 1 and the 1 witness above with
+m = 13. Implementation B found the same witness by a different
+route (enumeration of the intended sole factor Q in the CRT
+class Q ≡ −1 (mod P₂), Q ≡ P₂ + 1 (mod 𝔪_24), setting
+f = Q − P₂; first hit at degree 8, first candidate tried), then
+verified it against the full definition from scratch, including
+a sympy factorisation of K_P(f) rather than assuming K_P = Q.
+Cross-verification: each script's verify-only mode was run on
+the witness coefficients and returned WITNESS_VALID = True in
+both (commands in the header; B prints the class 2 as −1, a
+display representation only — the polynomials are identical
+coefficient-wise mod 3).
+
+## 4. Exact scope
+
+This decides **the single instance SIEVE-β^FF(P₂, d = 13)** —
+the (β-analogue) at the shift P₂ = t³ + 2t² + t + 1 over F₃ for
+the stratum d = 13 — and nothing else. It does not decide
+SIEVE-β^FF(P, d) in general, nor the (β-analogue) at any other
+shift or stratum; (B-FF) and the unbounded-conductor wall are
+untouched (this witness is a finite instance, exactly the kind
+of object the wall does not address). It implies nothing, in
+either direction, about the integer SIEVE-β(p, d) or (β-prime).
+Nothing public; no novelty language is used or implied.
+
+## Coordinator Rule 1 sign-off (Cycle 64)
+
+fidelity: signed by the Cycle 64 coordinator — the definition
+quotations in §1 were verified against the registry entry text
+(CHECKPOINT.md, SIEVE-β^FF(P, d)) and the Cycle 30 passage; the
+statement decided is the filed (β-analogue) of theory/LINE_B.md §4
+at the filed parameters (q = 3, P₂ = t³+2t²+t+1, 𝔪₂₄ = t³(t+1),
+g = 2t², d = 13), with no parameter supplied by this line. The
+coordinator independently re-ran both implementations in
+verify-only mode on the witness tuple (1,0,0,2,1,0,0,0,1):
+decide_ff_a.py → WITNESS_VALID = True (K_P = f + P₂, distinct
+factor K_P itself, logs = [13], m = 13); decide_ff_b.py →
+WITNESS_VALID = True (same verdict via sympy GF(3)). The Rule 2
+scan (wild64_ff_scan.txt) was filed before the findings quoted any
+number; its single cap (DEG_BOUND = 8) is traced to the definition
+in-file, and the positive verdict rests on the bound-free witness
+verification, not on the search bound — a negative would have been
+reported UNDECIDED, never false, exactly as filed. Status
+confirmed: CHECKED (two independent implementations agree, each
+cross-verified, coordinator re-run a third agreement), scope
+exactly the single instance (P₂, 13). The SIEVE-β^FF registry
+entry is updated in place in the Cycle 64 synthesis edit; the
+general statement remains OPEN for d > 1.

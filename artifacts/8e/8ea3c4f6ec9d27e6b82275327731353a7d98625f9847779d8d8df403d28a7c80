@@ -1,0 +1,9830 @@
+[
+  {
+    "word": "aaaaa",
+    "A": [
+      1,
+      0
+    ],
+    "B": [
+      0,
+      1
+    ],
+    "method": "one compressed power",
+    "q": 2,
+    "cost": 1,
+    "endpoint": 1,
+    "eta": 0,
+    "phi": 5,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "word": "aaaab",
+    "A": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "aaaaB",
+    "A": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "aaaba",
+    "A": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aaabA",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "aaabb",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "aaaBa",
+    "A": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aaaBA",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "aaaBB",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "aabaa",
+    "A": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aabab",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aabaB",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aabAA",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "double conjugate",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "word": "aabAb",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aabAB",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "aabba",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "aabbA",
+    "A": [
+      1,
+      2,
+      0,
+      4,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aabbb",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      3,
+      1,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "aaBaa",
+    "A": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aaBab",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aaBaB",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aaBAA",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "double conjugate",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "word": "aaBAb",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "aaBAB",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aaBBa",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "aaBBA",
+    "A": [
+      1,
+      2,
+      0,
+      4,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aaBBB",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      3,
+      4,
+      2,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "abaaa",
+    "A": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abaab",
+    "A": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abaaB",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ababa",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "ababA",
+    "A": [
+      1,
+      0,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ababb",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abaBa",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "abaBA",
+    "A": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abaBB",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abAAA",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "abAAb",
+    "A": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "abAAB",
+    "A": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "abAba",
+    "A": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "abAbA",
+    "A": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abAbb",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abABa",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "abABA",
+    "A": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abABB",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abbaa",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "abbab",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abbaB",
+    "A": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abbAA",
+    "A": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abbAb",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "abbAB",
+    "A": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "abbba",
+    "A": [
+      1,
+      4,
+      0,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "abbbA",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "abbbb",
+    "A": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 2,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "word": "aBaaa",
+    "A": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBaab",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBaaB",
+    "A": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBaba",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "aBabA",
+    "A": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBabb",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBaBa",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "aBaBA",
+    "A": [
+      1,
+      0,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBaBB",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBAAA",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "aBAAb",
+    "A": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "aBAAB",
+    "A": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "aBAba",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "aBAbA",
+    "A": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBAbb",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBABa",
+    "A": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "aBABA",
+    "A": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBABB",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBBaa",
+    "A": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "aBBab",
+    "A": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBBaB",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBBAA",
+    "A": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBBAb",
+    "A": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "aBBAB",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "aBBBa",
+    "A": [
+      1,
+      4,
+      0,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "aBBBA",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "aBBBB",
+    "A": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 2,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "word": "AAAAA",
+    "A": [
+      1,
+      0
+    ],
+    "B": [
+      0,
+      1
+    ],
+    "method": "one compressed power",
+    "q": 2,
+    "cost": 1,
+    "endpoint": 1,
+    "eta": 0,
+    "phi": 5,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "word": "AAAAb",
+    "A": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "AAAAB",
+    "A": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "AAAba",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "AAAbA",
+    "A": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AAAbb",
+    "A": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "AAABa",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "AAABA",
+    "A": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AAABB",
+    "A": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "AAbaa",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "double conjugate",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "word": "AAbab",
+    "A": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AAbaB",
+    "A": [
+      2,
+      0,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AAbAA",
+    "A": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AAbAb",
+    "A": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AAbAB",
+    "A": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AAbba",
+    "A": [
+      2,
+      0,
+      1,
+      4,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AAbbA",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "AAbbb",
+    "A": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      3,
+      1,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "AABaa",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "double conjugate",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "word": "AABab",
+    "A": [
+      2,
+      0,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AABaB",
+    "A": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AABAA",
+    "A": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AABAb",
+    "A": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AABAB",
+    "A": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AABBa",
+    "A": [
+      2,
+      0,
+      1,
+      4,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AABBA",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "AABBB",
+    "A": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      3,
+      4,
+      2,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "Abaaa",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "Abaab",
+    "A": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbaaB",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "Ababa",
+    "A": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbabA",
+    "A": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "Ababb",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbaBa",
+    "A": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbaBA",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "AbaBB",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbAAA",
+    "A": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbAAb",
+    "A": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "AbAAB",
+    "A": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbAba",
+    "A": [
+      1,
+      0,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbAbA",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "AbAbb",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbABa",
+    "A": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "AbABA",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "AbABB",
+    "A": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "Abbaa",
+    "A": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "Abbab",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbbaB",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbbAA",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "AbbAb",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "AbbAB",
+    "A": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "Abbba",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "AbbbA",
+    "A": [
+      1,
+      2,
+      4,
+      0,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "Abbbb",
+    "A": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 2,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "word": "ABaaa",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "ABaab",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABaaB",
+    "A": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABaba",
+    "A": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABabA",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "ABabb",
+    "A": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABaBa",
+    "A": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABaBA",
+    "A": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "ABaBB",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABAAA",
+    "A": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABAAb",
+    "A": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABAAB",
+    "A": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "ABAba",
+    "A": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "ABAbA",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "ABAbb",
+    "A": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABABa",
+    "A": [
+      1,
+      0,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABABA",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "ABABB",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABBaa",
+    "A": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABBab",
+    "A": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABBaB",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABBAA",
+    "A": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "ABBAb",
+    "A": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABBAB",
+    "A": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABBBa",
+    "A": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "B": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "ABBBA",
+    "A": [
+      1,
+      2,
+      4,
+      0,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "ABBBB",
+    "A": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "B": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 2,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "word": "baaaa",
+    "A": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 2,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "word": "baaab",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baaaB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "baaba",
+    "A": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baabA",
+    "A": [
+      0,
+      2,
+      1,
+      4,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baabb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "baaBa",
+    "A": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baaBA",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baaBB",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "babaa",
+    "A": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "babab",
+    "A": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "babaB",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "babAA",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "babAb",
+    "A": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "babAB",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "babba",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "babbA",
+    "A": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "babbb",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baBaa",
+    "A": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baBab",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "baBaB",
+    "A": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baBAA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baBAb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "baBAB",
+    "A": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baBBa",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "baBBA",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "baBBB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "bAAAA",
+    "A": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 2,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "word": "bAAAb",
+    "A": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      1,
+      4,
+      0,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "bAAAB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "bAAba",
+    "A": [
+      0,
+      2,
+      1,
+      4,
+      3
+    ],
+    "B": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bAAbA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bAAbb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "bAABa",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "bAABA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bAABB",
+    "A": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "bAbaa",
+    "A": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bAbab",
+    "A": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "bAbaB",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bAbAA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bAbAb",
+    "A": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "bAbAB",
+    "A": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bAbba",
+    "A": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bAbbA",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bAbbb",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bABaa",
+    "A": [
+      0,
+      3,
+      1,
+      4,
+      2
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bABab",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "bABaB",
+    "A": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bABAA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bABAb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "bABAB",
+    "A": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bABBa",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "bABBA",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bABBB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "bbaaa",
+    "A": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "B": [
+      3,
+      0,
+      2,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbaab",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "bbaaB",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbaba",
+    "A": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbabA",
+    "A": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbabb",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbaBa",
+    "A": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbaBA",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbaBB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "method": "double conjugate",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "word": "bbAAA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      2,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbAAb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "bbAAB",
+    "A": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbAba",
+    "A": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbAbA",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbAbb",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbABa",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "bbABA",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbABB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "method": "double conjugate",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "word": "bbbaa",
+    "A": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbbab",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbbaB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "bbbAA",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbbAb",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "bbbAB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "bbbba",
+    "A": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "bbbbA",
+    "A": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "bbbbb",
+    "A": [
+      0,
+      1
+    ],
+    "B": [
+      1,
+      0
+    ],
+    "method": "one compressed power",
+    "q": 2,
+    "cost": 1,
+    "endpoint": 1,
+    "eta": 0,
+    "phi": 5,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "word": "Baaaa",
+    "A": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 2,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "word": "Baaab",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BaaaB",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      1,
+      2,
+      4,
+      0,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "Baaba",
+    "A": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BaabA",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "Baabb",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "BaaBa",
+    "A": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BaaBA",
+    "A": [
+      0,
+      2,
+      1,
+      4,
+      3
+    ],
+    "B": [
+      1,
+      3,
+      0,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BaaBB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "Babaa",
+    "A": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "Babab",
+    "A": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BabaB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BabAA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BabAb",
+    "A": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BabAB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "Babba",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "BabbA",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "Babbb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BaBaa",
+    "A": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BaBab",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BaBaB",
+    "A": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BaBAA",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BaBAb",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "BaBAB",
+    "A": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BaBBa",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "BaBBA",
+    "A": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BaBBB",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BAAAA",
+    "A": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 2,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "word": "BAAAb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BAAAB",
+    "A": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      2,
+      0,
+      3,
+      4,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "BAAba",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "BAAbA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BAAbb",
+    "A": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "BAABa",
+    "A": [
+      0,
+      2,
+      1,
+      4,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BAABA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BAABB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BAbaa",
+    "A": [
+      0,
+      3,
+      1,
+      4,
+      2
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BAbab",
+    "A": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BAbaB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BAbAA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BAbAb",
+    "A": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BAbAB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "BAbba",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "word": "BAbbA",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BAbbb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BABaa",
+    "A": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BABab",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      4,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BABaB",
+    "A": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BABAA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BABAb",
+    "A": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BABAB",
+    "A": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BABBa",
+    "A": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BABBA",
+    "A": [
+      0,
+      2,
+      4,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BABBB",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBaaa",
+    "A": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "B": [
+      1,
+      3,
+      2,
+      0,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBaab",
+    "A": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBaaB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BBaba",
+    "A": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBabA",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBabb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "method": "double conjugate",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "word": "BBaBa",
+    "A": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBaBA",
+    "A": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBaBB",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBAAA",
+    "A": [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "B": [
+      1,
+      3,
+      2,
+      0,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      3,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBAAb",
+    "A": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "B": [
+      1,
+      2,
+      0,
+      4,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBAAB",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "method": "complementary turns",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      2,
+      1,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "BBAba",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "word": "BBAbA",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBAbb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "method": "double conjugate",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "word": "BBABa",
+    "A": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "B": [
+      3,
+      0,
+      1,
+      2,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBABA",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBABB",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBBaa",
+    "A": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "B": [
+      2,
+      0,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBBab",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BBBaB",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBBAA",
+    "A": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      3,
+      1,
+      4
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBBAb",
+    "A": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "B": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "word": "BBBAB",
+    "A": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      4,
+      0,
+      1,
+      2,
+      3
+    ],
+    "method": "complementary turns",
+    "q": 5,
+    "cost": 4,
+    "endpoint": 4,
+    "eta": 5,
+    "phi": 10,
+    "trace": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "word": "BBBBa",
+    "A": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "BBBBA",
+    "A": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "B": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "method": "one compressed power",
+    "q": 4,
+    "cost": 3,
+    "endpoint": 3,
+    "eta": 3,
+    "phi": 8,
+    "trace": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "word": "BBBBB",
+    "A": [
+      0,
+      1
+    ],
+    "B": [
+      1,
+      0
+    ],
+    "method": "one compressed power",
+    "q": 2,
+    "cost": 1,
+    "endpoint": 1,
+    "eta": 0,
+    "phi": 5,
+    "trace": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ]
+  }
+]

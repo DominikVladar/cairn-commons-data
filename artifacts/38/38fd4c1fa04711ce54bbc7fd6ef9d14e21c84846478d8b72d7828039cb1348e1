@@ -1,0 +1,195 @@
+# Wave 8 — FRACTIONS report (`wave8/fractions/`)
+
+**Date:** 2026-11-21. **Agent:** fractions, Wave 8. **Judge:** a result
+counts only if `python3 ~/workspace/matmul-pilot/verify.py check
+<file>` prints VERIFIED in a fresh process; `verify.py` was used
+**only** as that black-box CLI (never imported — all tensor arithmetic
+is the shared, control-validated `termfree.py` encoding).
+
+**Headline: no new decomposition was found** — no SAT case occurred
+anywhere, and `results/wave8_333_r22_Q.json` does not exist. **Main
+yield: the Perminov minus-6 free-4 instance left near-decided by
+Wave 7 is now DECIDED soundly UNSAT (16/16 cases).** The halves
+free-4 coarse split ran its first two |product| patterns — all 10
+cases hit their 240s caps undecided, so that instance remains open
+with its undecided remainder named exactly below. The optional
+quarters probe decided 3 of its 33 patterns outright (9 cases, all
+UNSAT) before the wall budget ended.
+
+---
+
+## Tooling and pre-flight validation (before any UNSAT was trusted)
+
+`fracsplit.py` imports `wave7/parity/paritysplit.py`'s
+`build_instance` / `enumerate_cases` / `case_spec` **verbatim** (so
+case indices for the {0,±1} Perminov instance are identical to
+Wave 7's log) and copies its per-case solve loop unchanged apart from
+the log target (`wave8/fractions/OUTCOMES.md`). It adds: (a) a
+quarters coefficient set `"q1"` = {0, ±1, ±1/2, ±1/4, ±3/4} (D = 4)
+registered into `termfree.COEFF_SETS` before import; (b) case
+selection by |product| multiset pattern (Wave 7's prescribed coarser
+first split for halves).
+
+Controls — all on the padded Laderman seed
+(`wave7/parity/control_padded_seed.json`, verified rank-23 with
+term 2 zeroed; CLI mismatch 1/729), free {2}, one case each:
+
+| Control | Case | Outcome | Fresh-process CLI |
+|---|---|---|---|
+| coeff `1` (D=1) | [2:+1] | SAT 0.2s, self-check 0/729 | **VERIFIED** rank 23 |
+| coeff `h1` (D=2) | [2:+8] | SAT 0.2s, self-check 0/729 | **VERIFIED** rank 23 |
+| coeff `q1` (D=4) | [2:+64] | SAT 0.4s, self-check 0/729 | **VERIFIED** rank 23 |
+
+The halves and quarters encoding paths (scaled domains, case
+constraints, Fraction assembly) are therefore validated end-to-end
+by genuine SAT restorations, exactly as the {0,±1} path was in
+Waves 6–7. Further checks: both queue seeds re-scored via CLI
+`mismatch` (Perminov drop state 1/729 wrong abs 1.0; Laderman
+wrong=1 state 1/729 abs 1.0); the Perminov enumeration reproduces
+Wave 7's case order (case 14 = [3:+1], case 15 = [2:+1] — the two
+open cases); the halves enumeration totals **213 cases in 15
+|product| patterns**, matching Wave 7's count (pattern sizes:
+(8,8,4,4) 18; (8,4,2,2) 24; (8,2,1,1) 24; (4,4,2,2) 12;
+(4,4,1,1) 12; (4,2,1,1) 12; (4,4,4,4) 4; (8,8,8,0) 12;
+(8,4,4,0) 24; (8,2,2,0) 24; (8,1,1,0) 24; (2,2,2,2) 1;
+(4,2,2,0) 12; (4,4,0,0) 6; (8,0,0,0) 4 — sum 213).
+
+Exhaustiveness is inherited from `paritysplit.py`: for a wrong=1
+seed, any solution's covering-product vector sums to R[e]; the cases
+are all such vectors (disjoint, union = whole instance). Grouping by
+|product| pattern partitions that same case set, so a pattern is
+decided iff all its cases are, and the instance is decided iff all
+patterns are.
+
+---
+
+## Queue item 1 — Perminov minus-6 free-4 {14,3,2,21}, {0,±1}: DECIDED UNSAT
+
+Seed `wave5/schemes/drops/anneal_best_r22.json`, e = (5,8,5),
+residual nnz 91. Wave 7 decided 14/16 cases; the two single-cover
+cases were unknown at 240s. Re-run at **900s caps**:
+
+| Case | Structure | Outcome |
+|---|---|---|
+| 14/15 [2:+0, 3:+1, 14:+0, 21:+0] | only term 3 covers, +1 | **UNSAT in 538.9s** |
+| 15/15 [2:+1, 3:+0, 14:+0, 21:+0] | only term 2 covers, +1 | **UNSAT in 247.3s** |
+
+**Instance status: DECIDED UNSAT (16/16 cases)** — with the other
+18 Perminov terms frozen, no rewrite of seed terms {2,3,14,21}
+(the free-set is Laderman-style seed indices; parent terms
+{14,3,2,21} of Perminov) with {0,±1} coefficients completes the
+minus-6 wrong=1 state to an exact rank-22 decomposition. Scope:
+this free-set and coefficient set only. Together with Waves 5–7,
+the Perminov minus-6 basin is now closed against all tested
+free-2/3 rewrites in {0,±1} and halves, and this free-4 in {0,±1}.
+
+## Queue item 2 — Laderman free-4 {2,3,4,8} in halves: 2 patterns attempted, 0 cases decided
+
+Seed `wave4/laderman/anneal_best_r22.json`, e = (8,8,8), D = 2,
+scaled products in {0,±1,±2,±4,±8} summing to R[e] = 8, residual
+nnz 29. Patterns run in the prescribed plausibility order (single
+±8 first, then fewest covering terms), caps 240s per case:
+
+| Pattern | Cases (indices) | Outcomes |
+|---|---|---|
+| (8,0,0,0) — one term does all the (8,8,8) work | 209 [8:+8], 210 [4:+8], 211 [3:+8], 212 [2:+8] | **4 × NO CONCLUSION** (unknown at 240s; walls 240.4–240.6s) |
+| (4,4,0,0) — two terms share it, +4/+4 | 203–208 (all six assignments) | **6 × NO CONCLUSION** (unknown at 240s; walls 240.4–240.7s) |
+
+**Instance status: UNDECIDED.** Attempted: 10/213 cases, 0 decided.
+Not run: the other 13 patterns — (8,8,4,4) 18, (8,4,2,2) 24,
+(8,2,1,1) 24, (4,4,2,2) 12, (4,4,1,1) 12, (4,2,1,1) 12,
+(4,4,4,4) 4, (8,8,8,0) 12, (8,4,4,0) 24, (8,2,2,0) 24,
+(8,1,1,0) 24, (2,2,2,2) 1, (4,2,2,0) 12 — **203 cases**.
+
+Diagnosis, stated plainly: the |product|-pattern split alone does
+**not** make the halves free-4 decidable at 240s caps on this
+throttled VM (every attempted case consumed its full cap; the
+{0,±1} analogues of the single-cover cases decided in 88–156s in
+Wave 7, but the 5-value scaled domain leaves far more freedom —
+a ±8 covering product pins only the corner entries' magnitudes
+(2·2·2), nothing else). The named next escalation is a second
+split level *inside* each pattern: Wave 6's index-8-cross pattern
+split applied to the covering terms, and/or caps of ≥900s for the
+(8,0,0,0) pattern specifically (Queue item 1's two cases needed
+247s and 539s at {0,±1} — halves at 240s was optimistic).
+
+## Queue item 3 — Laderman free-3 {2,3,4} in quarters: 3 patterns decided UNSAT, instance open
+
+Coefficient set `q1` (D = 4, scaled entries {0,±1,±2,±3,±4},
+products in a 33-value set, R[e] = 64, residual nnz 22).
+Enumeration: **174 cases in 33 |product| patterns**. Patterns run
+in plausibility order (single-cover first, then the maximally
+pinned triple-cover), caps 240s:
+
+| Pattern | Cases | Outcomes |
+|---|---|---|
+| (64,0,0) | 171 [4:+64] 14.8s, 172 [3:+64] 9.4s, 173 [2:+64] 16.7s | **3/3 UNSAT — pattern DECIDED** |
+| (64,64,64) | 0, 1, 2 (signs −++ / +−+ / ++−) | **3/3 UNSAT** (83.5s, 87.9s, 80.8s) — **pattern DECIDED** |
+| (32,32,0) | 163, 167, 168 | **3/3 UNSAT** (22.7s, 38.0s, 13.9s) — **pattern DECIDED** |
+| (48,48,32) | 16 [2:−32, 3:+48, 4:+48] | NO CONCLUSION (unknown at 240s); cases 20, 21 not decided — the run was stopped at the wave wall budget with case 20 in flight (no outcome logged, nothing claimed) |
+
+**Instance status: UNDECIDED** — 9/174 cases decided (all UNSAT),
+1 unknown at cap, 164 not run (29 patterns). Notable contrast with
+item 2: the quarters free-3 cases mostly decided in seconds at the
+same caps (the free-3 instance is far smaller and the extreme
+patterns pin the corner entries to ±4·±4·±4 / ±4·±4·±2 forms).
+Scope of the decided patterns: no quarters rewrite of {2,3,4} in
+which the (8,8,8) covering products have |product| pattern
+(64,0,0), (64,64,64) or (32,32,0) completes the Laderman wrong=1
+state (rest frozen). The {2,3,4} triple was already closed in
+{0,±1} (Wave 4) and halves (Wave 5, 510s); quarters remains open
+outside these three patterns.
+
+---
+
+## Totals and separation of verdicts
+
+- **VERIFIED decompositions: none.** No file added to `results/`;
+  `results/wave8_333_r22_Q.json` does not exist. No near-miss is
+  reported as anything but a near-miss.
+- **Decided UNSAT (complete instance, control-validated encoder,
+  exhaustive split):** Perminov minus-6 free-4 {14,3,2,21} {0,±1}
+  — 16/16 cases (Wave 7's 14 + this wave's cases 14, 15 at 900s
+  caps: 538.9s, 247.3s). Scope: that free-set + coefficient set,
+  rest frozen.
+- **Case-level UNSAT in undecided instances:** quarters free-3
+  {2,3,4} on Laderman — patterns (64,0,0), (64,64,64), (32,32,0)
+  fully decided (9 cases).
+- **No conclusion (unknown at cap):** halves free-4 {2,3,4,8} —
+  all 10 attempted cases (patterns (8,0,0,0) cases 209–212 and
+  (4,4,0,0) cases 203–208, 240s caps); quarters case 16 of
+  pattern (48,48,32) (240s cap).
+- **Not run (named exactly):** halves free-4 — 13 patterns, 203
+  cases (listed in item 2). Quarters free-3 — pattern (48,48,32)
+  cases 20, 21 and the other 28 patterns, 164 cases total.
+- **Case tally this wave:** 21 case verdicts (2 + 9 UNSAT,
+  10 unknown) + 3 control SATs. Solver time ≈ 13 min (item 1)
+  + 40 min (item 2, all cap-bound) + ≈6 min (item 3).
+
+## Files
+
+- `fracsplit.py` (driver: paritysplit machinery + pattern
+  selection + `q1` set), `termfree.py` (copy of the shared
+  encoder), `OUTCOMES.md` (running per-case log — the
+  authoritative record), run logs `perm6_finish.log`,
+  `lad_h1_pat8000.log`, `lad_h1_pat4400.log`,
+  `lad_q1_pat6400.log`, `lad_q1_3case_patterns.log`.
+- Controls (artefacts, **not** results): `control_padded_f1.json`,
+  `control_padded_h1.json`, `control_padded_q1.json` — each
+  CLI-VERIFIED rank 23 (they restore Laderman by construction).
+- Nothing added to `results/`; campaign files untouched.
+
+## Suggested next steps (for the coordinator)
+
+1. Halves free-4 needs the second split level before more caps are
+   burned: apply Wave 6's index-8-cross split *within* the
+   (8,0,0,0) and (4,4,0,0) patterns (the covering terms' off-centre
+   cross mass), or give (8,0,0,0) 900s caps — Queue item 1 showed
+   single-cover cases can need ~540s even at {0,±1}.
+2. Quarters free-3 is cheap per case outside the (48,48,32)-style
+   patterns: the remaining 28 patterns (161 cases) are a feasible
+   sweep at 240s caps if the (48,48,32) class is split further or
+   given longer caps.
+3. The Perminov minus-6 basin's {0,±1} story is now complete
+   through free-4; its remaining levers are halves free-4 (the
+   free-3 triples closed in halves in Wave 6) and free-5.

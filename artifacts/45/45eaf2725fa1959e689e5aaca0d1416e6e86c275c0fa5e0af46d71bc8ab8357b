@@ -1,0 +1,65 @@
+/*
+Standalone exact 3x3 tensor repair obstruction for the C-56 seed.
+Compile: g++ -O3 -std=c++17 -x c++ matmul-eight-term-repair-certificate.txt -o check
+Run: ./check
+Output columns: number of freed terms; supports; required Koszul after
+ordinary flattening; required rank-one peeling after projected Koszul;
+number of distinct residual cores after peeling.
+
+The ordinary and projected Koszul tests are over the prime field F_257;
+every nonzero determinant modulo 257 is nonzero over Q and C. For a term
+whose vector in each of two legs is outside the span of the other terms in
+that leg, exact rank is additive when that term is removed: choose in an
+arbitrary length-r decomposition a term with nonzero new coordinate in
+the first leg. Retract the first leg to the old span along that term,
+and retract the second leg to the old span along the isolated vector.
+This fixes the old tensor, annihilates the isolated summand, and deletes
+at least one term of the arbitrary decomposition. Exact row elimination
+over Q establishes both span tests for each peel. Border rank is claimed
+only through seven released terms in this checker.
+*/
+#include <bits/stdc++.h>
+using namespace std;
+const vector<int> SIGNED[3][22]={{{5,-6},{5,8},{-6},{-1,3,-5,6,-7,-8,9},{8},{-5,6,-8},{1,-3},{1,7},{3},{-7},{-1,3,-7},{4,-6},{4,7},{-2,3,-4,6,-7,-8,9},{-4,6,-7},{-2,3,-8},{2,-3},{2,8},{5},{4},{1},{2}},{{5,-6},{5,8},{1,-3,5,-6,7,8,-9},{8},{6},{5,-6,8},{2,-3},{2,8},{-2,3,-4,6,-7,-8,9},{3},{2,-3,8},{1,-3},{1,7},{7},{1,-3,7},{4,-6,7},{4,-6},{4,7},{4},{2},{1},{5}},{{5,-8},{5,6},{6},{8},{-1,-3,-5,-6,7,8,9},{5,6,-8},{2,-8},{2,3},{3},{2,3,4,6,-7,-8,-9},{2,3,-8},{4,-7},{4,6},{7},{4,6,-7},{1,3,-7},{1,-7},{1,3},{4},{5},{1},{2}}};
+using V=vector<int>; using M=vector<V>; int inv[257]; array<array<V,23>,3> A,R;
+int mod(int x){x%=257;return x<0?x+257:x;}
+int rk(M a){int n=a.size();if(!n)return 0;int m=a[0].size(),r=0;for(auto&v:a)for(auto&x:v)x=mod(x);
+ for(int j=0;j<m&&r<n;++j){int i=r;while(i<n&&!a[i][j])++i;if(i==n)continue;
+ swap(a[i],a[r]); auto&u=a[r];const int z=inv[u[j]];
+ for(i=r+1;i<n;++i){auto&v=a[i];if(!v[j])continue;int d=v[j]*z%257;for(int t=j;t<m;++t)v[t]=mod(v[t]-d*u[t]);}
+ ++r;}return r;}
+int rq(const M &b){
+ if(b.empty())return 0;
+ vector<vector<long long>> a; for(auto&v:b)a.emplace_back(v.begin(),v.end());
+ int n=a.size(),m=a[0].size(),r=0;
+ for(int j=0;j<m&&r<n;++j){int i=r;while(i<n&&!a[i][j])++i;if(i==n)continue;
+ swap(a[i],a[r]);auto&u=a[r];
+ for(i=r+1;i<n;++i) if(a[i][j]){auto&v=a[i];long long d=v[j], z=u[j],g=0;
+   for(int t=j;t<m;++t){v[t]=z*v[t]-d*u[t];g=gcd(g,abs(v[t]));}
+   if(g)for(int t=j;t<m;++t)v[t]/=g;} ++r;}return r;}
+M rows(const array<V,23>& t,const V&L){M a;for(int j:L)a.push_back(t[j]);return a;}
+bool ord(const V&L){int w=L.size();if(w>9)return false;
+ for(int i=0;i<3;++i)if(rk(rows(A[i],L))==w&&rk(rows(R[i],L))==w)return true;
+ for(int i=0;i<3;++i){ M M0(9,V(81));for(int j:L)for(int a=0;a<9;++a)if(A[i][j][a])for(int b=0;b<81;++b)M0[a][b]+=A[i][j][a]*R[i][j][b];if(rk(M0)==w)return true;}return false;}
+int proj(int t,int i,int j){int jpow=1;for(int l=0;l<i+2;++l)jpow*=j+2;return ((i+2)*(j+1)*(j+5)+(t+1)*jpow+i*t*j*j)%251;}
+bool kos(const V&L){int w=L.size(),need=2*(w-1)+1;for(int t=0;t<4;++t)for(int i=0;i<3;++i){
+ M H(27,V(27));for(int j:L){auto &a=A[i][j],&b=A[(i+1)%3][j],&c=A[(i+2)%3][j];int x[3]={0,0,0};for(int r=0;r<3;++r)for(int s=0;s<9;++s)x[r]+=a[s]*proj(t,r,s);
+ int g=0;for(int p=0;p<3;++p)for(int q=p+1;q<3;++q,++g)for(int u=0;u<9;++u)if(c[u])for(int v=0;v<9;++v)if(b[v]){
+ int z=c[u]*b[v];H[9*g+u][9*q+v]+=z*x[p];H[9*g+u][9*p+v]-=z*x[q];}}
+ if(rk(H)>=need)return true;}return false;}
+V peel(V L){while(L.size()>1){int d[3];for(int i=0;i<3;++i)d[i]=rq(rows(A[i],L));bool found=false;
+ for(size_t z=0;z<L.size();++z){auto K=L;K.erase(K.begin()+z);int n=0;for(int i=0;i<3;++i)n+=rq(rows(A[i],K))<d[i];if(n>=2){L=move(K);found=true;break;}}
+ if(!found)break;}return L;}
+int main(){
+ for(int x=1;x<257;++x)for(int y=1;y<257;++y)if(x*y%257==1){inv[x]=y;break;}
+ for(int i=0;i<3;++i)for(int j=0;j<23;++j){A[i][j]=V(9);if(j==22){A[i][j][8]=1;continue;}for(int a:SIGNED[i][j])A[i][j][abs(a)-1]=(a>0?1:-1);}
+ for(int i=0;i<3;++i)for(int j=0;j<23;++j)for(int a:A[(i+1)%3][j])for(int b:A[(i+2)%3][j])R[i][j].push_back(a*b);
+ for(int i=0;i<9;++i)for(int j=0;j<9;++j)for(int l=0;l<9;++l){int v=0;for(int s=0;s<22;++s)v+=A[0][s][i]*A[1][s][j]*A[2][s][l];assert(v+(i==8&&j==8&&l==8)==(i%3==j/3 && i/3==l/3 && j%3==l%3));}
+ for(int k=0;k<=8;++k){
+  long long total=0,nkos=0,npeel=0;map<V,int> cores; V L;
+  function<void(int)> visit=[&](int start){if((int)L.size()==k){++total;L.push_back(22);
+   if(!ord(L)){++nkos;if(!kos(L)){assert(k==8);++npeel;V Q=peel(L);if(!cores.count(Q))assert(ord(Q)||kos(Q));++cores[Q];}}
+   L.pop_back();return;}for(int s=start;s<=22-(k-(int)L.size());++s){L.push_back(s);visit(s+1);L.pop_back();}};
+  visit(0);cout<<k<<" "<<total<<" "<<nkos<<" "<<npeel<<" "<<cores.size()<<endl;
+ }
+}

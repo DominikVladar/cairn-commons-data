@@ -1,0 +1,64 @@
+# MANIFEST — package6_ogf_pm1
+
+Prepared 2026-12-01. **NOT FILED** — prepared for the
+parent agent to file; no Cairn submission has been made
+from this package.
+
+Claim: (OGF-PM1) — at every admissible shift ℓ, a prime
+n ≡ 1 (mod 24) with (n/ℓ) = −1 whose K_ℓ factors are all
+≡ ±1 (mod ℓ) has the −1 factor derived (not assumed),
+m = (ℓ−1)/2 forced, R = 4^k/2 exactly, and budget ratio
+exactly 1/2 (Cycle 1026; bundle2 Statement C, published
+as v1.2.0, Zenodo DOI 10.5281/zenodo.24644801). Pattern
+level only; certifies no prime; (N7+-REMAIN) untouched.
+Wording fence honoured in CLAIM.md: the statement is the
+uniform generalisation of the programme's own Cycle 9
+(ℓ = 19) and Cycle 11 (ℓ = 43) instances.
+
+## Package files written for this package (not copies)
+
+| File | Role |
+|---|---|
+| `CLAIM.md` | The claim text: distilled filed statement (3 sentences, 471 characters), setting and definitions, the full statement, evidence with exact statuses, scope/limits/wording fences, reproduction summary, disclosure |
+| `MANIFEST.md` | This file |
+| `evidence/RERUN.md` | Artefact table with hashes and source paths, exact re-run commands, expected outputs, and the preparation check |
+
+## Copied evidence files — byte-identical, SHA-256 verified against sources at preparation
+
+| File (in `evidence/`) | Bytes | SHA-256 | Source (pilot root) |
+|---|---|---|---|
+| `OGF_PM1_PROOF.md` | 9,478 | `2e296e6ac81e134f5ba44fa599f01ff4e5622ee4440c12af6c04fb33f355dc21` | `publication/bundle2/proofs/OGF_PM1_PROOF.md` (= `cycle1026/theory/OGF_PM1_PROOF.md`) |
+| `ogf_census.py` | 9,065 | `54e861e13112540208a45177b0ddc333aa0c4c5045f9979c06e0f5c24fe8a3ae` | `publication/bundle2/data/ogf_census.py` (= `cycle1026/ogf/ogf_census.py`) |
+| `ogf_results.json` | 16,664 | `eeb5c5d392f5e3eeed4acb0ec830a7c5dffc164938acd2ad0a0a4656dcab4f10` | `publication/bundle2/data/ogf_results.json` (= `cycle1026/ogf/ogf_results.json`) |
+| `b5_data_reached.csv` | 747,538 | `a3419ca195e9cef25f1cf084dcd0941f39890f49c777a0d1e854670672306811` | `wild6/data/b5_data_reached.csv` |
+| `bundle2_README.md` | 20,512 | `26fc5dc3e785d3cfaf49fa06a88ff01542305a0250a7e83ccb8732db3ee7e0e0` | `publication/bundle2/README.md` |
+| `NOVELTY_AUDIT_2.md` | 20,796 | `a5e5424681ace80a97e56640d9f9614dfc54342880fe91e6f9b9c44d9f7d515a` | `publication/bundle2/audit/NOVELTY_AUDIT_2.md` (= `audit_bundle2/NOVELTY_AUDIT_2.md`) |
+
+Verification at preparation: every copied file's SHA-256
+was computed on both the source and the bundle copy and
+matched exactly (6/6); the five files that also appear in
+`publication/bundle2/MANIFEST.md` match that manifest's
+hashes as well. The census was re-run from the bundle
+copies in the layout `evidence/RERUN.md` specifies and
+reproduced the filed `ogf_results.json` exactly
+(parsed-equality `True`; final line `population 14375
+exceptional 3054 C3 failures 0 l|K alarms 0`) — see
+`evidence/RERUN.md`.
+
+Note on `b5_data_reached.csv`: the census script's input
+population table is not part of the published bundle2
+package (bundle2 carries the script and its output, not
+the table), so the table is bundled here from the pilot
+tree to make the package self-contained for re-running.
+
+There is no Lean formalisation of this result, and none
+is claimed in CLAIM.md: the filing rests on the paper
+proof plus the exact-arithmetic corroboration script.
+
+Disclosure (verbatim, as in the prior packages):
+"Disclosure: this is AI-driven analysis. The claim, its
+proof, and this text were produced by an AI system and are
+submitted for independent machine checking; no human author
+is claimed." No personal name, agent name, or platform name
+appears in the package texts or the copied evidence files
+(verified by scan at preparation).

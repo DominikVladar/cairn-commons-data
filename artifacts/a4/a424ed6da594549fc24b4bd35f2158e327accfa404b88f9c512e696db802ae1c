@@ -1,0 +1,791 @@
+```
+status: COMPUTED        (weakest claim in this file governs; stronger
+                         claims are labelled inline at their exact
+                         strength — see the claim map in §0.3)
+provenance: theory line B, script theory/ff_es_compute.py
+recompute: cd ~/workspace/erdos-straus-pilot && python3 theory/ff_es_compute.py
+```
+
+# LINE B — The Erdős–Straus analogue over F_q[t], and what it does
+# and does not say about (β-prime)
+
+## ⚠ Endpoint disclaimer (read first; binding on every claim below)
+
+Everything in this file is about the **function-field analogue**:
+polynomials over a finite field F_q. A theorem proved here is a
+theorem **about the analogue**, at exactly the strength stated. It
+is **not evidence for the integer Erdős–Straus conjecture**, and it
+is **not evidence for the integer (β-prime) / SIEVE-β(p, d)
+statements** of lens 1, beyond *mechanism insight*: it shows which
+steps of the pilot's integer arguments are formal (and transport
+verbatim), which steps use a theorem that is available over F_q[t]
+but is a conjecture-level input over Z (Dirichlet with full
+generality is a theorem in both worlds; the Riemann hypothesis for
+curves is a theorem only in the function-field world), and exactly
+where the all-factor obstruction survives even with Weil bounds in
+hand (§4.3). Nothing in this file is public; nothing here enters a
+synthesis without the coordinator's MECHANISM.md Rule 1 fidelity
+sign-off, which has **not** been given for this file.
+
+## §0. Grounding and claim map
+
+### §0.1 Integer framework being mirrored (coordinator-verified;
+re-read by this worker in the cited files)
+
+From `lens1/CYCLE21_PROOF_NOTES.md` (pinned definitions),
+`lens1/CYCLE21_PROOFS.md`, `lens1/CYCLE22_BETAPRIME_FINDINGS.md` §2,
+`lens1/CYCLE23_BETAPRIME_FINDINGS.md` §§1, 4:
+
+- Shift prime p ≡ 3 (mod 4), p ≥ 7; hypotheses on prime n:
+  n ≡ 1 (mod 24), (n/p) = −1; K_p = (n+p)/4; rad pattern = residues
+  mod p of the distinct prime factors of K_p.
+- Forced set F: primes dividing K_p for **every** such n, proved by
+  elementary mod-8 / mod-3 arguments; forced logs under a primitive
+  root g mod p; G = gcd(forced logs, p−1); m = gcd(all rad-pattern
+  logs, p−1); predicted genuine strata = odd divisors of G.
+- The gcd stratum criterion is PROVEN at pattern level (Cycle 21,
+  all-shift form): (α) emptiness and (β-pat) nonemptiness.
+- (β-prime) — a prime n realising each predicted stratum — is
+  PROVEN for d = 1 at every shift (Cycle 23 §1: one auxiliary prime
+  q ≡ g (mod p) via Dirichlet, imposed by n ≡ −p (mod q), puts a
+  factor of K_p with log exactly 1 into the pattern, hence m = 1).
+  It is open exactly for strata d > 1; the named missing input is
+  SIEVE-β(p, d) (Cycle 22 §2): **all-factor control** of (n+p)/4 —
+  every prime divisor q of (n+p)/4 must satisfy d | log_g q.
+
+### §0.2 This line's question
+
+Does the function-field world — where the Riemann hypothesis is a
+theorem (Weil) — let the transversal / all-factor step (SIEVE-β,
+d > 1) be proved for the analogue? Answer, in one line: **no** —
+§4.3 states the exact point where it still breaks, and the break is
+not a character-sum bound; but the d = 1 analogue **is** proved
+(§4.2), and the analogue of the Erdős–Straus statement itself turns
+out to be decided by an elementary obstruction that has no integer
+counterpart (§1.3).
+
+### §0.3 Claim map (exact strengths)
+
+| Claim | Strength in this file |
+|---|---|
+| Leading-coefficient obstruction + numerator classification (§1.3) | proof in file; PROVEN at analogue level, pending Rule 1 sign-off |
+| (α) and (β-pat) transport (§1.5) | proof transports verbatim; PROVEN at analogue pattern level, pending Rule 1 sign-off |
+| (β-analogue) for d = 1, every shift analogue (§4.2) | complete proof in file; PROVEN at analogue level, pending Rule 1 sign-off |
+| (β-analogue) for d > 1 (§4.3) | NOT proved; exact breaking point stated |
+| Decomposition census, stratum probes (§3) | COMPUTED (one exact script, bounds stated) |
+| Literature record (§2) | sources actually read, listed; gaps stated |
+
+## §1. Formulation
+
+### §1.1 Conventions
+
+q is a prime power; in everything below q is in fact prime
+(3, 5, or 2) — the script and the elementary arguments use only
+that F_q is a field. Polynomials are in F_q[t]; "prime" in F_q[t]
+means monic irreducible; the analogue of a positive integer is a
+monic polynomial (the units of F_q[t] are F_q^*, and monic is the
+canonical representative, exactly as positive is for {±1}).
+f, g, h, k range over **monic polynomials in F_q[t]** unless a
+variant says otherwise; f is the analogue of n. Denominators must
+lie in F_q[t], not merely F_q(t): allowing rational-function
+denominators makes 4/f = 1/(f/4) + 0 + 0-style cheating available
+through non-polynomial denominators and is not the analogue of
+positive-integer denominators. Repetitions among g, h, k are
+allowed (the integer conjecture allows x = y); distinctness is
+not imposed anywhere in this file.
+
+**Analogue statement (monic form), ES_q:** for every nonconstant
+monic f ∈ F_q[t] there exist monic g, h, k ∈ F_q[t] with
+
+  4/f = 1/g + 1/h + 1/k   in F_q(t),
+
+where 4 means the constant polynomial 4 mod char F_q.
+
+### §1.2 Characteristic 2: the naive analogue degenerates; there
+is no faithful q = 2 form
+
+In characteristic 2 the constant 4 is **0**, so the left side of
+ES_2 is 0/f = 0 for every f, and the equation no longer mentions f
+at all. It is also satisfiable, vacuously: with
+(g, h, k) = (t, t+1, t²+t) (all monic),
+hk + gk + gh = t(t+1)·… — computed exactly in the script:
+hk + gk + gh = 0 in F_2[t], i.e. 1/g + 1/h + 1/k = 0 = 4/f for
+**every** f. So ES_2 is "true" for a reason that carries no
+information about f: it is not an analogue of the conjecture, and
+no choice of even numerator repairs this (every even constant is
+0 in F_2). The only nonzero constant numerator in F_2 is 1, and
+the 1/f problem in characteristic 2 is the a = 1 case of the
+classification in §1.3 (it is solvable, by splitting). **Conclusion:
+there is no Erdős–Straus analogue in characteristic 2; the correct
+statement is that the numerator-4 problem is a characteristic ≠ 2
+problem, and its characteristic-2 shadow is the (solvable)
+numerator-1 problem.** All remaining sections assume char ≠ 2.
+
+### §1.3 The monic form is decided by the place at infinity —
+obstruction and complete numerator classification (proof in file)
+
+The integer conjecture has no analogue of the following, because
+Z has no place at infinity acting on leading coefficients in this
+way. Write v_∞ for the degree valuation. If g is monic of degree
+d ≥ 0 then 1/g = t^{−d}(1 + lower terms in t^{−1}) with leading
+coefficient **1**. In a sum 1/g + 1/h + 1/k with
+d_1 ≤ d_2 ≤ d_3 the degrees of the denominators, the term(s) of
+minimal degree determine the leading term of the sum unless their
+leading coefficients cancel; the leading coefficient of the sum is
+therefore the **count** c ∈ {1, 2, 3} of denominators attaining
+d_1, viewed in F_q — unless c = 0 in F_q (possible only for
+c = 3 in char 3), in which case the degree drops further. The left
+side a/f (a ∈ F_q^*) has degree −deg f and leading coefficient a.
+
+**Theorem B1 (analogue, elementary).** Let char F_q ≠ 2 and
+a ∈ F_q^*. The following are equivalent:
+(i) for every nonconstant monic f, a/f = 1/g + 1/h + 1/k has a
+solution in monic g, h, k;
+(ii) a ∈ {1, 2, 3} as an element of F_q (with 3 read in F_q; in
+char 3 this set is {1, 2} = F_3^*, in char 2 it is {1} = F_2^*).
+
+*Proof.* (i) ⇒ (ii): pick any nonconstant monic f. In a putative
+solution, the leading-coefficient analysis above gives: either
+c ∈ {1, 2} (no cancellation possible in char ≠ 2, 3 resp. —
+c = 1, 2 are nonzero in every characteristic ≠ 2; c = 2 is nonzero
+since char ≠ 2) and then a = c; or c = 3. If c = 3 and char ≠ 3,
+no cancellation occurs and a = 3. If c = 3 and char = 3, the
+cancellation case arises — but in char 3 the hypothesis
+a ∈ F_q^* already says a ∈ F_3^* = {1, 2}, so (ii) holds
+trivially. Hence in all characteristics ≠ 2, (i) forces
+a ∈ {1, 2, 3} ∩ F_q^*.
+(ii) ⇒ (i): three constructions, all monic for deg f ≥ 1, using
+the splitting identity 1/u = 1/(u+1) + 1/(u(u+1)) (a polynomial
+identity in any characteristic; u+1 and u(u+1) are monic when u
+is monic of degree ≥ 1):
+- a = 1: split 1/f once, then split the second term again:
+  1/f = 1/(f+1) + 1/(A+1) + 1/(A(A+1)), A = f(f+1).
+- a = 2: 2/f = 1/f + 1/(f+1) + 1/(f(f+1)) (one copy of 1/f kept,
+  the other split once).
+- a = 3 (char ≠ 3): 3/f = 1/f + 1/f + 1/f. ∎
+
+**Corollary (the analogue of Erdős–Straus itself).** ES_q in the
+monic form of §1.1 holds for all nonconstant monic f **iff
+char F_q = 3** (among characteristics ≠ 2). Indeed a = 4 lies in
+{1, 2, 3} ⊂ F_q iff 4 = 1 in F_q iff char = 3. In char 3, 4 = 1
+and the a = 1 construction is a decomposition of 4/f. In char ≥ 5
+**no** nonconstant f admits any monic decomposition at all — the
+census in §3 confirms this at q = 5 within its bounds, but the
+statement here is the theorem, not the census.
+
+Two boundary remarks. (1) The constant case f = 1 is excluded
+from Theorem B1: in char 3 it has **no** decomposition at all
+(any monic g, h, k: if all degrees ≥ 1 the sum has negative
+degree; a degree-0 monic denominator is 1, contributing exactly
+1, and counting the number of degree-0 terms — 1, 2, or 3 of
+them — gives sums 1 + (negative-degree), 2 + (negative-degree
+or 1/k with 1/k ≠ 2), or 0, never 1; checked case by case in the
+analysis behind §3's f = 1 row). In char ≠ 3, f = 1 is decided by
+the same leading-coefficient count as everything else. The
+integer conjecture starts at n ≥ 2; the analogue's "n ≥ 2" is
+"f nonconstant", and f = 1 is a genuinely separate small case,
+not a counterexample to the analogue as formulated. (2) If the
+monic requirement on denominators is dropped (g, h, k ∈ F_q[t]
+arbitrary nonzero), the problem collapses in every characteristic
+≠ 2: 4/f = 1/(f/4) is already a one-term decomposition since 4 is
+a unit constant. The monic condition is therefore not cosmetic —
+it **is** the analogue's content, and §1.3 is the price: the
+analogue is a theorem about the interaction of the numerator with
+the units F_q^*, a phenomenon the integers (units {±1}) cannot
+see. This is the first place the analogy does **not** transport
+the integer problem's difficulty: over Z the hard part is
+arithmetic; over F_q[t] with monic denominators the 3-term
+numerator-4 problem is decided at infinity before arithmetic
+starts.
+
+### §1.4 The pilot machinery, transported
+
+Fix a **shift analogue**: a monic irreducible P ∈ F_q[t],
+q ≡ 3 (mod 4), deg P **odd**. (This is the rebuilt analogue of
+"p ≡ 3 (mod 4)": what the integer hypothesis actually feeds the
+framework is N = p − 1 ≡ 2 (mod 4), i.e. exactly one factor of 2
+in the group order, so that strata m are odd and the target
+(p−1)/2 is the unique element of order 2. Here the group is
+(F_q[t]/(P))^*, cyclic of order N_P = q^{deg P} − 1, and
+q ≡ 3 (mod 4) with deg P odd gives q^{deg P} ≡ 3 (mod 4), hence
+N_P ≡ 2 (mod 4). For q = 3, deg P = 3: N_P = 26 = 2·13. The
+analogy "p mod 4" itself — a residue of the prime in a smaller
+ring — has **no counterpart** and is replaced by this condition
+on q and deg P; flagged as a rebuild, not a transport.)
+
+**Admissible f** (rebuilt analogue of "prime n ≡ 1 (mod 24),
+(n/p) = −1"): f monic irreducible, and
+- f ≡ 1 (mod 𝔪_24), where 𝔪_24 := t³(t+1) ∈ F_q[t] is this
+  line's chosen analogue of the modulus 24 — t plays the role of
+  the prime 2 (with the cube mirroring 8 = 2³) and t+1 the role
+  of the prime 3. **Flag:** 24 = 8·3 is canonical over Z because
+  2 and 3 are the primes where the elementary forcing arguments
+  live; over F_q[t] there are many degree-1 primes and no
+  canonical choice — t and t+1 are a *choice*, made once and used
+  consistently. Forcing conclusions (§3.3) are stated relative to
+  this choice.
+- (f/P) = −1, where (·/P) is the quadratic character of
+  (F_q[t]/(P))^*: (f/P) = f^{(N_P)/2} mod P ∈ {+1, −1} (Euler
+  criterion, exact in F_q[t]).
+
+**K_P** := (f + P)/4 ∈ F_q[t]. Unlike the integer case there is
+no divisibility question: 4 is a unit constant (char ≠ 2), so
+K_P is a polynomial for every f. (Over Z, K_p integrality is
+where the mod-24 hypotheses first bite; here they bite only
+through forcing. Flagged difference.)
+
+**Logs and strata.** Fix a primitive root g of (F_q[t]/(P))^*
+(computed exactly in §3). For a monic irreducible Q ∤ P,
+log_g(Q mod P) ∈ Z/N_P is defined; Q mod P ∈ H_d iff
+d | log_g(Q). The **rad pattern** of admissible f is the multiset
+of residues mod P of the distinct monic prime factors of K_P;
+m(f) := gcd(all rad-pattern logs, N_P); **forced set** = primes
+dividing K_P for every admissible f; G := gcd(forced logs, N_P)
+(gcd(∅, N_P) := N_P); predicted genuine strata = odd divisors
+of G. Every definition is the integer one with (Z/p)^* replaced
+by (F_q[t]/(P))^*.
+
+### §1.5 What transports formally, and what does not
+
+Transports **verbatim** (the proofs use only that the unit group
+is cyclic and the gcd definitions):
+- (α) emptiness: every genuine-admissible pattern has m | G and
+  m odd. (Cycle 21's proof, word for word.)
+- (β-pat) pattern-level nonemptiness: the pattern {forced
+  residues} ∪ {g^d} has m = d for every odd d | G. (Cycle 21's
+  construction, word for word.)
+- The d = 1 (β) argument's *shape* (Dirichlet + CRT + one
+  imposed factor): §4.2.
+
+Does **not** transport / must be rebuilt:
+- The Erdős–Straus statement itself (§1.3): decided at infinity.
+- "p ≡ 3 (mod 4)" and "n ≡ 1 (mod 24)" (§1.4): rebuilt as
+  conditions on (q, deg P) and on a chosen modulus 𝔪_24.
+- The elementary forcing arguments: over Z they are mod-8/mod-3
+  arguments about the primes 2 and 3. Over F_q[t], forcing is a
+  CRT statement about the chosen 𝔪_24 and P (see the proved
+  forced factor at P_1 in §3.3); there is no analogue of the
+  *specific* primes 2, 3 because in F_q[t] the integers 2, 3 are
+  constants, not primes of the ring.
+- K_p's integrality content (above).
+
+## §2. Literature record (primary sources actually read; gaps
+stated)
+
+Searches run 2026-11-23 (this line): "Erdos-Straus conjecture
+function fields polynomials Egyptian fractions"; "Egyptian
+fractions over function fields F_q[t]"; "\"function field\"
+Erdos Straus OR \"4/n\" polynomial analogue"; "Dirichlet theorem
+primes arithmetic progression function field F_q[t]"; "Egyptian
+fractions polynomial ring k[x] not Egyptian"; "Weil bound
+character sum function field".
+
+**What exists (read at the level stated):**
+
+1. **No paper stating an Erdős–Straus analogue over F_q[t] was
+   found.** The searches return the integer conjecture's
+   literature (e.g. Bello Hernández–Benito–Fernández,
+   arXiv:1010.2035, read at abstract/introduction level: integer
+   statement, polynomial *identity over Z*, verification to
+   2·10^14 — not a function-field statement) and function-field
+   analogues of *other* Erdős conjectures. **Gap:** the search
+   was by the queries above on the open web; no MathSciNet /
+   zbMATH lookup was available to this worker, and absence here
+   is "not found by these searches", nothing stronger. No
+   novelty language is used for §1.3/§4.2 beyond this record.
+2. **Egyptian fractions over domains — the neighbouring theory.**
+   Epstein, "The unit fractions from a Euclidean domain generate
+   a DVR", Ricerche di Matematica (2024), DOI
+   10.1007/s11587-024-00922-0 — read in full at the fetched text:
+   for a Euclidean domain D, the subring of Frac(D) generated by
+   unit fractions 1/d is either Frac(D) (D "Egyptian") or a DVR;
+   **k[x] is NOT Egyptian** (Guerrieri–Loper–Oman [GLO], cited
+   there): not every element of k(x) is a sum of distinct unit
+   fractions from k[x]. Epstein, "Egyptian integral domains",
+   arXiv:2303.15685 — read at abstract/introduction level:
+   localisations of polynomial rings are typically Egyptian;
+   D[x] is not Egyptian for any domain D. Relevance, stated
+   exactly: these results concern *arbitrary* elements of k(x)
+   with *unrestricted length and non-monic* denominators; the
+   obstruction there is at elements of positive degree. Our
+   4/f has negative degree, and §1.3's obstruction is a different
+   one (leading coefficients under the monic restriction, fixed
+   length 3). Neither paper states a 3-term numerator-4 result;
+   the MEGL/GMU poster on polynomial Egyptian algorithms (read at
+   poster level) treats proper fractions f/g, deg f ≤ deg g,
+   with unrestricted length — again not this statement.
+3. **Function-field Dirichlet (the tool §4.2 uses).** Kornblum
+   (1919) proved the Dirichlet analogue over F_q[t]; Artin
+   (1924) refined it to an asymptotic. As recorded in Zhang–Han,
+   "An improved asymptotic formula for the distribution of
+   irreducible polynomials in arithmetic progressions over
+   F_q[x]", arXiv:1911.05295 (read at abstract/introduction
+   level, including its Theorem 1.1 attribution): given coprime
+   A, M ∈ F_q[t] there are infinitely many monic irreducibles
+   ≡ A (mod M). Only existence/infinitude is used in §4.2.
+4. **Weil bounds (the tool §4.3 examines).** Kopparty, "The Weil
+   bounds", Rutgers lecture notes (read §§1–2.3 in the fetched
+   text): Theorem 1 — an absolutely irreducible H(X, Y) ∈
+   F_q[X, Y] of degree ≤ d has q ± O(d√q) zeros in F_q²; and the
+   multiplicative character-sum consequence (his eq. (1)):
+   for χ of order e and g(X) of degree d with Y^e − g(X)
+   absolutely irreducible, |Σ_{x∈F_q} χ(g(x))| = O(e³ d √q).
+   Xie, "On a conjecture of Erdős over function fields",
+   arXiv:2510.17612 (read at abstract/introduction level) —
+   a *different* Erdős conjecture (residue classes as products
+   of two irreducibles), recording the standard bound
+   |Σ_{deg g ≤ n} χ(g) Λ(g)| ≤ (n−1) q^{n/2} for a nontrivial
+   Dirichlet character χ mod a degree-n modulus, and that this
+   direct Weil bound is **insufficient** there (main term
+   ~ q^n vs error n² after averaging), the proof instead using
+   Katz equidistribution. That insufficiency pattern is the
+   model for §4.3's anatomy. Rudnick, "Some problems in
+   analytic number theory for polynomials over a finite field"
+   (read at introduction/background level): π_q(n) =
+   q^n/n + O(q^{n/2}/n) (Prime Polynomial Theorem with
+   Weil-strength error).
+5. **Integer-side inputs already in the pilot's record** (not
+   re-read for this line): the BV/EH averaged-distribution wall
+   for SIEVE-β, as recorded in `lens1/CYCLE22_BETAPRIME_
+   FINDINGS.md` §2 and `lens3/FEASIBILITY.md`.
+
+**Gaps, stated:** no access to MathSciNet/zbMATH; Epstein–
+Guerrieri's reciprocal-complement survey (arXiv:2512.20801) was
+read only at abstract level; no source on "primes whose shifted
+values have all prime factors in a prescribed subgroup" was
+found in either world by these searches — existence of such a
+source is neither asserted nor denied (the same gap Cycle 22
+recorded for the integer side).
+
+## §3. Exact computation (COMPUTED)
+
+Script: `theory/ff_es_compute.py` — polynomials over F_q as
+tuples of ints mod q, all arithmetic exact integer mod q; **no
+floats on any exact path** (Rule 2 scan:
+`theory/ff_es_compute_scan.txt`; hits, all named there and here:
+`.get(…, 0)` counter defaults and one `by_deg.get(rdeg, ())`
+empty-candidate fallback — both pure bookkeeping with the stated
+effect "no candidates" / "count starts at 0"; the default
+parameter `bound_extra=2`, which **is** the stated denominator
+bound of §3.1; `time.time()` used only for the wall-clock report,
+never in a value). Every decomposition the census counts is
+re-verified inside the script by the exact identity
+f·(hk + gk + gh) = 4·ghk before being counted (an `assert`, so a
+wrong count would crash the run, not silently pass).
+
+**Bounds and why.** Census: q = 3 with deg f ≤ 3 (39 nonconstant
+monic f), q = 5 with deg f ≤ 2 (30 nonconstant monic f);
+denominators monic of degree ≤ deg f + 2. The denominator bound
+is a *search* bound: results are quoted as "decomposition with
+degrees ≤ deg f + 2" and nothing stronger (§3.2 separates what
+the theorems of §1.3 already decide unboundedly). The degree
+caps were chosen so the whole script runs in about a minute on
+this VM: the first attempt (q = 3, deg f ≤ 4; q = 5, deg f ≤ 3)
+exceeded a 280 s timeout in pure-Python polynomial gcds
+(failure anatomy F3, §5); the shipped bounds completed in
+**55.5 s** wall (single run, this VM, counted by the script's
+own timer; the earlier 78.3 s run of the same script at the
+same bounds differs only in the Part B scope). Search method,
+derived not brute: choose g; R = 4/f − 1/g must be a two-term
+sum; in odd characteristic a two-term monic sum has **no**
+leading cancellation (leading coefficient 1 or 2 ≠ 0), so
+deg R fixes min(deg h, deg k) exactly and R's leading
+coefficient must be 1 or 2 — the script iterates h only at that
+exact degree and then k is forced and checked. Within the
+stated degree bound the count is therefore **complete**, not
+sampled.
+
+### §3.1 Decomposition census — headline numbers
+
+- **q = 3** (char 3, so 4 = 1): 39 nonconstant monic f of
+  degree ≤ 3; **38 of 39 have ≥ 1 decomposition** with
+  denominator degrees ≤ deg f + 2; **909 decompositions**
+  counted in total (unordered triples), max per f = 87,
+  min = 0. The single exception is f = t³ + 2t + 1, with
+  **no decomposition with denominator degrees ≤ 5** — a
+  bounded statement only: the §1.3 construction gives it a
+  decomposition of degrees (3, 6, 12), verified exactly by
+  the script's construction check (which verifies the
+  splitting construction for **all 39** f, exceptionally
+  reporting this f's triple: g = t³ + 2t + 2,
+  h = t⁶ + t⁴ + t² + 1, k of degree 12 as generated).
+  f = 1 (constant): 0 decompositions within degrees ≤ 2 —
+  and §1.3 proves none exist at any degrees in char 3.
+- **q = 5**: 30 nonconstant monic f of degree ≤ 2; **0
+  decompositions** for every f (within degrees ≤ deg f + 2),
+  total 0. This matches Theorem B1's corollary (char 5:
+  no monic decomposition exists at *any* degrees); the census
+  is a check of the theorem at these sizes, not its proof.
+- **q = 2**: the script verifies the degenerate zero-sum triple
+  (t, t+1, t²+t): hk + gk + gh = 0 exactly in F_2[t] (§1.2).
+
+Qualitative comparison with the integer picture: over Z every
+n ≤ (large bounds) has decompositions with wildly varying
+counts; over F_3[t] decompositions are plentiful (mean ≈ 23
+per f in bound) because the problem collapsed to a = 1; over
+F_5[t] the monic problem is empty for a *structural* reason.
+The integer problem's difficulty has no counterpart here —
+exactly the §1.3 warning.
+
+### §3.2 Stratum probes at two shift analogues (q = 3)
+
+Shift analogues (first two monic irreducibles of degree 3 over
+F_3 in the script's enumeration order; N_P = 26, primitive root
+g = 2t² in both cases, 𝔪_24 = t³(t+1), admissible f of
+degree ≤ 7):
+
+- **P_1 = t³ + 2t² + 1.** Admissible f found: **6**. Forced
+  factor within the enumerated admissible set: {t+1},
+  log_{2t²}(t+1 mod P_1) = 22 — and t+1 is forced **in
+  general**, by the rebuilt elementary argument: (t+1) | 𝔪_24
+  gives f ≡ 1 (mod t+1), i.e. f(−1) = 1; P_1(−1) = 2 in F_3;
+  hence (f + P_1)(−1) = 0, so (t+1) | (f + P_1), and 4 = 1 in
+  F_3 gives (t+1) | K_{P_1}. G = gcd(22, 26) = 2 (any further
+  forced prime could only shrink G's odd part, which is
+  already 1), predicted strata = {1}. Observed m distribution
+  over the 6 admissible f: **m = 1 for all 6** (factor logs
+  seen: [22, 3], [22, 2, 7], [22, 25, 23], [22, 13],
+  [22, 23, 10], [22, 19]). This is the integer "G = 2 collapse"
+  picture (p = 47, 167, 199, 251, 271) reproduced in the
+  analogue: one forced log with gcd 2, single stratum, every
+  sampled admissible f in it.
+- **P_2 = t³ + 2t² + t + 1.** Admissible f found: **3**. No
+  forced factor within the sample (P_2(−1) = 1, so t+1 is not
+  forced: f + P_2 ≡ 2 (mod t+1)). With the empty forced set,
+  G = 26 by convention, predicted strata = {1, 13}. Observed:
+  **m = 1 for all 3** (logs [19], [2, 1], [2, 5]); stratum 13
+  is **not realised within this sample** — a finite
+  observation at deg f ≤ 7 (3 admissible f), NOT a
+  counterexample to (β-analogue) at d = 13, which §4.3 leaves
+  open. (β-pat) guarantees a *pattern* with m = 13; no prime
+  (irreducible) realisation is claimed.
+
+Sample sizes are small because admissibility (f ≡ 1 mod a
+degree-4 modulus, plus the character condition) is restrictive
+at deg f ≤ 7; all stratum statements here are COMPUTED at
+exactly these bounds.
+
+## §4. Theorem attempt: (β-analogue)
+
+Statement (analogue of (β-prime), exact): for a shift analogue
+P (§1.4) and odd d | G, there exists an admissible f (§1.4)
+whose rad pattern is genuine-admissible with m(f) = d.
+
+### §4.1 What Weil gives for free (value-level control)
+
+For a nontrivial Dirichlet character χ mod P (or mod any fixed
+modulus M of degree m) over F_q[t], Weil's theorem (via the
+L-polynomial: a polynomial of degree ≤ m − 1 all of whose roots
+have absolute value √q) gives square-root cancellation, e.g.
+|Σ_{deg f ≤ n, f monic} χ(f) Λ(f)| ≤ (n−1) q^{n/2} in the form
+recorded by Xie (§2, item 4), and the character-sum form
+|Σ_{x∈F_q} χ(g(x))| = O(e³ deg g √q) of Kopparty's notes. In
+particular the *value* K_P(f) mod P, and the residue class of f
+modulo any fixed modulus, are equidistributed with Weil-strength
+error terms. This is strictly more than the integer world has
+unconditionally — and §4.3 shows it still does not reach
+SIEVE-β, because SIEVE-β is not a statement about values.
+
+### §4.2 d = 1 at every shift analogue — PROVEN (in file)
+
+**Theorem B2 (analogue).** Let q be odd, P any monic irreducible
+in F_q[t], 𝔪 any modulus coprime to P (in particular §1.4's
+𝔪_24 when gcd(𝔪_24, P) = 1), g a primitive root of
+(F_q[t]/(P))^*. Then there are infinitely many admissible f
+(f monic irreducible, f ≡ 1 (mod 𝔪), (f/P) = −1) with m(f) = 1.
+
+*Proof.* (1) *Auxiliary prime.* By the function-field Dirichlet
+theorem (Kornblum 1919; §2 item 3) the unit class g mod P
+contains infinitely many monic irreducibles; choose one, Q,
+with deg Q > deg 𝔪 and Q ≠ P (possible: the class is infinite).
+Then log_g(Q mod P) = 1 exactly, and Q ∤ 𝔪P (Q ≠ P since
+Q ≡ g ≢ 0 (mod P); an irreducible divisor of 𝔪 has degree
+≤ deg 𝔪 < deg Q).
+(2) *Combined class.* Moduli 𝔪, P, Q are pairwise coprime. CRT
+gives a class a mod 𝔪PQ with a ≡ 1 (mod 𝔪), a ≡ g (mod P),
+a ≡ −P (mod Q). It is a unit class: each component is a unit
+(1 mod 𝔪; g a unit mod P; −P mod Q a unit since Q ∤ P).
+(3) *The prime f.* Dirichlet again: infinitely many monic
+irreducibles f ≡ a (mod 𝔪PQ); fix one. Then f ≡ 1 (mod 𝔪)
+and (f/P) = (g/P) = −1 (g primitive ⇒ g^{N_P/2} = −1).
+(4) *Q | K_P.* f ≡ −P (mod Q) gives Q | f + P; and 4 is a
+**unit constant** in F_q (char ≠ 2), so Q | (f+P)/4 = K_P
+directly — there is no analogue of the integer step "q odd,
+hence q | (n+p)/4" to check. Also Q ∤ f (f ≡ −P ≢ 0 mod Q),
+so Q is a distinct prime factor of K_P whose residue lies in
+the rad pattern, with log exactly 1.
+(5) *Conclusion.* Forced containment is definitional (f meets
+the admissibility hypotheses); Q itself is an NR factor
+(log 1 odd); m(f) = gcd(all pattern logs, N_P) divides
+log_g(Q) = 1, so m(f) = 1. ∎
+
+Remarks. The proof is the Cycle 23 integer proof with two
+simplifications the function-field world grants: 4 being a unit
+removes the "q odd ⇒ q | K_p" step's content, and degree
+replaces size for excluding Q | 𝔪. It needs **no** Weil bound —
+Dirichlet is already a theorem here (as over Z). Status:
+complete proof in this file, analogue category only, pending
+the coordinator's Rule 1 sign-off before any synthesis use.
+
+### §4.3 d > 1 — the exact breaking point
+
+**Attempt.** Mirror SIEVE-β: fix odd d | G, d > 1 (e.g. d = 13
+at P_2, §3.2). Need admissible f with **every** prime factor Q
+of K_P(f) satisfying Q mod P ∈ H_d, and gcd exactly d.
+
+**Where it breaks — precisely.** Let Φ_d(K) ∈ {0, 1} be the
+all-factor indicator: Φ_d(K) = 1 iff every monic prime factor
+of K lies in H_d (as a residue mod P). The needed statement is
+Σ or ∃ over admissible irreducible f of degree n of
+Φ_d(K_P(f)) > 0 with the gcd-exactness clause. The break:
+
+**(B-FF) Φ_d is not a function of K modulo any fixed modulus.**
+For every modulus M ∈ F_q[t] there exist monic K, K' with
+K ≡ K' (mod M) and Φ_d(K) ≠ Φ_d(K'). *Proof of (B-FF):* both
+witnesses are taken ≡ 1 (mod M), which sidesteps any
+interaction between the mod-M and mod-P conditions. Since d > 1,
+H_d is a proper subgroup of (F_q[t]/(P))^*, so there is a log
+ℓ ∈ Z/N_P with ℓ ∉ dZ; note −ℓ ∉ dZ either. By CRT for the
+combined modulus MP (a class mod MP prescribes its reductions
+mod M and mod P, with no coprimality hypothesis needed for
+*existence* of the classes used here, whose mod-M component is
+1) plus Dirichlet (Kornblum, §2 item 3), choose monic
+irreducibles Q_1, Q_2, R with:
+Q_1 ≡ Q_2 ≡ R ≡ 1 (mod M); log_g(Q_1) = ℓ;
+log_g(Q_2) = −ℓ (mod N_P); and R mod P ∈ H_d — where if
+P ∤ M the class of R mod P is prescribed freely by CRT, and
+if P | M then R ≡ 1 (mod M) already forces R mod P = 1 ∈ H_d.
+(Q_1, Q_2 exist as prescribed because the classes
+(1 mod M, g^ℓ mod P) and (1 mod M, g^{−ℓ} mod P) are unit
+classes mod MP: their components are units.) Set
+K = Q_1 Q_2 and K' = R. Then K ≡ K' ≡ 1 (mod M);
+log_g(K mod P) = ℓ + (−ℓ) = 0, so even the *value* K mod P
+lies in H_d; but Φ_d(K) = 0 (the factor Q_1 lies outside
+H_d) while Φ_d(K') = 1 (R's only prime factor lies in H_d).
+∎ Note the strength of the witness: value-level information
+mod P does not separate K from K' either — K mod P ∈ H_d and
+Φ_d(K) = 0 simultaneously.
+
+**Consequence, stated as the failed estimate.** Every
+Weil-bound input (§4.1) is a bound for a character sum of a
+**fixed-modulus** Dirichlet character: it controls linear
+combinations of the values χ(K_P(f)) for χ of conductor
+dividing some fixed M — i.e. it controls exactly the statistics
+of K_P(f) **mod M**, for M fixed before n grows. By (B-FF),
+Φ_d is not such a statistic, for any M: its "conductor" is the
+set of *all* prime factors of K_P(f), which grows with
+deg f = n. Quantitatively: detecting "Q mod P ∈ H_d for the
+particular Q dividing K_P(f)" for all Q simultaneously is a
+condition on the factorisation of a degree-n polynomial into
+irreducibles of unbounded degree; the Weil error term
+(n−1) q^{n/2} (per character, conductor P) bounds sums of
+χ(K_P(f)) where χ sees only K_P(f) mod P — and K_P(f) mod P is
+**already determined** by f mod P, so those sums contain no
+factorisation information at all. The estimate that would be
+needed is a lower bound
+
+  #{admissible irreducible f : deg f = n, Φ_d(K_P(f)) = 1,
+    gcd-exactness holds} ≥ 1,
+
+and no fixed-conductor character sum upper-bounds the
+complementary count #{Φ_d = 0} below the total: the
+complementary event is a union over all irreducibles
+Q ∉ H_d (unboundedly many, of unbounded degree) of
+"Q | K_P(f)", and a union bound over Q of degree ≤ n loses a
+factor ~ q^n/n against main terms of the same order — the
+sieve has level n in degree, i.e. it must sieve K_P(f) by
+**all** its potential prime factors, exactly the integer
+wall (Cycle 22: "a condition on ALL prime factors of the
+shifted value, for a single prime n"), transplanted. Weil
+bounds improve every fixed-conductor error term to √q
+quality and change **nothing** in this step: the obstruction
+is not the quality of character-sum cancellation but the
+unbounded conductor of the all-factor condition. This is the
+same shape as Xie's recorded insufficiency (§2 item 4), one
+level up: there, averaging over the modulus rescued the count
+via equidistribution; here there is no modulus left to average
+over — P is the fixed shift.
+
+**Status of (β-analogue), exact:** PROVEN for d = 1 at every
+shift analogue (§4.2); PROVEN at pattern level for all d
+(§1.5, (β-pat) transport); **open for d > 1 at the prime level**,
+smallest undecided instance in this file's data: (P_2, d = 13)
+— predicted by G = 26, unrealised in the deg ≤ 7 sample of
+§3.2, with (B-FF) as the named obstruction. The missing input
+is the exact analogue of SIEVE-β(p, d), call it
+SIEVE-β^{FF}(P, d): existence of one admissible irreducible f
+with Φ_d(K_P(f)) = 1 and gcd exactly d. No result read for
+this line (§2) implies it, in either world.
+
+## §5. Failure anatomies and new experiments (failure rule)
+
+**F1 — The monic Erdős–Straus analogue fails in char ≥ 5 (and
+is vacuous in char 2).** Anatomy: §1.3 — the obstruction is the
+leading coefficient at the place at infinity (counts 1, 2, 3
+vs the numerator 4), a phenomenon with no integer counterpart;
+it is structural (a proof, not a failed search), so this
+direction is dead **as formulated**, by the standing rule's
+criterion. New experiment (the repair the anatomy points to):
+the numerator classification of Theorem B1 — completed in
+§1.3: the well-posed function-field question is "for which
+a ∈ F_q^* is a/f 3-term monic-Egyptian for all f", answered
+exactly by a ∈ {1, 2, 3}.
+
+**F2 — The bounded census misses f = t³ + 2t + 1 at q = 3.**
+Anatomy: the splitting construction's degrees (3, 6, 12)
+exceed the search bound deg ≤ deg f + 2 = 5; the census's
+"0" is a bound artefact, and the construction check in the
+same script exhibits the decomposition. New experiment:
+determine the *minimal* maximal denominator degree for this f
+(e.g. search with bound_extra = 4, or splittings based at
+f + c for each c ∈ F_3^* and at A + c) — a finite exact search
+that would also calibrate how loose the (3, 6, 12) construction
+is in general. Not run in this line (the shipped census bounds
+were fixed by the runtime constraint in F3); recorded as the
+next computation.
+
+**F3 — First census bounds timed out (280 s, exit 124).**
+Anatomy: pure-Python polynomial gcds over 3906 candidate
+denominators × 156 values of f at q = 5. Repair applied:
+degree caps reduced (q = 3: deg f ≤ 3; q = 5: deg f ≤ 2) and
+the pair-degree pruning of §3 (h iterated only at the exact
+degree forced by deg R); shipped run: 55.5 s. The theorems of
+§1.3 are bound-independent, so the reduction costs the census
+range, not any conclusion.
+
+**F4 — (β-analogue) at d > 1 not proved.** Anatomy: §4.3,
+(B-FF) — the all-factor indicator has unbounded conductor; Weil
+bounds, being fixed-conductor, cannot express it. New
+experiments aimed at the mechanism: (E-a) *large-q regime
+probe* — the one regime where function-field analogues of
+integer-hard factorisation statements have fallen (Sawin;
+Xie, §2 item 4): fix deg P = 3 and the stratum d = 13 shape
+(N_P = q³ − 1 with a large odd divisor), and compute, for
+q = 7, 11 (both ≡ 3 mod 4), the frequency of admissible f of
+small degree with Φ_d(K_P(f)) = 1; if realisations appear
+exactly as q grows, that is mechanism evidence for a
+large-q SIEVE-β^{FF} theorem and against a fixed-q one.
+(E-b) *value-level calibration* — verify computationally that
+the value-level relaxation (K_P(f) mod P distributed over
+(F_q[t]/(P))^*) matches the Weil prediction at the §3.2
+shifts, confirming the break is in the factorisation step
+and not in value equidistribution. Neither experiment is run
+in this line; both are stated so the next worker can run them
+without re-deriving the obstruction.
+
+## §6. Novelty record (MECHANISM.md Rule 6)
+
+Primary sources actually read for this line, in the rule's
+order (pilot corpus first, then open web): the pilot files of
+§0.1 in full; Epstein 2024 (fetched full text, §2 item 2);
+Epstein arXiv:2303.15685 (abstract/introduction); Zhang–Han
+arXiv:1911.05295 (abstract/introduction, Thm 1.1 attribution);
+Kopparty Weil-bound notes §§1–2.3 (fetched text); Xie
+arXiv:2510.17612 (abstract/introduction); Rudnick ICM survey
+(introduction/background); Bello Hernández et al.
+arXiv:1010.2035 (abstract/introduction). **Gaps:** no
+MathSciNet/zbMATH access; Epstein–Guerrieri survey read at
+abstract level only; no line-by-line audit of any source
+beyond the sections named. Accordingly: Theorems B1 and B2
+are stated as results **of this line, in the analogue
+category**, with the literature record above as the whole
+basis; no "first / unique / record" language is used or
+implied for them, and the honest label for their external
+novelty is **not audited beyond the sources named here**.
+
+## §7. Incidents and self-audit
+
+(a) Wrong claims caught internally: one — an early draft of
+§3.2 named P_1 as t³ + 2t + 1 (a coefficient-order slip; the
+script's tuple [1, 0, 2, 1] is t³ + 2t² + 1, low-to-high);
+caught against the script output before filing. The polynomial
+t³ + 2t + 1 is the census exception f, a different object.
+(b) Tooling: the F3 timeout (above); the killed first run and
+the timed-out second run produced no numbers used here — all
+§3 numbers are from the single completed 55.5 s run.
+(c) External-source errors: none encountered; the Xie paper's
+Erdős conjecture is a different conjecture from Erdős–Straus
+and is recorded as such in §2.
+(d) Unresolved, carried forward: SIEVE-β^{FF}(P, d) for d > 1
+(§4.3); the minimal-degree experiment F2; the large-q probe
+F4(E-a); Rule 1 sign-off for Theorems B1/B2 (coordinator).
+Nothing outside `theory/` was edited by this line.
+
+---
+
+## Coordinator's Rule 1 fidelity sign-off (appended 2026-11-23, Theory Lines synthesis)
+
+fidelity: signed by coordinator (Theory Lines, non-author checker),
+definitions at lens1/CYCLE21_PROOF_NOTES.md (pinned: forced set,
+G, m, predicted strata), lens1/CYCLE22_BETAPRIME_FINDINGS.md §2
+(SIEVE-β(p, d)), lens1/CYCLE23_BETAPRIME_FINDINGS.md §1 (the
+integer d = 1 proof that Theorem B2 transports).
+
+Checker verifications, independent of the author's derivations:
+- Theorem B1: the leading-coefficient argument (a sum of three
+  monic unit fractions has leading coefficient a count
+  c ∈ {1, 2, 3}, with cancellation possible only for c = 3 in
+  char 3) and the three splitting constructions (the identity
+  1/u = 1/(u+1) + 1/(u(u+1)) re-verified) are correct. ONE GAP,
+  with repair supplied and verified by the checker: the
+  (i) ⇒ (ii) char-3 step as filed ("a ∈ F_q^* already says
+  a ∈ F_3^*") is valid only for q = 3, not for prime powers
+  q = 3^r, r ≥ 2. Repair: apply (i) to a degree-1 f. In any
+  decomposition of a/f with deg f = 1, a degree-0 denominator
+  contributes the constant 1; the constant coefficient of the
+  sum is the count of degree-0 denominators, which is nonzero
+  in char ≠ 2 unless all three denominators are 1 — and then
+  the sum is exactly 3 = 0 in char 3, not a/f. All denominators
+  of degree ≥ 1 give sum degree ≤ −1, with equality only if
+  d_1 = 1 and no cancellation at t^{−1}: c ∈ {1, 2} forces
+  a = c; c = 3 in char ≠ 3 forces a = 3; c = 3 in char 3
+  cancels to degree ≤ −2 ≠ −1. Hence a ∈ {1, 2, 3} ∩ F_q^*
+  for every prime power q, char ≠ 2. With this repair, B1 is
+  PROVEN (analogue category) at the generality stated. The
+  corollary (monic ES_q holds iff char = 3, among char ≠ 2)
+  verified: 4 ∈ {1, 2, 3} ⊂ F_q with 4 ≠ 0 iff char = 3.
+  The f = 1 boundary remark was checked case by case and holds.
+- Theorem B2: re-read step by step against Cycle 23 §1. The
+  transport is faithful: auxiliary prime in the class g mod P
+  (Kornblum–Artin Dirichlet, existence/infinitude as recorded
+  in §2 item 3), combined unit class mod 𝔪PQ, Q | K_P (here
+  strictly simpler than over Z: 4 is a unit, so no parity step
+  is needed — the file says exactly this), m | log Q = 1.
+  Admissibility is met by construction; the coprimality
+  hypothesis gcd(𝔪, P) = 1 is stated in the theorem and holds
+  for the §1.4 modulus at the §3.2 shifts. PROVEN (analogue
+  category).
+- (B-FF): the proof as filed is complete when gcd(M, P) = 1.
+  ONE GAP, with repair supplied and verified by the checker:
+  when P | M, a witness Q ≡ 1 (mod M) is forced to residue 1
+  mod P, so Q_1, Q_2 with logs ±ℓ do not exist in that form.
+  Repair: write M = M_0·P^v with gcd(M_0, P) = 1. Prescribe
+  Q_1 (resp. Q_2) by CRT modulo the coprime factors M_0, P^v
+  as the unit class (1 mod M_0, Ã mod P^v) (resp. Ã′), where
+  Ã, Ã′ are lifts of g^ℓ, g^{−ℓ} to unit classes mod P^v;
+  Dirichlet supplies such irreducibles, and their residues
+  mod P are g^{±ℓ}. Take R ≡ 1 (mod M) with R mod P ∈ H_d
+  (as filed). Take C an irreducible in the unit class
+  (1 mod M_0, ÃÃ′ mod P^v); its residue mod P is
+  g^ℓ·g^{−ℓ} = 1 ∈ H_d. Then K = Q_1Q_2 and K′ = RC satisfy
+  K ≡ K′ (mod M) (both ≡ ÃÃ′ mod P^v, both ≡ 1 mod M_0),
+  Φ_d(K) = 0 (factor Q_1 ∉ H_d), Φ_d(K′) = 1 (factors R, C
+  both in H_d). With this repair, (B-FF) is PROVEN (analogue
+  category). The remainder of §4.3 (why fixed-conductor Weil
+  inputs cannot express Φ_d) is anatomy built on (B-FF),
+  correctly not labelled a proof.
+- §3 computations are COMPUTED (one exact script, bounds
+  stated) and are not covered by this sign-off, except the
+  two forcing computations the checker recomputed by hand:
+  P_1(−1) = 2 and P_2(−1) = 1 in F_3, so (t+1) is forced at
+  P_1 and not at P_2, as filed. The char-2 zero-sum triple
+  (t, t+1, t²+t) was also re-verified by hand: hk + gk + gh
+  = (t³+t) + (t³+t²) + (t²+t) = 0 in F_2[t].
+
+Disposition: Theorems B1 and B2 and the statement (B-FF) are
+PROVEN in the analogue category as of this sign-off, with the
+two repairs above recorded as part of the proof record. The
+analogue-category discipline of this file is exact throughout:
+no analogue result is quoted as evidence for the integer
+conjecture beyond mechanism insight, and this sign-off does
+not change that.

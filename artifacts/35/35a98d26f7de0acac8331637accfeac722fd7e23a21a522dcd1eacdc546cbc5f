@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""W64-6, implementation A (direct enumeration, tuple arithmetic).
+
+Decides SIEVE-beta^FF(P2, 13) as filed in theory/LINE_B.md S1.4/S4/S4.3:
+existence of one admissible irreducible f in F_3[t] with
+Phi_13(K_P(f)) = 1 and gcd of the rad-pattern logs with N_P = 26
+exactly 13, where
+  P2 = t^3 + 2t^2 + t + 1 (coefficient tuple low-to-high (1,1,2,1)),
+  M24 = t^3 (t+1), admissible: f monic irreducible, f = 1 (mod M24),
+  (f/P) = -1 by the Euler criterion f^13 mod P,
+  K_P = (f + P)/4 = f + P in char 3 (4 = 1),
+  logs base g, a primitive root of (F_3[t]/(P))^*.
+
+Search bound: degrees 1..8, DISCOVERY ONLY. The filed statement has
+no degree bound; a positive verdict rests entirely on the exact
+clause-by-clause verification of the exhibited witness (printed
+separately below the enumeration), which uses no bound at all.
+Had no witness appeared at degree <= 8 the verdict would have been
+UNDECIDED, not false. Control: degrees <= 7 must reproduce
+theory/LINE_B.md S3.2 at P2 (3 admissible f, all m = 1).
+
+Exact integer / F_3 arithmetic only. No floats anywhere.
+Usage: python3 decide_ff_a.py [f-coeffs-comma-separated]
+  With an argument, skips enumeration and verifies that f only.
+"""
+import sys
+from math import gcd
+from itertools import product
+
+Q = 3
+P = (1, 1, 2, 1)            # t^3 + 2t^2 + t + 1
+M24 = (0, 0, 0, 1, 1)       # t^3 (t + 1) = t^4 + t^3
+N = 26                      # 3^3 - 1
+D = 13
+DEG_BOUND = 8               # discovery bound only (see docstring)
+
+
+def trim(a):
+    a = list(a)
+    while a and a[-1] % Q == 0:
+        a.pop()
+    return tuple(a)
+
+
+def deg(a):
+    return len(a) - 1
+
+
+def add(a, b):
+    n = max(len(a), len(b))
+    return trim(tuple(((a[i] if i < len(a) else 0) +
+                        (b[i] if i < len(b) else 0)) % Q
+                       for i in range(n)))
+
+
+def sub(a, b):
+    n = max(len(a), len(b))
+    return trim(tuple(((a[i] if i < len(a) else 0) -
+                        (b[i] if i < len(b) else 0)) % Q
+                       for i in range(n)))
+
+
+def mul(a, b):
+    if not a or not b:
+        return ()
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] = (out[i + j] + x * y) % Q
+    return trim(out)
+
+
+def divmodp(a, b):
+    assert b
+    a = list(a)
+    db = deg(b)
+    inv_lc = pow(b[-1], -1, Q)
+    quo = [0] * max(1, len(a) - db)
+    while a and deg(trim(a)) >= db:
+        da = deg(trim(a))
+        c = a[da] * inv_lc % Q
+        if len(quo) <= da - db:
+            quo.extend([0] * (da - db - len(quo) + 1))
+        quo[da - db] = c
+        for j in range(db + 1):
+            a[da - db + j] = (a[da - db + j] - c * b[j]) % Q
+        a = list(trim(a))
+    return trim(quo), trim(a)
+
+
+def mod(a, b):
+    return divmodp(a, b)[1]
+
+
+def powmod(a, e, m):
+    r = (1,)
+    base = mod(a, m)
+    while e:
+        if e & 1:
+            r = mod(mul(r, base), m)
+        base = mod(mul(base, base), m)
+        e >>= 1
+    return r
+
+
+def monic_polys(d):
+    for coeffs in product(range(Q), repeat=d):
+        yield coeffs + (1,)
+
+
+def irreducibles_upto(dmax):
+    out = []
+    for d in range(1, dmax + 1):
+        for a in monic_polys(d):
+            if all(mod(a, r) != () for r in out if deg(r) <= d // 2):
+                out.append(a)
+    return out
+
+
+IRRED = irreducibles_upto(DEG_BOUND)
+
+
+def is_irreducible(a):
+    if a not in IRRED and deg(a) <= DEG_BOUND:
+        return False
+    if deg(a) <= DEG_BOUND:
+        return True
+    return all(mod(a, r) != () for r in IRRED if deg(r) <= deg(a) // 2)
+
+
+def factorize(a):
+    """Distinct monic prime factors of monic a, by trial division."""
+    out = []
+    rem = a
+    for r in IRRED:
+        if deg(r) > deg(rem) // 2 and rem != r:
+            if deg(r) * 2 > deg(rem):
+                break
+        if mod(rem, r) == ():
+            out.append(r)
+            while mod(rem, r) == ():
+                rem = divmodp(rem, r)[0]
+    if rem != (1,) and rem != ():
+        out.append(rem)
+    return out
+
+
+def primitive_root():
+    for coeffs in product(range(Q), repeat=3):
+        cand = trim(coeffs)
+        if cand and powmod(cand, 2, P) != (1,) and powmod(cand, 13, P) != (1,):
+            return cand
+    raise AssertionError
+
+
+G = primitive_root()
+LOGS = {}
+_cur = (1,)
+for _e in range(N):
+    LOGS[_cur] = _e
+    _cur = mod(mul(_cur, G), P)
+assert len(LOGS) == N
+
+
+def legendre(a):
+    r = powmod(a, N // 2, P)
+    if r == (1,):
+        return 1
+    assert r == (2,)
+    return -1
+
+
+def admissible(f):
+    return (deg(f) >= 1 and f[-1] == 1 and is_irreducible(f)
+            and mod(f, M24) == (1,) and legendre(f) == -1)
+
+
+def m_of_f(f):
+    kp = add(f, P)  # 4 = 1 in F_3, so K_P = (f + P)/4 = f + P
+    facs = factorize(kp)
+    logs = [LOGS[mod(qfac, P)] for qfac in facs]
+    m = N
+    for e in logs:
+        m = gcd(m, e)
+    return kp, facs, logs, m
+
+
+def verify_witness(f):
+    """Bound-free clause verification of one candidate f."""
+    checks = {}
+    checks["f_monic_irreducible"] = bool(
+        deg(f) >= 1 and f[-1] == 1 and
+        all(mod(f, r) != () for r in irreducibles_upto(deg(f) // 2 + 1)
+            if deg(r) <= deg(f) // 2))
+    checks["f_eq_1_mod_M24"] = mod(f, M24) == (1,)
+    checks["legendre_f_mod_P_eq_-1"] = legendre(f) == -1
+    kp, facs, logs, m = m_of_f(f)
+    checks["K_P_eq_f_plus_P"] = kp == add(f, P)
+    checks["all_factor_logs_divisible_by_13"] = all(e % D == 0 for e in logs)
+    checks["gcd_logs_union_26_eq_13"] = m == D
+    checks["m_eq_13"] = m == D
+    return checks, kp, facs, logs, m
+
+
+def main():
+    if len(sys.argv) > 1:
+        f = tuple(int(x) for x in sys.argv[1].split(","))
+        checks, kp, facs, logs, m = verify_witness(f)
+        print("VERIFY-ONLY f =", f)
+        for k, v in checks.items():
+            print(" ", k, "=", v)
+        print("  K_P =", kp, " distinct_factors =", facs,
+              " logs =", logs, " m =", m)
+        print("  WITNESS_VALID =", all(checks.values()))
+        return
+    print("P =", P, " g =", G, " N =", N, " M24 =", M24)
+    total_adm = 0
+    witnesses = []
+    for d in range(1, DEG_BOUND + 1):
+        adm_d = 0
+        mdist = {}
+        for f in monic_polys(d):
+            if not admissible(f):
+                continue
+            adm_d += 1
+            _, _, _, m = m_of_f(f)
+            mdist[m] = mdist.get(m, 0) + 1
+            if m == D:
+                witnesses.append(f)
+        total_adm += adm_d
+        print("degree", d, ": admissible =", adm_d,
+              " m_distribution =", dict(sorted(mdist.items())))
+    print("total admissible (deg <= %d) =" % DEG_BOUND, total_adm)
+    print("m=13 witnesses (deg <= %d):" % DEG_BOUND, witnesses)
+    if witnesses:
+        f = witnesses[0]
+        checks, kp, facs, logs, m = verify_witness(f)
+        print("FIRST WITNESS f =", f)
+        for k, v in checks.items():
+            print(" ", k, "=", v)
+        print("  K_P =", kp, " distinct_factors =", facs,
+              " logs =", logs, " m =", m)
+        print("VERDICT: SIEVE-beta^FF(P2, 13) is TRUE (witness exhibited"
+              " and verified); WITNESS_VALID =", all(checks.values()))
+    else:
+        print("VERDICT: UNDECIDED at discovery bound", DEG_BOUND)
+
+
+if __name__ == "__main__":
+    main()

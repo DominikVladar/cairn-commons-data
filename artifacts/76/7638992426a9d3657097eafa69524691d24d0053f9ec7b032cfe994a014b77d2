@@ -1,0 +1,67 @@
+{
+ "X": 1521937,
+ "tested": 14375,
+ "csv_rows": 14375,
+ "csv_exceptional": 3054,
+ "neg_half": {
+  "count": 7243,
+  "k_dist": {
+   "2": 2280,
+   "3": 3643,
+   "4": 1251,
+   "5": 69
+  },
+  "max_ratio": "3/4",
+  "n_ratio_gt_3_4": 0,
+  "n_ratio_ge_1": 0,
+  "max_R_over_4km1": "1",
+  "exceptional": 0
+ },
+ "neg_per_k": {
+  "2": [
+   2280,
+   "1/4"
+  ],
+  "3": [
+   3643,
+   "1/4"
+  ],
+  "4": [
+   1251,
+   "1/4"
+  ],
+  "5": [
+   69,
+   "13/64"
+  ]
+ },
+ "pos_NR_factor": {
+  "count": 3651,
+  "k_dist": {
+   "2": 20,
+   "3": 2377,
+   "4": 1186,
+   "5": 68
+  },
+  "max_ratio": "3/4",
+  "n_ratio_gt_3_4": 0,
+  "n_ratio_ge_1": 0,
+  "max_R_over_4km1": "1",
+  "exceptional": 1609
+ },
+ "pos_all_QR": {
+  "count": 3481,
+  "k_dist": {
+   "2": 2229,
+   "3": 1172,
+   "4": 80
+  },
+  "max_ratio": "3/4",
+  "n_ratio_gt_3_4": 0,
+  "n_ratio_ge_1": 0,
+  "max_R_over_4km1": "2",
+  "exceptional": 1445
+ },
+ "c3_violations": [],
+ "c3_violation_count": 0
+}

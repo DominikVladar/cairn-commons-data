@@ -1,0 +1,131 @@
+RULE 2 SCAN — W64-6 wild64_ff — run BEFORE FINDINGS.md quoted any number
+Scripts scanned: decide_ff_a.py, decide_ff_b.py
+
+=== (1) grep: float literals / float machinery ===
+decide_ff_a.py:1:#!/usr/bin/env python3
+decide_ff_a.py:4:Decides SIEVE-beta^FF(P2, 13) as filed in theory/LINE_B.md S1.4/S4/S4.3:
+decide_ff_a.py:10:  (f/P) = -1 by the Euler criterion f^13 mod P,
+decide_ff_a.py:11:  K_P = (f + P)/4 = f + P in char 3 (4 = 1),
+decide_ff_a.py:12:  logs base g, a primitive root of (F_3[t]/(P))^*.
+decide_ff_a.py:20:theory/LINE_B.md S3.2 at P2 (3 admissible f, all m = 1).
+decide_ff_a.py:179:    kp = add(f, P)  # 4 = 1 in F_3, so K_P = (f + P)/4 = f + P
+decide_ff_b.py:1:#!/usr/bin/env python3
+decide_ff_b.py:5:Same filed statement as decide_ff_a.py (theory/LINE_B.md S1.4/S4.3):
+decide_ff_b.py:18:f; logs computed by repeated multiplication in F_3[t]/(P2)).
+decide_ff_b.py:79:    kp = f + P2  # K_P = (f + P)/4 and 4 = 1 in F_3
+
+=== (2) grep: bounds / caps / ranges / defaults ===
+decide_ff_a.py:35:DEG_BOUND = 8               # discovery bound only (see docstring)
+decide_ff_a.py:50:    n = max(len(a), len(b))
+decide_ff_a.py:53:                       for i in range(n)))
+decide_ff_a.py:57:    n = max(len(a), len(b))
+decide_ff_a.py:60:                       for i in range(n)))
+decide_ff_a.py:74:    assert b
+decide_ff_a.py:78:    quo = [0] * max(1, len(a) - db)
+decide_ff_a.py:85:        for j in range(db + 1):
+decide_ff_a.py:107:    for coeffs in product(range(Q), repeat=d):
+decide_ff_a.py:113:    for d in range(1, dmax + 1):
+decide_ff_a.py:120:IRRED = irreducibles_upto(DEG_BOUND)
+decide_ff_a.py:124:    if a not in IRRED and deg(a) <= DEG_BOUND:
+decide_ff_a.py:126:    if deg(a) <= DEG_BOUND:
+decide_ff_a.py:138:                break
+decide_ff_a.py:149:    for coeffs in product(range(Q), repeat=3):
+decide_ff_a.py:159:for _e in range(N):
+decide_ff_a.py:162:assert len(LOGS) == N
+decide_ff_a.py:169:    assert r == (2,)
+decide_ff_a.py:219:    for d in range(1, DEG_BOUND + 1):
+decide_ff_a.py:227:            mdist[m] = mdist.get(m, 0) + 1
+decide_ff_a.py:233:    print("total admissible (deg <= %d) =" % DEG_BOUND, total_adm)
+decide_ff_a.py:234:    print("m=13 witnesses (deg <= %d):" % DEG_BOUND, witnesses)
+decide_ff_a.py:246:        print("VERDICT: UNDECIDED at discovery bound", DEG_BOUND)
+decide_ff_b.py:39:DEG_BOUND = 8                                  # discovery only
+decide_ff_b.py:57:    for e in range(N):
+decide_ff_b.py:60:    assert len(tbl) == N
+decide_ff_b.py:62:    assert rem(GEN**2, P2) != Poly(1, t, domain=F3)
+decide_ff_b.py:63:    assert rem(GEN**13, P2) != Poly(1, t, domain=F3)
+decide_ff_b.py:81:    assert int(unit) == 1
+decide_ff_b.py:105:    assert P2.is_irreducible
+decide_ff_b.py:111:    for cs in cart(range(3), repeat=7):
+decide_ff_b.py:115:            break
+decide_ff_b.py:116:    assert base is not None
+decide_ff_b.py:120:    for n in range(7, DEG_BOUND + 1):
+decide_ff_b.py:122:        for cs in cart(range(3), repeat=n - 7):
+decide_ff_b.py:134:            break
+decide_ff_b.py:138:            break
+decide_ff_b.py:140:        print("VERDICT: UNDECIDED at discovery bound", DEG_BOUND)
+
+=== (3) AST pass: Float constants, true-division BinOps, imports ===
+decide_ff_a.py float_constants_at_lines: []  true_division_BinOps_at_lines: []
+decide_ff_a.py imports: [(None, ['sys']), ('math', ['gcd']), ('itertools', ['product'])]
+decide_ff_b.py float_constants_at_lines: []  true_division_BinOps_at_lines: []
+decide_ff_b.py imports: [(None, ['sys']), ('math', ['gcd']), ('itertools', ['product']), ('sympy', ['symbols', 'Poly', 'GF'])]
+
+=== (4) FINDINGS / TRACE (named hits, each with its effect) ===
+
+(1) grep hits in section (1) are ALL prose: the shebang line and
+    comment/docstring text containing "/" inside section references
+    ("S1.4/S4.3"), the Legendre symbol "(f/P)", and "K_P = (f+P)/4".
+    No float literal and no division operator occurs in code: the
+    AST pass in section (3) confirms 0 float constants and 0
+    true-division BinOps in both scripts. `from math import gcd`
+    is integer gcd only. No numpy, no random, no time anywhere.
+    DECISION PATH IS EXACT (integers / GF(3) arithmetic only).
+
+(2) DEG_BOUND = 8 (both scripts) — the ONLY search cap, and it is
+    a DISCOVERY bound, not a bound of the filed statement. Trace:
+    the filed definition (theory/LINE_B.md S4/S4.3, quoted in
+    FINDINGS.md) is an unbounded existential over admissible f;
+    it states NO degree range. The verdict here is POSITIVE, and
+    a positive existential verdict is decided by the exhibited
+    witness alone: both scripts' verification routines
+    (decide_ff_a.py verify_witness, decide_ff_b.py verify) take a
+    single f and check the filed clauses with no reference to
+    DEG_BOUND (A's verifier rebuilds its trial-divisor list from
+    deg(f) itself; B's verifier uses sympy factor_list, a complete
+    factorisation). Had the enumeration found nothing at degree
+    <= 8, both scripts print UNDECIDED, not false (A line 246,
+    B after its loop). So no silent truncation touches the verdict:
+    the finite space actually DECIDED is the single witness,
+    verified clause by clause; the enumeration space (degrees
+    1..8 in A; the CRT class degrees 7..8 in B) is only how the
+    witness was found, and A's enumeration doubles as the control
+    reproducing LINE_B.md S3.2 (degrees <= 7: 3 admissible, all
+    m = 1 — matched exactly).
+
+(3) B's degree loop starts at 7: a constraint of its SEARCH
+    DEVICE only — its CRT modulus L = M24 * P2 has degree 7, so
+    Q = B + L*s monic forces deg Q >= 7. B's verification of the
+    found f uses no part of the CRT construction. A's search has
+    no such constraint (degrees 1..8, all monic f).
+
+(4) Remaining named hits:
+    - A line 227 `mdist.get(m, 0)`: counter default; a count
+      starts at 0. Bookkeeping only.
+    - `max(...)` in A add/sub/divmodp: coefficient-list padding /
+      quotient buffer sizing. No value is capped.
+    - `range(N)` log-table loops (N = 26 = 3^3 - 1, the filed
+      group order): the table is asserted complete (len == 26).
+    - A factorize `break` when 2*deg(r) > deg(rem): standard
+      trial-division completeness — for deg(K) <= 8 any composite
+      K has a prime factor of degree <= deg(K)/2 <= 4, all such
+      factors are in the trial list, and the post-loop remainder
+      (1 or prime) is appended explicitly. Exact in the used range.
+    - B `break`s: first CRT base satisfying BOTH filed congruences
+      (any such base defines the same class mod L; the congruences
+      are checked at selection), and first witness (an existence
+      statement needs one).
+    - All `assert`s are exactness guards that crash the run rather
+      than pass silently (log-table size; Legendre value in
+      {+1, -1}; factorisation unit == 1; primitivity of 2t^2 in B
+      via g^2 != 1 and g^13 != 1 with |group| = 26 = 2 * 13).
+    - sympy GF(3) prints the coefficient class 2 as -1: a display
+      representation only; B's witness tuple (-1 entries) is the
+      same polynomial as A's (2 entries), coefficient-wise mod 3.
+
+(5) Every quantity in the computation traces to the filed
+    definition: q = 3, P2, M24 = t^3(t+1), N = 26, g = 2t^2
+    (LINE_B.md S3.2's filed primitive root at P2; A re-derives it
+    as the first primitive root in its enumeration order and gets
+    the same element; B asserts its primitivity), d = 13,
+    K_P = (f+P)/4 = f+P in char 3 (4 = 1, LINE_B.md S1.4).
+    No other parameter appears anywhere in either script.

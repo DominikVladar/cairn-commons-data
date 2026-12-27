@@ -1,0 +1,233 @@
+# Wave 41 — wild construction batch (2026-11-23)
+
+Three grounded items + one labelled speculative bet. Groundings and
+pre-registered kills were written in `OUTCOMES.md` before anything
+ran. **No rank-22 candidate was found by any item; no SAT artefact
+exists.** The transplant line is now closed bank-wide; two new
+lines (wrong=2 repair, support grammar) are staged with validated
+machinery.
+
+---
+
+## W1 — Unequal-cardinality transplant census: CLOSED, no genuine swap
+
+**Pool (exact):** 62 files (53 Wave-33 bank records + 9 Wave-38
+banked) → **60 distinct schemes** after canonical term-multiset
+dedupe (the bank's three rank-26 records are one scheme:
+`wave2_control_r26.json` and `wave3/exact/control_r26.json` are
+content-identical to `lensC_333_r26_Q.json`). Every scheme was
+re-judged in this wave by own exact reconstruction (full tensor
+== T over Q) before entering. Ranks: 46 distinct rank-23 schemes
+plus ranks 24 (×2), 25, 26, 27.
+
+**Method:** all subset sums of sizes 1–4 per scheme, exact
+(679,539 sums: 1,391 / 15,443 / 109,278 / 553,427), compared across
+adjacent cardinalities (2,1), (3,2), (4,3) — cross-scheme and
+same-scheme — via a 3-prime modular digest index (equal rational
+vectors always share a digest, so there are no false negatives;
+all 277 digest candidate pairs were then verified by exact
+Fraction recomputation of both subset sums — **277/277 were real
+equalities**, zero digest false positives).
+
+**Verdict: every verified hit is the constructed split's own
+undoing.** All 277 hits sit in one (base, source) group:
+base = the rank-25 split-of-metaflip scheme, source = metaflip-24.
+The split scheme's terms {0,1} are the two halves of metaflip-24's
+term {0} (both appear in all 277 big subsets; metaflip term {0} in
+all 277 small ones), and the hit counts by cardinality —
+(2,1): 1, (3,2): 23, (4,3): 253 — are exactly C(23, k−2): the
+remaining terms are the 23 terms the two schemes share. The
+representative assembled candidate (rank 24) reconstructs T
+exactly — it is metaflip-24 itself, already known. No hit touches
+any rank-23 base, so **no rank-22 candidate arises and the find
+protocol was never triggered**; no trivial (zero-term) hits
+occurred.
+
+**Closure statement (pre-registered form):** across the 60
+distinct verified schemes of the enlarged bank, there is no
+rank-reducing subset-sum swap at any cardinality ≤ 4, equal
+(Waves 26/34/35, 8 schemes) or unequal (this wave, bank-wide),
+other than undoing the one artificial term-split the campaign
+itself constructed in Wave 22. **The transplant line is closed
+at cardinalities ≤ 4.** (Depth-5 unequal tests remain logically
+possible; nothing in this data motivates them.)
+
+Artefacts: `w1_census.py`, `w1_results.json` (pool, counts, all
+277 hits, judged group), `w1_log.txt`.
+
+---
+
+## W2 — Wrong=2 repair instances: 6 derived + staged, none run
+
+**Candidate pool:** 24 single-term drops with exactly 2 wrong
+entries across the Wave 39 batteries (17, from the nine rank-23
+parents) and Wave 40 batteries (7: cn122 ×4, metaflip-24 ×1,
+proj-24 ×1, split-25 ×1; laderman and lensC-26 have none).
+split-25's drop was excluded by parent rank (repair would yield
+rank 24); metaflip-24/proj-24 drops (repair yields rank 23) were
+ranked after all rank-23 parents and did not make the cut.
+
+**The brief's first preference found no instances — reported
+plainly:** for **all 24 candidates, the two wrong entries share
+no covering term at all** (shared covering = 0), and the joint
+covering set is tiny (size 1 for 17 candidates, 3 for the rest).
+In every selected instance exactly one wrong entry has a single
+covering term in the state and the other has none. Selection
+therefore fell back to joint-covering size, then residual nnz.
+
+**Structural uniformity (explains the case counts):** a term
+whose tensor has exactly 2 nonzero entries has support sizes
+(2,1,1) up to slot order, so the two wrong entries differ in
+exactly one coordinate. Each freed term's achievable
+covering-product PAIR is then the full 9 pairs {−1,0,1}²
+(the products are coupled through the two shared coordinates but
+the pair set is still everything), and in all six selected
+instances the residual target pair is of type (±1, 0) or (0, ±1).
+Case count = 19·16 = **304 per instance**, confirmed by an
+independent brute-force enumeration (6/6 MATCH). This is the
+generalised covering-parity enumeration (vector targets); the
+case lists are saved in `wrong2_derivations.json` in
+most-pinned-first order as the enumeration reference.
+
+**The 6 staged instances** (all rank-23 parents → 22-term states,
+each judged fresh by `verify.py mismatch`: exactly 2 wrong
+entries, abs_error 2.0; a repair SAT would be a rank-22
+candidate). Free-4 by the composite rule generalised to a
+2-entry residual (covering first, then per-entry smallest-support
+touchers, then corner-overlap fill; for 1 entry it reduces to the
+standing rule):
+
+| parent − term | wrong entries (deltas) | covering e1 / e2 | free-4 (seed coords) | residual nnz | cases |
+|---|---|---|---|---|---|
+| perminov_c88 − 15 | (1,3,0) +1, (3,3,0) +1 | ∅ / {13} | {0, 13, 18, 21} | 14 | 304 |
+| kauers_2026 − 19 | (5,6,5) +1, (5,8,5) +1 | {2} / ∅ | {2, 16, 19, 20} | 15 | 304 |
+| kauers_2026 − 22 | (3,1,4) +1, (3,4,4) +1 | ∅ / {9} | {1, 5, 9, 20} | 20 | 304 |
+| cn119 − 6 | (5,8,3) −1, (5,8,5) +1 | {9} / ∅ | {2, 5, 8, 9} | 25 | 304 |
+| cn97 − 20 | (1,3,3) −1, (4,3,3) +1 | {19} / ∅ | {0, 8, 14, 19} | 25 | 304 |
+| perminov_c88 − 20 | (8,7,7) +1, (8,7,8) −1 | ∅ / {6} | {2, 6, 11, 16} | 25 | 304 |
+
+**Staged:** `wrong2_manifest.json` — 1,824 cases (6 × 304),
+compute-repo batch format, coeff "1", 900 s caps; seeds in
+`wave41/seeds/` (+ `.SOURCE.txt`) and `compute-repo/seeds/`.
+**Precondition (blocking, recorded):** stock `paritysplit.py`
+asserts exactly 1 wrong entry — the same wall Wave 40 hit for
+sign. Running these instances needs the 2-entry driver
+generalisation; no case was run in this wave. An instance is
+decided only at 304/304 UNSAT, scoped to its free-set + {0,±1}
+as always.
+
+Artefacts: `w2_derive.py`, `wrong2_derivations.json` (all 24
+candidates ranked, with metrics), `wrong2_manifest.json`,
+`seeds/`.
+
+---
+
+## W3 — Support-grammar rank-22 over F3: designed, control PASSED, kernel staged
+
+**Menu:** distinct exact support triples (suppU, suppV, suppW) of
+individual terms across the W1 pool: **1,081 triples** from 1,391
+terms (60 schemes). Per-slot distinct supports: U 187, V 184,
+W 172; every slot's union is all 9 coordinates. Total support
+sizes of menu triples range 3–27 (mode 9).
+
+**Instance (rank 22 over F3):** per term a one-hot choice of menu
+triple (23,782 Bools); coefficient Ints in {−1,0,1} on the full
+union (594); zero-forcing through per-slot pattern auxiliaries
+(11,946 Bools; link 71,346 + zero-forcing 55,814 = 127,160
+implications — logically equivalent to the naive 356,510, since
+link + exactly-one force each pattern variable to equal the
+chosen triple's slot support); 729 Brent equations in modfree
+form (Σ products = T + 3k, k ∈ [−8,8]); 16,038 triple products.
+
+**Control — PASSED in full** (all legs run locally, fresh):
+- C1: menu contains all 23 Laderman term supports (23/23).
+- C2: `checkp` p=3 on Laderman → **CHECKP PASS wrong=0/729**.
+- C3: coefficient solve with choices + U,V pinned to Laderman:
+  the GF(3) linear system for W (51 on-support unknowns) is
+  **full rank 51/51**, so the solution is forced, not fitted —
+  and it *is* Laderman's W mod 3. The assembled scheme
+  (`w3_control_solved_r23_F3.json`, produced by the solve) was
+  judged fresh: **CHECKP PASS wrong=0/729**.
+- C4: pinned-assignment zero-forcing violations: 0 (exhaustive).
+- C5 (builder check): the exact kernel builder code constructed
+  the rank-23 instance on the **full menu** (161,324 assertions)
+  in 11.5–16.6 s on the throttled home VM, and the pinned check
+  returned **SAT in <1 s** (run twice, including on the exact
+  bytes embedded in the kernel).
+
+**Kernel:** `kaggle/grammar_kernel.py` (22,824 B, sha256
+c72cd01a…), fleet-validated (py_compile, AST plain-string
+payloads, extract() executed fresh-dir with sha256 asserts,
+path-leak grep zero hits, full `KERNEL_CONTROL_ONLY=1` run →
+CONTROL OK in ~11 s). **NOT launched — queue position 6:**
+wave37 → walk v3 → hks census → newbasins → s3free5 → grammar.
+Honest expectation, stated in advance: at 594 coefficient
+variables this instance is at the scale where earlier z3 modfree
+instances (D1) returned UNKNOWN at their caps; the grammar
+restriction bites through the choice layer, not through variable
+count. A SAT would be an F3 result only (LIFT.md Hensel protocol
+back home); an UNSAT would exclude exactly the in-menu-support
+rank-22 shape over F3.
+
+Artefacts: `grammar.py` (builder + GF(3) solver),
+`support_menu.json`, `w3_grammar.py`, `w3_results.json`,
+`w3_builder_check.py` + log, `w3_control_solved_r23_F3.json`,
+`kaggle/grammar_kernel.py`, PORTS.md §16, PORTS-VALIDATION.md.
+
+---
+
+## BET (SPECULATIVE, design note only) — block-overlap: KILLED on its count
+
+**Sketch.** Take two ⟨2,2,3⟩ decompositions (rank 11 each;
+TARGETS.md Phase 0) under aligned embeddings into ⟨3,3,3⟩:
+embedding = a choice of 2 of 3 i-indices and 2 of 3 j-indices
+(k runs full), giving U/V/W factor blocks of shapes 2×2 / 2×3 /
+3×2. Each embedded scheme computes its 12-position subtensor of
+T exactly; its terms also spill onto off-T positions inside the
+4×6×6 block box (144 positions, 12 on-T). For the pair to sum to
+T: T-positions covered by both blocks (overlap
+|I₁∩I₂|·|J₁∩J₂|·3 ∈ {0, 3, 6, 12}) must be split between the
+blocks' partial sums, terms may be *identified* across blocks
+(a term of block 1 equal to a term of block 2 is paid for once —
+this is the "overlap" that could take 11+11 below 22, or free
+budget for garbage-cancelling terms), and all off-T garbage of
+one block inside the other's box must cancel against the other's
+terms (Pan-style aggregation at toy scale). A pattern = (pair of
+embeddings, pair of library schemes, a partial matching between
+their 11+11 terms declaring identifications, coefficient/sign
+choices on the rest).
+
+**Count first (as pre-registered):** partial matchings between
+two 11-term schemes alone:
+Σⱼ C(11,j)²·j! = **3,405,357,682** ≈ 3.4×10⁹. Times the 81
+aligned embedding pairs: ≈ 2.8×10¹¹ — before library choice and
+any coefficient freedom, and before noting that a matching is
+only a *declaration*: each pattern still needs an exact solve to
+test. That is ~34× the 1e8 TC-R kill threshold on the matching
+factor alone.
+
+**Verdict: KILLED on the count, as pre-registered.** No instance
+was built. Revival would need a structural restriction that
+prices the matching away first (e.g., identifications allowed
+only between terms whose supports lie in the two boxes'
+intersection, counted before any enumeration) — recorded here
+as the condition, not pursued.
+
+---
+
+## Wave verdicts in one line each
+
+- W1: transplant line **closed** at all cardinalities ≤ 4
+  bank-wide (60 schemes, 679,539 subset sums, zero genuine
+  rank-reducing swaps; the 277 hits are the Wave-22 split's own
+  undoing).
+- W2: first wrong=2 repair line **staged** — 6 instances × 304
+  cases = 1,824, driver generalisation is the recorded
+  precondition; the shared-covering preference is **refuted as
+  a selection signal** (0/24 candidates have one).
+- W3: support-grammar instance **designed + control-passed +
+  kernel staged** at queue position 6 (menu 1,081; the grammar
+  is a real restriction with a validated encoder, at a scale
+  where a verdict is not promised).
+- BET: block-overlap **killed on its count** (3.4×10⁹ matchings
+  vs the 1e8 threshold).

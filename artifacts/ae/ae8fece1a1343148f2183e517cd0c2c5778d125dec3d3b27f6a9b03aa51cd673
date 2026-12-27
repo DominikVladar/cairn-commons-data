@@ -1,0 +1,499 @@
+status: PROVEN (Theorems 1 and 2, proved in full in §3–§4) / COMPUTED (the §6 sanity gate and tallies, single deterministic computation)
+provenance: cycle 44, gateb line, script cycle44/gateb/second_condition.py (Rule 2 scan cycle44/gateb/second_condition_scan.txt; scanner rule2_scan.py copied unchanged from cycle43/gateb)
+recompute: cd ~/workspace/erdos-straus-pilot && python3 cycle44/gateb/second_condition.py && python3 cycle44/gateb/rule2_scan.py cycle44/gateb/second_condition.py cycle44/gateb/second_condition_scan.txt
+
+# Cycle 44 — Gate B: the second condition for the 13 odd squares
+
+**Route chosen: Route 1** (residue/valuation analysis of the
+remaining denominators at the same moduli), with the scope
+bound: Type I in full, Type II at the level of the new
+modulus conditions (mod u, mod v, mod t). Route 2 (Vieta
+jumping) was not needed: Route 1's anatomy produced a second
+condition that closes Type I outright and closes the clean
+branch of Type II. Why Route 1 first: Cycle 43 §5 showed
+squareness enters the surviving systems only through
+quadratic-residue conditions at particular moduli (Type I:
+−e₀ mod u, d; Type II: −t mod p | e), and the denominators
+the first pass did **not** read — dw·m (Type I) and
+nk(n+e)/(4u), nk(n+e)/(4v), (n+e)/4 (Type II) — point at
+exactly the moduli never used (Type I: f and e₀ themselves;
+Type II: u, v, t). The second condition was there.
+
+**Outcome.**
+- **Type I: the uniform obstruction is PROVED for all 13
+  odd squares** — indeed for every odd square (Theorem 1,
+  §3). With Cycle 43 Lemma A (Type I impossible at every
+  even n), **Type I is now excluded uniformly at all 36
+  square reps**. The proof is a genuine second condition:
+  an explicit-square condition at the dual moduli f, e₀
+  (Step 1) combined, via Jacobi reciprocity, with the
+  direct value of (f | d′) — the two conflict exactly
+  because n is a square, and the escape hatch they leave
+  (f ≡ 3 mod 8, v₂(d) odd) is killed by a 2-adic valuation
+  count. The two population Type I witnesses (801, 9121)
+  escape at exactly the squareness step (script I2).
+- **Type II: the clean branch is PROVED impossible**
+  (Theorem 2, §4): every Type II tuple at an odd square
+  has gcd(s, e) > 1. The surviving configuration is
+  concentrated exactly: a prime q | s with q | e and
+  q | uvt, in two named sub-branches (§4, Corollary).
+  This is a reduction, not a closure; the exact next
+  missing input is named in §4.3.
+- **(T-both-odd): NOT reached** (§5). (T-odd) **is**
+  reached: it is an odd-square Type II tuple, so
+  Theorem 2 applies to it verbatim.
+- The per-rep status of the 38 is DECIDED (Cycle 42) and
+  is not reopened by anything here.
+
+The 13 odd squares (Cycle 43 §4): 9, 25, 49, 81, 225, 441,
+625, 729, 1089, 1225, 1521, 8649, 9025.
+
+## 1. Notation and carried facts
+
+Witness definitions as in Cycle 43 §1 (verbatim from
+`wild5/I5_VARYING_SCOPING.md` §1.2/§3): Type I ⇔ ∃ u, d, f:
+f | 4u²d+1 and 4ud | n+f. Type II ⇔ ∃ u, v, e: e | u+v and
+4uv | n+e. Throughout, n = s² with s odd, so n ≡ 1 (mod 8).
+
+Type I notation (Cycle 43 §5.1): w = (n+f)/(4ud) ∈ ℕ,
+e₀ = (4u²d+1)/f ∈ ℕ, m = (ne₀+1)/(4ud) ∈ ℕ. Carried facts
+from §5.1, used below: f ≡ e₀ ≡ 3 (mod 4); the identities
+ne₀ + 1 = 4udm, e₀w = m + u, fm = w + nu; and
+s²e₀ ≡ −1 (mod u) and (mod d), hence gcd(s, u) =
+gcd(s, d) = 1 and gcd(n, d) = 1.
+
+Type II notation (Cycle 43 §5.2): t = (n+e)/(4uv) ∈ ℕ,
+k = (u+v)/e; ET denominators (uvt, nukt, nvkt). Carried
+fact: e ≡ 3 (mod 4).
+
+**Jacobi-symbol facts used** (standard; stated here so the
+proofs are checkable line by line). For odd positive m,
+(a | m) is the product of Legendre symbols (a | ℓ) over
+the prime factorisation of m, with multiplicity. Laws:
+(ab | m) = (a | m)(b | m); (a | m₁m₂) = (a | m₁)(a | m₂);
+(−1 | m) = (−1)^((m−1)/2); (2 | m) = +1 if m ≡ ±1 (mod 8),
+−1 if m ≡ ±3 (mod 8); quadratic reciprocity for coprime
+odd positive a, m: (a | m)(m | a) =
+(−1)^(((a−1)/2)·((m−1)/2)). **Parity identity:** for odd
+m, Σ_{ℓ ≡ 3 (mod 4)} v_ℓ(m) ≡ (m−1)/2 (mod 2). Proof:
+mod 4, each prime ℓ | m contributes ℓ^{v_ℓ}; primes
+≡ 1 (mod 4) contribute 1, primes ≡ 3 (mod 4) contribute
+(−1)^{v_ℓ}, and 2 does not divide m; hence
+m ≡ (−1)^Σ (mod 4), so Σ is odd iff m ≡ 3 (mod 4) iff
+(m−1)/2 is odd. ∎ (Machine-checked for all odd m < 4000,
+script J2.)
+
+## 2. Where the second conditions come from
+
+Cycle 43 §5.3 named the targets: the residue behaviour of
+the remaining denominators at the same moduli. Reading
+them gives:
+
+- **Type I.** The Ia denominators are (udn·m, udw, dw·m);
+  the system of §5.1 constrains dw·m only through
+  positivity. The unused relation is fe₀ = 4u²d+1 read
+  **after multiplication by d** — i.e. at the moduli f
+  and e₀ themselves, where §5.1's condition (6) (moduli
+  u, d) says nothing. This yields Step 1 of §3: −d is not
+  merely a residue mod f and mod e₀, it is an **explicit
+  square** there: −d ≡ (2ud)².
+- **Type II.** The ET denominators are (uvt, nukt, nvkt).
+  The equation n + e = 4uvt read modulo the factors of
+  the first denominator gives, since u | n+e, v | n+e and
+  t | n+e:
+  **(M)  −e ≡ s² (mod u),  −e ≡ s² (mod v),  −e ≡ s² (mod t)**
+  — −e is an explicit square at three moduli §5.2 never
+  used (§5.2 used only primes dividing e). Condition (M)
+  at modulus t is the second condition: combined with
+  §5.2's non-residuosity of t mod p | e via reciprocity,
+  it contradicts it whenever gcd(s, e) = 1 (§4).
+
+## 3. Theorem 1 (PROVED): no Type I tuple at any odd square
+
+**Claim.** Let n = s², s odd, and let (u, d, f) satisfy
+the Type I closed-form conditions f | 4u²d+1 and
+4ud | n+f (with w, e₀, m as in §1). Then a contradiction
+follows. Hence no Type I witness — verified or not —
+exists at any odd square, in particular at the 13.
+
+**Proof.** Steps 1–7.
+
+**Step 1 (second condition: −d is an explicit square mod
+f and mod e₀).** d·(4u²d+1) = dfe₀, and
+d(4u²d+1) = 4u²d² + d = (2ud)² + d. Hence
+f | (2ud)² + d and e₀ | (2ud)² + d, i.e.
+  −d ≡ (2ud)² (mod f)   and   −d ≡ (2ud)² (mod e₀).
+
+**Step 2 (coprimality).** gcd(u, f) = gcd(u, e₀) =
+gcd(d, f) = gcd(d, e₀) = 1, and gcd(2ud, f) =
+gcd(2ud, e₀) = 1. Proof: a prime ℓ dividing one of u, d
+and one of f, e₀ divides fe₀ = 4u²d+1 and also 4u²d
+(ℓ | u or ℓ | d), hence divides 1. And f, e₀ are odd,
+being divisors of the odd number 4u²d+1. ∎
+
+**Step 3 (Jacobi consequence at f).** For every prime
+ℓ | f: by Steps 1–2, −d ≡ (2ud)² (mod ℓ) with ℓ ∤ 2ud
+and ℓ ∤ d, so the Legendre symbol (−d | ℓ) = 1. Hence
+the Jacobi symbol (−d | f) = 1. Since f ≡ 3 (mod 4),
+(−1 | f) = −1, and multiplicativity gives
+  (d | f) = (−d | f) / (−1 | f) = **−1**.
+(gcd(d, f) = 1 by Step 2, so (d | f) ≠ 0 and the
+division is legitimate.)
+
+**Step 4 (split off the 2-part of d).** Write
+d = 2^c·d′ with d′ odd, c = v₂(d) ≥ 0. By
+multiplicativity in the numerator,
+(d | f) = (2 | f)^c · (d′ | f), so Step 3 gives
+  (d′ | f) = −(2 | f)^c.
+If d′ = 1, this already says (2 | f)^c = (d | f) = −1;
+proceed directly to Step 6.
+
+**Step 5 (reciprocity vs. direct evaluation of
+(f | d′)).** Assume d′ > 1; gcd(f, d′) = 1 by Step 2.
+(a) *Reciprocity:* (f | d′)(d′ | f) =
+(−1)^(((f−1)/2)·((d′−1)/2)) = (−1)^((d′−1)/2), since
+(f−1)/2 is odd (f ≡ 3 mod 4). By the parity identity,
+(d′−1)/2 ≡ Σ′ (mod 2) where
+Σ′ = Σ_{ℓ ≡ 3 (mod 4)} v_ℓ(d′). With Step 4:
+  (f | d′) = −(2 | f)^c · (−1)^Σ′.
+(b) *Direct:* for every prime ℓ | d′ (hence ℓ | d),
+n + f = 4udw ≡ 0 (mod ℓ), so f ≡ −n (mod ℓ). By Step 2
+ℓ ∤ f, and ℓ ∤ n since gcd(n, d) = 1 (§1). Hence
+  (f | ℓ) = (−n | ℓ) = (−1 | ℓ)·(n | ℓ) = (−1 | ℓ),
+because (n | ℓ) = (s² | ℓ) = 1, as ℓ ∤ s
+(gcd(s, d) = 1, §1). **This is the only step that uses
+squareness of n** (beyond n ≡ 1 mod 8 in Step 7).
+Taking the product over ℓ | d′ with multiplicity:
+  (f | d′) = (−1)^Σ′.
+Equating (a) and (b) and cancelling (−1)^Σ′:
+  **(2 | f)^c = −1.**
+
+**Step 6 (what Step 5 forces).** (2 | f)^c = −1 requires
+c ≥ 1, (2 | f) = −1, and c odd. Since f ≡ 3 (mod 4),
+f ≡ 3 or 7 (mod 8), and (2 | f) = −1 iff f ≡ 3 (mod 8).
+So: **f ≡ 3 (mod 8) and v₂(d) = c is odd, in
+particular c ≥ 1.**
+
+**Step 7 (2-adic contradiction).** n ≡ 1 (mod 8) and
+f ≡ 3 (mod 8) give n + f ≡ 4 (mod 8), so v₂(n+f) = 2.
+But n + f = 4udw has
+v₂ = 2 + v₂(u) + v₂(d) + v₂(w) ≥ 2 + c ≥ 3.
+Contradiction. ∎
+
+**Corollaries and remarks.**
+- With Cycle 43 Lemma A (Type I impossible at every even
+  n), **Type I is excluded uniformly at all 36 square
+  reps**: the Type I half of the uniform square theorem
+  is decided.
+- The proof uses only the closed-form conditions and
+  their §5.1 consequences, so it excludes unverified
+  tuples too. Precisely, the properties of n used are:
+  n ≡ 1 (mod 8); gcd(n, d) = 1 (automatic, §1); and
+  (n | ℓ) = 1 for every prime ℓ | d′. For n = s² the
+  last is automatic. The population's two Type I
+  witnesses escape **exactly** at Step 5(b): at
+  n = 9121, (u, d, f) = (6, 78, 239), d′ = 39 and
+  (9121 | 13) = −1 (13 | d′); at n = 801,
+  (u, d, f) = (2, 101, 7), d′ = 101 and (801 | 101) = −1.
+  Both satisfy every other identity of Steps 1–5,
+  including the master identity (n | d′) = −(2 | f)^c
+  that Steps 1–5(a) prove for **every** Type I tuple at
+  odd n ≡ 1 (mod 4) (script I2: all checks true,
+  escape primes [13] resp. [101]).
+- *Parallel chain (in-file second path).* Steps 3–5 with
+  e₀ in place of f: Step 1 gives (−d | e₀) = 1, hence
+  (d | e₀) = −1 (e₀ ≡ 3 mod 4); the direct evaluation
+  uses e₀ ≡ −n⁻¹ (mod ℓ) for ℓ | d′ (from ne₀ ≡ −1
+  (mod d), §1), so (e₀ | ℓ) = (−1 | ℓ)(n | ℓ) = (−1 | ℓ)
+  for square n. This forces (2 | e₀)^c = −1
+  independently — the same forcing (c odd, and
+  e₀ ≡ 3 mod 8). The f-chain already closes the proof;
+  the e₀-chain is a redundant derivation of the forcing,
+  and its master identity (n | d′) = −(2 | e₀)^c is
+  machine-checked on both population witnesses and on
+  all 18,013 tuples of script I1.
+
+## 4. Type II: the clean branch closed; the q | s branch named
+
+### 4.1 Theorem 2 (PROVED): Type II at an odd square ⇒ gcd(s, e) > 1
+
+**Claim.** Let (u, v, e) be a Type II tuple at n = s²,
+s odd, t = (n+e)/(4uv). Then gcd(s, e) > 1.
+
+**Proof.** Suppose gcd(s, e) = 1.
+
+**(1) The four gcds.** gcd(e, u) = gcd(e, v) =
+gcd(e, t) = gcd(s, t) = 1. Proofs: a prime q | e with
+q | u gives q | v (since q | e | u+v) and
+q | n = 4uvt − e (q | 4uvt and q | e), so q | s,
+contradicting gcd(s, e) = 1 with q | e. The case q | v
+is symmetric (q | u+v−v = u). A prime q | e with q | t
+gives q | n = 4uvt − e, so q | s, same contradiction.
+A prime r | s with r | t gives r | n and r | 4uvt, so
+r | e = 4uvt − n, contradicting gcd(s, e) = 1. ∎
+
+**(2) The §5.2 side, upgraded to all of e.** For every
+prime q | e: q ∤ u and q ∤ s by (1) and the assumption.
+Mod q, n + e = 4uvt and v ≡ −u (q | e | u+v) give
+s² ≡ −4u²t (mod q). Legendre symbols (q odd as e is
+odd; q ∤ t by (1), so (t | q) ≠ 0; q ∤ u, so
+(4u² | q) = 1; q ∤ s, so (s² | q) = 1):
+1 = (−4u²t | q) = (−1 | q)(t | q), hence
+(t | q) = (−1 | q) **for every prime q | e** (Cycle 43
+§5.2 had this only for one chosen p ≡ 3 (mod 4) with
+v_p(e) odd). Jacobi product over e:
+  (t | e) = (−1)^{Σ_{q ≡ 3 (mod 4)} v_q(e)} = **−1**,
+the exponent being odd because e ≡ 3 (mod 4) (parity
+identity).
+
+**(3) The mod-t side (the second condition (M)).** Let
+t′ be the odd part of t. For every odd prime r | t′:
+r | t, so n + e ≡ 0 (mod r), i.e. e ≡ −s² (mod r);
+r ∤ s and r ∤ e by (1). Legendre:
+(−e | r) = (s² | r) = 1, so (e | r) = (−1 | r).
+Jacobi: (e | t′) = (−1)^{Σ_{r ≡ 3 (mod 4)} v_r(t′)}.
+Reciprocity (gcd(e, t′) = 1 by (1), both odd positive;
+the case t′ = 1 is included: both symbols equal 1 and
+the sign exponent below is 0):
+  (t′ | e) = (−1)^{((e−1)/2)·((t′−1)/2)} · (e | t′)
+          = (−1)^{(t′−1)/2} · (−1)^{Σ_{r ≡ 3 (mod 4)} v_r(t′)}
+          = **+1**,
+since (e−1)/2 is odd (e ≡ 3 mod 4) and
+(t′−1)/2 ≡ Σ_{r ≡ 3 (mod 4)} v_r(t′) (mod 2) by the
+parity identity, making the total exponent even.
+
+**(4) Reconciliation mod 8.** (t | e) =
+(2 | e)^{v₂(t)} · (t′ | e) = (2 | e)^{v₂(t)} by (3).
+- If e ≡ 7 (mod 8): (2 | e) = +1, so (t | e) = +1,
+  contradicting (2).
+- If e ≡ 3 (mod 8): n + e ≡ 1 + 3 ≡ 4 (mod 8), so
+  v₂(n+e) = 2; from 4uvt = n+e,
+  v₂(t) = v₂(n+e) − 2 − v₂(u) − v₂(v) ≤ 0, hence
+  v₂(t) = 0, t = t′, and (t | e) = +1 by (3),
+  contradicting (2).
+Both cases contradict (2), so gcd(s, e) = 1 is
+impossible. ∎
+
+### 4.2 Corollary: the surviving branch, exactly
+
+Any Type II tuple at an odd square has a prime q | s
+with q | e. For such a q (odd, since s is odd):
+q | u+v (as q | e), and q | n+e = 4uvt (as q | n and
+q | e), so q | uvt. Exactly two sub-branches:
+- **(α) q | uv.** Then q | u ⟺ q | v (since q | u+v):
+  both or neither. This is Cycle 43 §5.2's "p | u"
+  valuation branch, now with the prime dividing s.
+- **(β) q ∤ uv, q | t.** Cycle 43 §5.2's "p | t" branch,
+  now with q | s: writing α = v_q(s) ≥ 1 (so v_q(n) =
+  2α), β = v_q(e) ≥ 1, the valuation identity
+  v_q(n+e) = v_q(t) ≥ 1 is consistent whenever
+  β ≠ 2α gives min(β, 2α) = v_q(t) — no contradiction,
+  as Cycle 43 noted; the congruence level is exhausted
+  here in a stronger sense than §5.2 recorded: by
+  Theorem 2, branches (α)/(β) at primes dividing s are
+  the **only** branches.
+
+### 4.3 Failure anatomy and the exact next missing input (Type II)
+
+Theorem 2 is a second-condition result of the same kind
+as Theorem 1 — two residue computations of one Jacobi
+symbol, forced apart by squareness — but for Type II
+the two computations only meet after reciprocity when
+the moduli e and t are coprime to s and to each other,
+and §4.1(1) shows all those coprimalities follow from
+the single assumption gcd(s, e) = 1. Where a prime
+divides both s and e, every Legendre symbol in (2)–(3)
+at that prime degenerates (the residues are 0), and the
+reciprocity ping-pong has no grip. **Next missing
+input, named exactly:** an argument at primes q | s —
+either (i) a valuation **descent** in branch (α):
+with u = qu₁, v = qv₁, e = q^β e₁, the condition
+e | u+v becomes q^{β−1}e₁ | u₁+v₁, a *relaxed*
+divisibility of (T-both-odd) shape rather than a Type II
+tuple, so a descent proof must control that relaxation
+(the Lemma B halving has no analogue: it divided e by
+4 against u, v by 2 using 4 | e, which came from 4 | n;
+here q is odd); or (ii) a **prime-power lift**: the
+conditions (M) and §5.2 used here are modulo primes
+only, while the equations read mod q^{2α} (α = v_q(s))
+couple e mod q^{2α} to n + e in a way no filed argument
+has used. Neither was completed in this line; this is
+one bounded attempt, and it stops here by design.
+
+## 5. Disposition of (T-odd) and (T-both-odd)
+
+- **(T-odd) is reached.** The terminal tuple of Cycle 43
+  Lemma B is a Type II tuple at an odd square N = r².
+  Theorem 2 applies verbatim: its parameters satisfy
+  gcd(r, E) > 1. So (T-odd), like the 13 odd squares
+  themselves, is reduced to branches (α)/(β) at primes
+  dividing the (odd) root.
+- **(T-both-odd) is NOT reached.** Its equation
+  UVT = N/4 + E/4 with E/4 | (U+V)/4 is a *relaxation*
+  of the Type II divisibilities, not a Type II tuple:
+  Theorem 2 uses t = (n+e)/(4uv) ∈ ℕ and e | u+v
+  essentially (steps (1)–(3)), and Theorem 1 is Type I.
+  The relaxed case stands exactly as Cycle 43 left it,
+  and §4.3(i) notes the two problems now share a shape:
+  branch (α)'s descended condition is the same kind of
+  relaxed divisibility. A future argument that controls
+  the relaxation would address both.
+
+## 6. Sanity gate (script second_condition.py; COMPUTED)
+
+File: `second_condition.json` — verdict "ALL CHECKS PASS".
+
+- **J (Jacobi machinery, second paths).** Two independent
+  Jacobi implementations — prime factorisation with
+  Legendre-by-square-enumeration, vs. the reciprocity
+  algorithm — agree on 44,529 coprime pairs (a ∈
+  [−60, 160], odd m < 500); Legendre-by-enumeration
+  agrees with Euler's criterion for all a at all primes
+  ≤ 200 (0 mismatches); the parity identity of §1 holds
+  for all odd m < 4000 (0 mismatches).
+- **I2 (population witnesses).** Both Type I witnesses of
+  the Cycle 37 return — 801: (2, 101, 7), e₀ = 231;
+  9121: (6, 78, 239), e₀ = 47 — satisfy the Cycle 43
+  §5.1 identities (e₀w = m+u, fm = w+nu), the new
+  Step 1 identities (−d ≡ (2ud)² mod f and mod e₀), the
+  gcd claims of Step 2, and **both** master identities
+  (n | d′) = −(2 | f)^c = −(2 | e₀)^c; each has an
+  escape prime in d′ with (n | ℓ) = −1 (801: ℓ = 101;
+  9121: ℓ = 13), i.e. each escapes Theorem 1 at exactly
+  Step 5(b), the squareness step. Theorem 1 therefore
+  does not "prove" non-existence at any witnessed rep.
+- **I1 (Type I bounded box; COMPUTED, not a completeness
+  claim).** Box u ≤ 60, d ≤ 400 over all odd squares
+  ≤ 51² and all odd non-squares ≡ 1 (mod 4) ≤ 2601, plus
+  n = 9121: **zero** tuples at odd squares (consistent
+  with Theorem 1, which is what carries the claim);
+  18,013 tuples at 625 control (non-square) n, including
+  both population witnesses inside the box; the §5.1
+  identities, Step 1–2 identities and both master
+  identities hold on **all 18,013** tuples.
+- **T1 (Type II, COMPLETE enumeration).** The forcing
+  4uv ≤ n+u+v (e ≤ u+v from e | u+v; t ≥ 1) makes the
+  enumeration of Type II tuples at each n finite and
+  complete — the Cycle 42 B-independent set. At each of
+  the **13 odd squares: zero witnesses** (an independent
+  second path to Cycle 42's Type II decision there).
+  At every other odd square s², s odd ≤ 31 (121, 169,
+  289, 361, 529, 841, 961): also zero witnesses — so the
+  branch-split tally for Theorem 2's corollary is
+  vacuous in this range, and we record the stronger
+  computed datum plainly: **no odd square ≤ 961 has any
+  Type II witness at all**. Theorem 2's support is its
+  proof plus this completeness, not a tally of
+  surviving-branch examples.
+- **T2 (controls).** The enumerator finds the known
+  witnesses at n = 845 ((1, 2, 3) among 20) and n = 20
+  ((1, 3, 4) among 4), all Fraction-verified through the
+  ET form — the enumerator is not vacuously negative.
+
+## 7. Rule 2 scan, provenance, hashes
+
+- `second_condition.py` — scan `second_condition_scan.txt`
+  (scanner `rule2_scan.py`, copied unchanged from
+  cycle43/gateb): AST float literals **none**; AST Div
+  nodes **none** (the only divisions are `//` integer
+  divisions and `Fraction(1, x)` constructions — exact).
+  Grep float hits (3) are the shebang and docstring text.
+  Bounds hits (20): the prime sieve limit, the J-check
+  grids, the parity-identity range, and the **stated**
+  I1 box bounds (u ≤ 60, d ≤ 400; n ranges as in §6) —
+  the I1 box is labelled a bounded COMPUTED check
+  everywhere it is quoted, and no scored claim rests on
+  it (Theorem 1 is proved in §3). The Type II
+  enumeration bounds are the proved forcing
+  4uv ≤ n+u+v, i.e. completeness bounds, not caps.
+  Truncation hits (27): ordinary returns, the
+  factoriser's `p*p > m` exit (exact trial division),
+  the e-loop exit at e > u+v (the forcing bound itself),
+  and `continue`s skipping pairs that fail the forcing
+  inequality (the stated T1 scope). Defaults hits (5):
+  `dict.get`/`setdefault` bookkeeping in the factoriser
+  and the box tally — no data loads, no fallbacks, no
+  exception handlers, no randomness, no environment
+  reads. The script was not modified between its scored
+  run and the scan; hashes below are of the scored bytes.
+- Files (SHA-256): second_condition.py
+  380c253c71db18ae4945006c69c67559cd98b5435540396a642bd3d7be8428d5
+  (11,687 B); second_condition.json
+  421010dd7c8b137141ba91583d1844314ea49796557bfc538fd29fa567c60618
+  (9,063 B); second_condition_scan.txt
+  80163df3aaac15090414ada7251d53b2c60f9457ae2dc9b20a6d73ffeb6211eb
+  (2,226 B); rule2_scan.py
+  c8876efc843637c75aa3b5c96554eae645addaac05f0fa3b0b11962bd39c2210
+  (copied from cycle42/gateb via cycle43/gateb).
+- Fidelity (Mechanism Rule 1): status per component as
+  in the header — Theorems 1 and 2 and their corollaries
+  are PROVEN (complete proofs in §3–§4, checkable
+  without the code); the §6 tallies are COMPUTED (single
+  deterministic computation; the Jacobi machinery inside
+  it is double-pathed, J). No coordinator sign-off has
+  been sought. UNSIGNED.
+- Novelty record: no novelty claim is made. Definitions
+  and carried facts: wild5/I5_VARYING_SCOPING.md §1.2/§3;
+  cycle42/gateb/FINDINGS.md (per-rep decision, not
+  reopened); cycle43/gateb/FINDINGS.md §§2–5 (Lemma A,
+  Lemma B, the §5 systems this line builds on).
+- Nothing public was made of any part of this work. No
+  file outside cycle44/gateb/ was created or edited, and
+  nothing was staged to the laptop.
+
+## Proposed registry integration
+
+For the coordinator to integrate into CHECKPOINT.md (this
+line does not edit it):
+
+- **Uniform square theorem entry: update.** (a) **Type I
+  is now decided for all 36 square reps**: even squares
+  by Cycle 43 Lemma A, odd squares by Cycle 44 Theorem 1
+  (second condition −d ≡ (2ud)² at the dual moduli f, e₀;
+  Jacobi reciprocity against (f | d′); escape closed by
+  v₂(n+f) = 2). (b) **Type II at odd squares is reduced
+  to the q | s branches**: Cycle 44 Theorem 2 proves
+  gcd(s, e) > 1 for any Type II tuple at an odd square
+  (second condition −e ≡ s² (mod t), reciprocity against
+  §5.2 upgraded to all of e; mod-8 reconciliation), so
+  the surviving configurations are exactly branches
+  (α) q | uv and (β) q | t at a prime q | gcd(s, e).
+  (T-odd) inherits the same reduction. The uniform
+  theorem therefore stands or falls with: Type II
+  branches (α)/(β) at primes dividing s (odd squares and
+  (T-odd)), and (T-both-odd). Next missing input, named:
+  a q-adic descent controlling the relaxed divisibility
+  q^{β−1}e₁ | u₁+v₁ (which would also speak to
+  (T-both-odd)), or a prime-power lift of the residue
+  conditions to moduli q^{2α}, α = v_q(s).
+- **13 odd squares entry:** Type I — excluded uniformly
+  (Cycle 44 Theorem 1). Type II — reduced to branches
+  (α)/(β) at primes q | s (Cycle 44 Theorem 2);
+  complete-enumeration zero at all 13 re-verified by an
+  independent path (Cycle 44 §6 T1), per-rep status
+  unchanged (Cycle 42, DECIDED).
+- The 38 reps' per-rep status is unchanged (Cycle 42,
+  DECIDED); this line adds no witness, removes none, and
+  makes no statement about Erdős–Straus at any n.
+
+---
+
+**Coordinator Rule 1 sign-off (Cycle 44 synthesis).**
+fidelity: signed by coordinator (non-author checker),
+definitions at wild5/I5_VARYING_SCOPING.md §1.2/§3 (Type I /
+Type II witness forms) and cycle43/gateb/FINDINGS.md
+§§5.1–5.2 (the carried systems and facts of §1). The
+coordinator re-verified Theorems 1 and 2 line by line:
+Step 1's identity d·(4u²d+1) = (2ud)² + d; Step 3's
+(d | f) = −1 from f ≡ 3 (mod 4); Step 5(b) as the unique
+squareness step, with both population witnesses escaping
+exactly there; Step 6–7's forcing (f ≡ 3 mod 8, v₂(d)
+odd) against v₂(n+f) = 2; Theorem 2's (2) via
+s² ≡ −4u²t (mod q), (3)'s parity-identity cancellation
+giving (t′ | e) = +1, and (4)'s mod-8 reconciliation
+(v₂(t) = 0 forced when e ≡ 3 mod 8). The 13 odd squares
+match cycle43/gateb §4. §6's tallies stand as COMPUTED,
+as labelled; the T1 enumeration is an independent second
+path to Cycle 42's Type II decision at the 13. Status
+split PROVEN (Theorems 1–2 + corollaries) / COMPUTED (§6)
+confirmed.

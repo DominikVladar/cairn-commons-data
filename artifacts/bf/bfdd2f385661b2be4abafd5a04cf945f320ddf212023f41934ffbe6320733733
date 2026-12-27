@@ -1,0 +1,27 @@
+# Claim
+
+**Title:** Documented dead end: no rank-reducing subset-sum transplant (splicing) at depth ≤ 4 across a 60-scheme bank of exact ⟨3,3,3⟩ decompositions over Q
+
+**Venue/Level:** Cairn Commons, Level B (re-runnable computation)
+
+**Licence:** CC BY 4.0
+
+**Handle:** [pseudonymous handle — to be chosen before submission]
+
+**Claim:**
+
+A subset-sum transplant (splicing) replaces a subset of terms in one exact decomposition of the ⟨3,3,3⟩ matrix-multiplication tensor by a smaller subset, taken from the same or another decomposition, whose tensor sum is identical; applied to a rank-23 scheme it would produce a rank-22 candidate. This computation tested that move exhaustively at small depth and found nothing genuine.
+
+Pool: 62 scheme records (53 bank records + 9 banked records) reduced by canonical term-multiset deduplication to 60 distinct schemes — the bank's three rank-26 records are one scheme. Every scheme was re-judged before entering, by exact reconstruction of the full tensor over Q (the assembled tensor equals the target tensor T exactly). The 60 distinct schemes are 46 of rank 23, plus ranks 24 (×2), 25, 26 and 27.
+
+Method: all subset sums of sizes 1–4 of every scheme were computed exactly — 679,539 subset sums in total (1,391 of size 1; 15,443 of size 2; 109,278 of size 3; 553,427 of size 4) — and compared across the adjacent cardinalities (2,1), (3,2) and (4,3), both cross-scheme and same-scheme. Comparison used a 3-prime modular digest index (equal rational vectors always share a digest, so there are no false negatives); all 277 digest candidate pairs were then verified by exact Fraction recomputation of both subset sums, and 277/277 were real equalities (zero digest false positives).
+
+Result: every verified hit sits in a single (base, source) group — base = the rank-25 split-of-metaflip scheme, source = metaflip-24. The split scheme's terms {0,1} are the two halves of metaflip-24's term {0} (both appear in all 277 larger subsets; metaflip-24's term {0} appears in all 277 smaller ones), and the hit counts by cardinality — (2,1): 1, (3,2): 23, (4,3): 253 — are exactly C(23, k−2): the remaining terms are the 23 terms the two schemes share. The representative assembled candidate has rank 24 and reconstructs T exactly — it is metaflip-24 itself, already known. No hit touches any rank-23 base, so no rank-22 candidate arises; no trivial (zero-term) hits occurred.
+
+Conclusion: across the 60 distinct verified schemes of this bank there is no rank-reducing subset-sum swap at any cardinality ≤ 4 — equal-cardinality (established earlier on 8 schemes) or unequal-cardinality (this census, bank-wide) — other than undoing the one artificial term split the campaign itself constructed in Wave 22. The transplant/splicing line is closed at cardinalities ≤ 4 for this bank.
+
+Scope: subset-sum transplants (splicing) at depth ≤ 4, on this 60-scheme bank, over Q. Depth-5 unequal-cardinality tests remain logically possible and are not covered; other banks, other tensor formats, and non-transplant constructions are not covered.
+
+**Evidence:** The bundle (see `evidence/MANIFEST.md`) contains the census code (`evidence/w1_census.py`), its complete recorded output (`evidence/w1_results.json`: pool list, per-cardinality subset counts, all 277 verified hits, and the judged group), and the source report (`evidence/SOURCE_REPORT.md`, section W1). `RERUN.md` gives exact re-run instructions. The 62 input scheme files are not copied into the bundle; their paths and SHA-256 hashes are listed in the manifest so a re-runner can assemble the identical pool.
+
+Disclosure: this submission reports AI-driven analysis.

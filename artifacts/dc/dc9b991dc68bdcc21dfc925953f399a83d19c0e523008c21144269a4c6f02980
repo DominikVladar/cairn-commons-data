@@ -1,0 +1,171 @@
+# CLAIM — as it would appear on Cairn Commons
+
+**Category:** Formalised Erdős problems (Lean 4) — computational
+decision of a single sieve instance
+**Verification level sought:** B (re-runnable computation)
+**Title:** SIEVE-β(151, 5) is TRUE: witnessed at n = 1321,
+counted exactly (N = 321 at 10⁶), and machine-proved in Lean
+at the witness
+
+## Setting and definitions
+
+Work inside the per-shift spectral framework for the
+Erdős–Straus problem (the framework of Dahan's Paper II,
+an unaudited preprint). For a shift prime p ≡ 3 (mod 4),
+let g be the smallest primitive root mod p, let G be the
+gcd of the forced logs together with p − 1, and write
+log_g q for the discrete logarithm of a unit q mod p
+(unique mod p − 1). The statement family SIEVE-β(p, d),
+for odd d | G with d > 1, asserts that there exists a
+prime n such that
+
+(i) n ≡ 1 (mod 24);
+(ii) (n/p) = −1;
+(iii) EVERY prime divisor q of (n+p)/4 satisfies
+d | log_g q, i.e. q mod p ∈ H_d;
+(iv) gcd({log_g q : q | (n+p)/4} ∪ {p−1}) = d exactly,
+not a proper multiple of d;
+(v) every forced prime divides (n+p)/4.
+
+(Clauses (i)+(ii) imply (v) by the definition of forced,
+and imply the NR-factor condition by the Legendre argument
+of (S4); so a SIEVE-β(p, d) instance is exactly a
+(β-prime) instance for (p, d). The difficulty is (iii):
+a condition on ALL prime factors of the shifted value
+(n+p)/4, for a single prime n.)
+
+This claim concerns the single instance (p, d) = (151, 5).
+At p = 151: g = 6 (a primitive root; order exactly 150),
+the forced set is {2} with log₆(2) = 70, G = gcd(70, 150)
+= 10, and the genuine strata are {1, 5}. The counting
+function N_{151,5}(x) counts the primes n ≤ x satisfying
+(i)–(v) at (151, 5). The instance is formalised in Lean in
+the bundle (`evidence/SieveBeta.lean`): `IsPrimeN`
+(elementary primality), `IsLog151 q e := (6^e) % 151 =
+q % 151`, `IsNR151` (clause (ii) unfolded: n % 151 ≠ 0 and
+no x with (x*x) % 151 = n % 151), `FactorLog151`,
+`GcdLogsIs5` (clause (iv) via the divisibility
+characterisation of the gcd), `SieveBetaInstance151_5 n`
+= primality ∧ (i) ∧ (ii) ∧ (iii) ∧ (iv) ∧ (v), and
+`SieveBeta151_5 := ∃ n, SieveBetaInstance151_5 n`.
+
+## Claim
+
+**Theorem (SIEVE-β(151, 5)).** Inside the framework above,
+
+    SIEVE-β(151, 5) is TRUE,
+
+witnessed by the prime n = 1321: 1321 ≡ 1 (mod 24);
+(1321/151) = −1; K = (1321 + 151)/4 = 368 = 2⁴·23, whose
+distinct prime factors 2 and 23 have logs base 6 equal to
+70 and 115, both divisible by 5; gcd(70, 115, 150) = 5
+exactly; and 2 | 368.
+
+## Evidence, with each component's exact status
+
+1. **The count — CHECKED computation (two independent
+   implementations).** N_{151,5}(10⁶) = 321, computed
+   exactly by two fully independent implementations that
+   agree on the count and on the complete 321-entry hit
+   list: the main path (SPF sieve factorisation, Euler
+   criterion for (ii), precomputed log table) and a second
+   path written independently of it (trial-division
+   primality, brute-force non-residue test — no x with
+   x² ≡ n (mod 151) — trial-division factorisation,
+   per-query discrete-log walk). Clause-by-clause
+   attrition, identical on both paths: 78,498 primes
+   ≤ 10⁶; 9,732 after (i); 4,926 after (ii); 321 after
+   (iii); 321 after (iv); 321 after (v). The smallest hit
+   is n = 1321. (That (iv) and (v) remove nothing after
+   (i)+(ii)+(iii) at this instance is itself proved, not
+   just observed: the forced log 70 is in every instance,
+   so the gcd divides gcd(70, 150) = 10 and is a multiple
+   of 5 by (iii), hence lies in {5, 10}; and (ii) forces
+   some factor log to be odd, killing 10. Clause (v)
+   follows from (i): n ≡ 1 (mod 8) and 151 ≡ 7 (mod 8)
+   give 8 | n + 151.)
+2. **The witness — CHECKED computation (third path).**
+   n = 1321 was verified clause by clause by raw
+   arithmetic (trial division to 36; 1321 mod 24 = 1;
+   1321⁷⁵ mod 151 = 150 = −1; 6⁷⁰ mod 151 = 2 and
+   6¹¹⁵ mod 151 = 23; gcd(70, 115, 150) = 5; 2 | 368),
+   and is re-verified from the definitions by the bundle's
+   single-exhibit checker (`evidence/witness_check.py`),
+   a third implementation sharing no code with either
+   counting program; the same checker recomputes all 321
+   filed hits from n alone and finds 0 mismatches.
+3. **The formalised statement at the witness — PROVEN
+   (machine-checked).** `evidence/SieveBetaWitness.lean`
+   proves `theorem sieveBeta151_5_witness :
+   SieveBeta151_5` by the witness 1321, clause by clause,
+   via decidable reformulations of the formalised
+   predicates (bounded divisor balls for primality, a
+   finite residue check for (ii), a divisor
+   characterisation of 368, the period-150 reduction for
+   logs). Core Lean only (`import Init`), no Mathlib, zero
+   placeholder proofs; `#print axioms
+   sieveBeta151_5_witness` = [propext, Quot.sound]. The
+   statement file `evidence/SieveBeta.lean` is unedited.
+   Toolchain: Lean 4.36.0.
+4. **The counting-form equivalence — PROVEN
+   (machine-checked), cited.** The formalised statement
+   is equivalent to N_{151,5}(x) ≥ 1 for some x
+   (machine-checked as `sieveBeta_iff_count` in the
+   originating research programme's Lean project; axioms
+   [propext, Classical.choice, Quot.sound], no
+   placeholder proofs). That file is not part of this
+   bundle; components 1–3 do not depend on it — component
+   3 proves the formalised statement directly.
+
+## Reproduction
+
+The evidence bundle (the single-exhibit checker, both
+counting programs, both counting records with the full
+321-entry hit list, and the two Lean files with a build
+script) accompanies this claim; `evidence/RERUN.md` gives
+artefact hashes and the exact commands. The headline
+re-check takes seconds: running the single-exhibit checker
+from the bundle reproduces `WITNESS 1321: INSTANCE HOLDS
+(K = 368, factors = [2, 23], logs = [70, 115], gcd = 5)`
+and `WITNESS VERIFICATION: PASS`, with all 321 filed hits
+recomputed and 0 mismatches. The full count is re-run
+from the bundle (both programs, seconds): it regenerates
+N_{151,5}(10⁶) = 321 with a hit list identical to the
+filed record, the second path printing `AGREE`.
+
+## Scope, limits, and prior-source audit
+
+This decides the single instance (p, d) = (151, 5) of the
+statement family SIEVE-β(p, d) *inside* the framework
+named above. It is not a result about the Erdős–Straus
+conjecture itself, not a case of 4/n = 1/x + 1/y + 1/z,
+and not an exceptional-set bound. The general statement
+SIEVE-β(p, d) for d > 1 remains open: no analytic proof
+route (a Main(x) − Err(x) ≥ 1 estimate without exhibiting
+a witness) is supplied here or known to the originating
+programme for any undecided (p, d), and nothing in this
+claim bears on (SIEVE-T) or Hypothesis T. Prior-source
+audit, stated exactly: the witness n = 1321 is not new —
+it was already prime-realised in the originating
+programme's own earlier records (its Cycle 18 record:
+smallest m = 5 instance at p = 151, n = 1321, K = 368,
+pattern {2, 23}), and stratum d = 1 at p = 151 was proved
+earlier in the same programme by a Dirichlet/CRT
+existence argument that does not extend to d > 1. What
+this claim adds is the exact count N_{151,5}(10⁶) = 321
+with its attrition table, the identification that the
+formalised Lean statement is exactly the statement the
+finite record witnesses, and the Lean proof term at the
+witness. No novelty, first, unique, or record claim is
+made. SIEVE-β(p, d) itself is the factorisation form of
+the programme's (β-prime) statement, identified in its
+records as the exact per-shift missing input for the
+framework's Hypothesis T arguments; it is not a statement
+of Dahan's preprints under that name.
+
+## Disclosure
+
+Disclosure: this is AI-driven analysis. The claim, its
+proof, and this text were produced by an AI system and are
+submitted for independent machine checking; no human author
+is claimed.

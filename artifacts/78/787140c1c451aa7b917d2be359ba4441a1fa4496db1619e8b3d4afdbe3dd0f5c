@@ -1,0 +1,206 @@
+
+function replay(){
+  const rank=(p,start,length)=>{
+    let result=0;
+    for(let i=0;i<length;i++){
+      let smaller=0;
+      for(let j=i+1;j<length;j++)smaller+=p[start+j]<p[start+i];
+      result=result*(length-i)+smaller;
+    }
+    return result;
+  };
+  const bitIndex=bit=>31-Math.clz32(bit);
+  function pairs(adjacency,left){
+    if(!left)return true;
+    const first=left&-left;
+    left^=first;
+    for(let options=adjacency[bitIndex(first)]&left;options;options&=options-1){
+      if(pairs(adjacency,left^(options&-options)))return true;
+    }
+    return false;
+  }
+  const graph=Array.from({length:362880},()=>[]);
+  const a=new Int32Array(10),b=new Int32Array(10),p=new Int32Array(10);
+  let edges=0;
+  function addPatterns(filled,unused){
+    if(unused){
+      for(let bits=unused;bits;bits&=bits-1){
+        const next=bits&-bits;
+        p[filled]=bitIndex(next);
+        addPatterns(filled+1,unused^next);
+      }
+      return;
+    }
+    a.fill(0);b.fill(0);
+    for(let i=0;i<10;i++)for(let j=i+1;j<10;j++){
+      const g=p[i]<p[j]?a:b;
+      g[i]|=1<<j;g[j]|=1<<i;
+    }
+    if(pairs(a,1023)||pairs(b,1023))return;
+    const less=new Int32Array(10);
+    for(let i=0;i<10;i++)for(let j=0;j<10;j++)if(p[i]<p[j])less[i]|=1<<j;
+    graph[rank(p,0,9)].push({to:rank(p,1,9),less});
+    edges++;
+  }
+  addPatterns(0,1023);
+  const heights=new Int8Array(graph.length).fill(-1);
+  function height(v){
+    if(heights[v]===-2)throw Error("cycle");
+    if(heights[v]>=0)return heights[v];
+    heights[v]=-2;
+    let best=0;
+    for(const {to} of graph[v])best=Math.max(best,1+height(to));
+    return heights[v]=best;
+  }
+  let longest=0;
+  for(let i=0;i<graph.length;i++)longest=Math.max(longest,height(i));
+  const makeBlocks=(n,size)=>{
+    const out=[],row=[];
+    function dfs(i,mask){
+      if(row.length===size){out.push({row:row.slice(),mask});return;}
+      for(let j=i;j<=n-(size-row.length);j++){
+        row.push(j);dfs(j+1,mask|(1<<j));row.pop();
+      }
+    }
+    dfs(0,0);
+    return out;
+  };
+  function exactCover(pool,n){
+    const lists=Array.from({length:n},()=>[]);
+    let union=0;
+    for(const mask of pool){
+      union|=mask;
+      for(let bits=mask;bits;bits&=bits-1)lists[bitIndex(bits&-bits)].push(mask);
+    }
+    const full=(1<<n)-1;
+    if(union!==full)return false;
+    const failed=new Set();
+    function solve(left){
+      if(!left)return true;
+      if(failed.has(left))return false;
+      let candidates;
+      for(let bits=left;bits;bits&=bits-1){
+        const next=[];
+        for(const set of lists[bitIndex(bits&-bits)]){
+          if((left&set)===set){
+            next.push(set);
+            if(candidates&&next.length>=candidates.length)break;
+          }
+        }
+        if(!next.length){failed.add(left);return false;}
+        if(!candidates||next.length<candidates.length)candidates=next;
+      }
+      for(const set of candidates)if(solve(left^set))return true;
+      failed.add(left);
+      return false;
+    }
+    return solve(full);
+  }
+  function fixedCover(less,start,size,blocks){
+    const width=5*size;
+    const groups=Array.from({length:1<<(size*(size-1)/2)},()=>[]);
+    const unions=new Int32Array(groups.length);
+    outer:for(const {row,mask} of blocks){
+      let signature=0,bit=1;
+      for(let i=0;i<size;i++)for(let j=i+1;j<size;j++){
+        if(less[start+row[i]]&(1<<(start+row[j])))signature|=bit;
+        else if(!(less[start+row[j]]&(1<<(start+row[i]))))continue outer;
+        bit<<=1;
+      }
+      groups[signature].push(mask);
+      unions[signature]|=mask;
+    }
+    return groups.some((pool,i)=>unions[i]===((1<<width)-1)&&exactCover(pool,width));
+  }
+  function totalOrder(less){
+    const predecessorCounts=new Int8Array(less.length);
+    for (const successors of less)for(let bits=successors;bits;bits&=bits-1)predecessorCounts[bitIndex(bits&-bits)]++;
+    const sorted=Array.from(less,(_,i)=>i).sort((x,y)=>predecessorCounts[x]-predecessorCounts[y]);
+    const values=Array(less.length);
+    sorted.forEach((x,i)=>{values[x]=i+1;});
+    return values;
+  }
+  const triples=makeBlocks(15,3),quadruples=makeBlocks(20,4),exceptional=[];
+  let walks=0,triplesCount=0,quadsCount=0;
+  function walk(v,steps,less){
+    if(heights[v]<22-steps)return;
+    if(steps===22){
+      walks++;
+      for(let i=0;i<=16;i++){
+        if(fixedCover(less,i,3,triples)){triplesCount++;return;}
+      }
+      for(let pivot=0;pivot<31;pivot++){
+        for(let i=0;i<31;i++)if(less[i]&(1<<pivot))less[i]|=less[pivot];
+      }
+      for(let i=0;i<31;i++)if(less[i]&(1<<i))throw Error("inconsistent");
+      for(let i=0;i<=11;i++)if(fixedCover(less,i,4,quadruples)){
+        quadsCount++;
+        exceptional.push({firstWindow:i+1,completion:totalOrder(less)});
+        return;
+      }
+      throw Error("unresolved");
+    }
+    for(const edge of graph[v]){
+      const next=less.slice();
+      for(let j=0;j<10;j++)next[steps+j]|=edge.less[j]<<steps;
+      walk(edge.to,steps+1,next);
+    }
+  }
+  for(let i=0;i<graph.length;i++)if(heights[i]>=22)walk(i,0,new Int32Array(31));
+  function verifyLower(witness,maxSize){
+    let windows=0;
+    for(let size=2;size<=maxSize;size++){
+      const width=5*size, blocks=makeBlocks(width,size);
+      const tuple=new Int32Array(size);
+      const sizeFactorial=[1,1,2,6,24,120,720][size];
+      for(let i=0;i+width<=witness.length;i++){
+        const groups=Array.from({length:sizeFactorial},()=>[]);
+        const unions=new Int32Array(groups.length);
+        for(const {row,mask} of blocks){
+          for(let j=0;j<size;j++)tuple[j]=witness[i+row[j]];
+          const id=rank(tuple,0,size);
+          groups[id].push(mask);
+          unions[id]|=mask;
+        }
+        if(groups.some((pool,id)=>unions[id]===(1<<width)-1&&exactCover(pool,width)))return {avoids:false,width,window:i+1};
+        windows++;
+      }
+    }
+    return {avoids:true,windows};
+  }
+  const witness=[1,26,2,25,24,10,11,12,13,23,22,16,15,14,9,17,18,19,20,21,8,7,6,5,27,28,29,4,30,3];
+  const report={vertices:graph.length,edges,longest,walks,triplesCount,quadsCount,
+    exceptional:exceptional.map(x=>({...x,shortCheck:verifyLower(x.completion,3)})),
+    lower:verifyLower(witness,6)};
+  for(const [key,expected] of Object.entries({edges:132764,longest:34,walks:107480,triplesCount:107472,quadsCount:8})){
+    if(report[key]!==expected)throw Error(key+" "+report[key]);
+  }
+  if(!report.lower.avoids||report.lower.windows!==55)throw Error("lower witness");
+  return report;
+}
+
+const report = replay();
+const cases = report.exceptional.map(record => record.completion);
+for (const p of cases) {
+  const a = p[4] < p[5], b = p[5] < p[6], c = p[6] < p[7];
+  if (a !== b || b === c) throw Error("exceptional sign rule");
+}
+function overlapKey(permutation, offset) {
+  const patterns = [];
+  for (let start = offset; start < offset + 21; start++) {
+    const window = permutation.slice(start, start + 10);
+    patterns.push(window.map(value => window.filter(other => other < value).length).join(""));
+  }
+  return patterns.join("/");
+}
+const prefixKeys = new Set(cases.map(permutation => overlapKey(permutation, 0)));
+const suffixKeys = new Set(cases.map(permutation => overlapKey(permutation, 1)));
+if (prefixKeys.size !== 8 || suffixKeys.size !== 8 ||
+    [...suffixKeys].some(key => prefixKeys.has(key))) {
+  throw Error("unexpected overlap of exceptional walks");
+}
+if (report.exceptional.some(record => !record.shortCheck.avoids || record.shortCheck.windows !== 39)) {
+  throw Error("exceptional completion has a 10- or 15-entry five-shuffle");
+}
+console.log(JSON.stringify({ ...report, compatibleExceptionalOverlaps: 0 }, null, 2));
+

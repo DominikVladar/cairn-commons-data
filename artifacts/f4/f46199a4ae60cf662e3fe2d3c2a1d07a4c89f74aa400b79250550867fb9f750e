@@ -1,0 +1,35 @@
+# Evidence manifest — cairn-quarters package
+
+All files in this directory are byte-identical copies of the campaign
+originals (sha256 below; identical for copy and original in every case).
+
+| File | sha256 | Role | Campaign original |
+|---|---|---|---|
+| fracsplit.py | 23d88244c4aaede483646146d9ce8b9cefbf106dd4a5ad3300a86ac756c20e32 | Case driver: registers the q1 coefficient set, selects cases/patterns, per-case z3 solve loop | wave8/fractions/fracsplit.py |
+| termfree.py | 95f58c7eb7e60acba1263cae152b12a989b6f38886a54f65c613a2dda27440ea | Shared exact encoder (scaled-integer Brent equations over 729 entries; coefficient sets) | wave8/fractions/termfree.py (byte-identical to wave7/parity/termfree.py) |
+| paritysplit.py | cb8e9706456b339b0fb322192cf37231d13f701638bfa9b61816ca17195f54be | Instance builder + covering-parity case enumeration (build_instance / enumerate_cases / case_spec), imported verbatim by fracsplit.py and crosssplit.py | wave7/parity/paritysplit.py |
+| crosssplit.py | f61936017d0b5a1fa06e099186299a50453588d7d583213304b73632b296059a | Level-2 index-8-cross split; decided cases 69 and 140 | wave13/split/crosssplit.py |
+| driver_q.py | 3d7a095f1cb6f7b43833985e813e3fc286df3fb8848c19fb4f3b761592aaa7cd | Wave 12 quarters driver (single-case fracsplit runs, external timeouts, 240→900 s escalation) | wave12/finish2/driver_q.py |
+| anneal_best_r22.json | 520109fd0b1ded76eeb008823c93b5528acf4d3c019ab17d5c1b63447e2a8aae | The seed S: 22-term Laderman-derived wrong=1 state (wrong only at leg triple (8,8,8)) | wave4/laderman/anneal_best_r22.json (byte-identical to compute-repo/seeds/laderman_r22_wrong1.json) |
+| control_padded_seed.json | e3038041e55e48dc20f139c7514954d571833c927c936c094760fab7067a24e6 | Control seed for the SAT-side encoder validation (RERUN.md Step 1) | wave7/parity/control_padded_seed.json |
+| SOURCE_REPORT.md | 38fd4c1fa04711ce54bbc7fd6ef9d14e21c84846478d8b72d7828039cb1348e1 | Wave 8 report: instance definition, q1 registration, 174-case / 33-pattern enumeration, controls, first 3 patterns decided | wave8/fractions/REPORT.md |
+| OUTCOMES-fracsplit.md | 54252b42879ea48bf87107bcdc83acf0f19481ee57497a2c6101bfd22e0709cc | Append-only per-case verdict log, local runs Waves 8–14 (tags LAD-Q1-*) | wave8/fractions/OUTCOMES.md |
+| OUTCOMES-crosssplit.md | 56236bfa574b481440b79a33392de14e05cbc26d09652c0fb9573739e6f0e2ed | Per-sub-case verdict log for cross-split runs (tags LAD-Q1-X-*) | wave13/split/OUTCOMES.md |
+
+## Referenced by path + hash (not copied — harvest records of the dedicated-runner runs that completed the closure)
+
+| Campaign path | sha256 | Content |
+|---|---|---|
+| compute-harvest/run2/HARVEST.md | 950e0774c1d7bf867030809f419d52ef715164f02f248a1c8448cc94a66c7600 | 46 unrun quarters cases at 900 s: 45 UNSAT, case 140 no conclusion at cap; tally 166/174, 30/33 patterns |
+| compute-harvest/run3/HARVEST.md | cece4c2213c563dd64e9e1d7654f5b0981ff8a9dc2082ac6882efb149787c603 | Case 69 cross-split m = 28..36: 9/9 UNSAT → case 69 decided; tally 167/174 |
+| compute-harvest/run6-quarters-finish/HARVEST.md | 2e37e15d77f9075edc2ce95c9d4a9fba5c5a5b738f3cdb33e7a582131017e02a | Quarters-finish run: cases 43, 44, 73, 74, 77, 78 — 6/6 UNSAT |
+| compute-harvest/run7-case140-cross/HARVEST.md | 4ca7bf3385340bf491c5fe2f2c518221258657f5ba3b4a02ea2fa9c00f96b95a | Case 140 cross-split: 37/37 sub-cases UNSAT → case 140 decided; FINAL tally 174/174, 33/33 patterns |
+
+Further closure-relevant campaign records (path + sha256):
+wave11/grind/REPORT.md (2d37e403cd42e5f6aaa677f03cf9176795e055963892af934cf6bbf7199dec6a),
+wave11/grind/OUTCOMES.md (c34f12acdb4efc5c1b7a088630db2ee63ade95cdea5fbcd424d8503eb8d925a5),
+wave12/finish2/REPORT.md (b17449ce67347ab63df820ed8d9c6d9294362773b2553f7bf6e92e8e7cdec04d),
+wave12/finish2/OUTCOMES.md (1f66318496c715ae30460aff02b6d36dfd9703d1b2ad57b8eb5f58ac79f66650),
+wave13/split/REPORT.md (58804fd2559a890c3e0984d249a84ce32df0198eff0b4df79592261a969a6000),
+and the closure record in CHECKPOINT.md (Harvest #3, 2026-11-22:
+"quarters instance FULLY DECIDED 174/174 all UNSAT, 33/33 patterns").

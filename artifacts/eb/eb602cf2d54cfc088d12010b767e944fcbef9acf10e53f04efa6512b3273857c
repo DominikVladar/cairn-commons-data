@@ -1,0 +1,532 @@
+status: PROVEN (Theorem 3 and its corollaries, proved in full in §3–§4) / COMPUTED (the §8 sanity gate and tallies, single deterministic computation)
+provenance: cycle 45, gateb line, script cycle45/gateb/branch_descent.py (Rule 2 scan cycle45/gateb/branch_descent_scan.txt; scanner rule2_scan.py copied unchanged from cycle44/gateb)
+recompute: cd ~/workspace/erdos-straus-pilot && python3 cycle45/gateb/branch_descent.py && python3 cycle45/gateb/rule2_scan.py cycle45/gateb/branch_descent.py cycle45/gateb/branch_descent_scan.txt
+
+# Cycle 45 — Gate B: the q-adic descent in branch (α), and the prime-power lift
+
+**Route chosen: Route (i)** (q-adic descent in branch (α)),
+carried through to a proved reduction (Theorem 3, §3).
+Route (ii) (prime-power lift) was then analysed to its exact
+degeneration point (§5), because after Theorem 3 the lift is
+the only filed idea that speaks to the surviving branch, and
+the anatomy must say precisely why it does not. One bounded
+attempt, as assigned: the descent is the attempt; §5–§7 are
+its failure anatomy for what remains and the next missing
+input, named exactly.
+
+**Outcome.**
+- **Branch (α) is decided in the minimal sense (PROVED,
+  Theorem 3, §3):** any Type II tuple at an odd square that
+  lies in branch (α) at a prime q | gcd(s, e) descends —
+  by an explicit construction, in every valuation case —
+  to a Type II tuple at a strictly smaller odd square,
+  with the same t. Hence a minimal-root Type II tuple at
+  an odd square (if any exists) has **no** branch-(α)
+  prime: every prime q | gcd(s, e) is in branch (β)
+  (q ∤ uv, q | t). Equivalently: if no Type II tuple
+  exists at any odd square < s², none in branch (α)
+  exists at s². The Type II odd-square problem (and with
+  it (T-odd), Cycle 44 §5) is reduced to **pure branch
+  (β)**.
+- **Branch (β) is NOT decided.** §5 shows the prime-power
+  lift degenerates exactly: in branch (β) the modulus t
+  supplies q-depth exactly min(β, 2α), one q-power short
+  of the first level at which the lifted congruence has
+  content, and in the balanced case β = 2α the lifted
+  congruence is a tautology (it is the definition of the
+  excess valuation σ). §7 names the next missing input.
+- **(T-both-odd): NOT decided** (§6), for a stated reason:
+  Theorem 3 spends divisibility slack that the relaxed
+  equation has already spent; no part of the descent
+  applies to a non-tuple. Its status is unchanged.
+- The per-rep status of the 38 is DECIDED (Cycle 42) and
+  is not reopened by anything here.
+
+## 1. Notation and carried facts
+
+Witness definition as in Cycle 43 §1 (verbatim from
+`wild5/I5_VARYING_SCOPING.md` §1.2/§3): Type II ⇔ ∃ u, v, e:
+e | u+v and 4uv | n+e. Throughout, n = s² with s odd,
+t = (n+e)/(4uv) ∈ ℕ, k = (u+v)/e. Carried: e ≡ 3 (mod 4)
+(Cycle 43 §5.2); Type I excluded at all squares (Cycle 43
+Lemma A + Cycle 44 Theorem 1); **Cycle 44 Theorem 2:** any
+Type II tuple at an odd square has gcd(s, e) > 1, and at
+any prime q | gcd(s, e) exactly one of **(α)** q | uv
+(hence q | u ⟺ q | v, since q | u+v) or **(β)** q ∤ uv,
+q | t holds (Cycle 44 §4.2 Corollary).
+
+Fix such a prime q (odd, since s is odd) and write
+
+  α = v_q(s) ≥ 1,   β = v_q(e) ≥ 1,
+  a = v_q(u),       b = v_q(v),       γ = v_q(t) ≥ 0,
+  s = q^α·s₁, q ∤ s₁;   e = q^β·ẽ, q ∤ ẽ.
+
+Type II is symmetric in u, v; assume **a ≤ b** throughout
+§§2–3 (swap u, v if needed). Branch (α) is a ≥ 1;
+branch (β) is a = b = 0.
+
+## 2. The three valuation constraints
+
+Everything in §3 is squeezed from three exact statements.
+
+**(D) (divisibility depth).** e | u+v gives
+β ≤ v_q(u+v). If a < b, v_q(u+v) = a exactly. If a = b,
+writing u = q^a u*, v = q^a v* (q ∤ u*, q ∤ v*),
+v_q(u+v) = a + θ with θ = v_q(u*+v*) ≥ 0.
+
+**(E) (equation depth).** n + e = 4uvt with q odd gives
+v_q(n+e) = a + b + γ.
+
+**(V) (the left side).** v_q(n) = 2α. If β ≠ 2α,
+v_q(n+e) = min(β, 2α). If β = 2α, then
+n + e = q^{2α}(s₁² + ẽ), so v_q(n+e) = 2α + σ with
+σ = v_q(s₁² + ẽ) ≥ 0.
+
+## 3. Theorem 3 (PROVED): branch (α) always descends
+
+**Claim.** Let (u, v, e) be a Type II tuple at the odd
+square n = s², in branch (α) at q | gcd(s, e). Then there
+is an explicit Type II tuple at an odd square n* = (s*)²
+with s* = s/q^m for some m ≥ 1 (so s* < s), with the same
+t. The descended tuple is (u/q^m, v/q^m, e/q^{2m}).
+
+**Why the single-step descent of Cycle 44 §4.3(i) loses
+grip, first** (the assigned questions, answered exactly).
+Factoring one q, u = qu₁, v = qv₁, the divisibility
+becomes q^{β−1}ẽ | u₁+v₁ — the *relaxed* condition. The
+grip is lost not in that divisibility but in the
+equation: (n+e)/q² = 4u₁v₁t forces the descended pair to
+be (n/q², e/q²), i.e. e must be scaled by q², while the
+divisibility's tight descended candidate is e/q. The two
+scalings mismatch by exactly one factor of q; e/q² need
+not even be integral (β = 1); and the object
+(u₁, v₁, e/q) satisfies no equation at any n. **Repair:**
+descend not by one q but by the full valuation
+m = a (= b, forced when β ≠ 2α — Case 1–2 below), and
+scale e by q^{2m}. The divisibility then has slack to
+spend: e | u+v gives q^{β−a}ẽ | u*+v* (with
+u* = u/q^a, v* = v/q^a), while the descended tuple only
+needs q^{β−2a}ẽ | u*+v*, and β−2a ≤ β−a. The relaxation
+of Cycle 44 §4.3(i) is thereby absorbed, not controlled
+head-on. In the balanced case β = 2α the same repair
+works with m = min-type choices (Case 3).
+
+**Proof of the Claim.** In every case, m ≥ 1 is produced
+with 2m ≤ v_q(n) = 2α and 2m ≤ β (so n/q^{2m} and
+e/q^{2m} are integers, the first a square (s/q^m)²), the
+divisibility e* | u*+v* for the descended parameters is
+verified, and n* + e* = (n+e)/q^{2m} = 4u*v*t is the
+equation. t is unchanged, so γ is unchanged.
+
+**Case 1: β < 2α.** By (E),(V): β = a+b+γ.
+- *a < b is impossible:* (D) gives β ≤ a, but
+  β = a+b+γ ≥ a+1 (b ≥ a+1 ≥ 1, γ ≥ 0). Contradiction.
+  Hence **a = b** and β = 2a+γ.
+- *α > a:* 2α > β = 2a+γ ≥ 2a, so α > a.
+- *Descent, m = a:* e* = e/q^{2a} has v_q(e*) = β−2a = γ
+  ≥ 0; n* = (s/q^a)² (a < α, so s/q^a is an integer,
+  odd). Divisibility: e | u+v is q^β ẽ | q^a(u*+v*);
+  dividing by q^a (β ≥ a since β = 2a+γ),
+  q^{β−a}ẽ | u*+v*; and e* = q^{β−2a}ẽ divides
+  q^{β−a}ẽ (β−2a ≤ β−a), hence divides u*+v*.
+  Equation: q^{2a} | n (2a < 2α) and q^{2a} | e
+  (2a ≤ β), and (n+e)/q^{2a} = 4u*v*t. ∎ (case)
+
+**Case 2: β > 2α.** By (E),(V): 2α = a+b+γ.
+- *a < b is impossible:* (D) gives β ≤ a, but
+  β > 2α = a+b+γ > a. Contradiction. Hence **a = b**,
+  2α = 2a+γ, so γ = 2(α−a) and **a ≤ α**.
+- *Descent, m = a:* e* = e/q^{2a} has v_q(e*) = β−2a >
+  2α−2a = γ ≥ 0; n* = (s/q^a)² (a ≤ α). Divisibility
+  exactly as in Case 1 (β ≥ a since β > 2a ≥ a; e* =
+  q^{β−2a}ẽ | q^{β−a}ẽ | u*+v*). Equation: q^{2a} | n
+  (2a ≤ 2α) and q^{2a} | e (2a < β), quotient 4u*v*t.
+  ∎ (case)
+
+**Case 3: β = 2α.** By (E),(V): a+b+γ = 2α+σ.
+- **3a: a < b.** (D) gives β ≤ a, i.e. 2α ≤ a (so also
+  α ≤ a ≤ b). *Descent, m = α:* u₁ = u/q^α, v₁ = v/q^α
+  are integers; e₁ = e/q^{2α} = ẽ; n₁ = n/q^{2α} = s₁².
+  Divisibility: q^{2α}ẽ | u+v, so writing
+  u+v = q^{2α}·M with ẽ | M (divide the divisibility by
+  q^{2α}), u₁+v₁ = (u+v)/q^α = q^α·M is divisible by ẽ.
+  Equation: (n+e)/q^{2α} = 4uvt/q^{2α} = 4u₁v₁t. ∎
+- **3b: a = b, a ≤ α.** *Descent, m = a:* as in Case 1:
+  e* = q^{2α−2a}ẽ, and q^{β−a}ẽ = q^{2α−a}ẽ | u*+v*
+  from e | u+v, with 2α−2a ≤ 2α−a, so e* | u*+v*;
+  q^{2a} | n and q^{2a} | e since a ≤ α; equation
+  quotient 4u*v*t. ∎
+- **3c: a = b, a > α.** *Descent, m = α:* u₁ = u/q^α,
+  v₁ = v/q^α (integers, still divisible by q^{a−α});
+  e₁ = ẽ, n₁ = s₁². Divisibility and equation exactly
+  as in 3a (q^{2α} | u+v by (D) since v_q(u+v) ≥ β =
+  2α; q^{2α} | uv since a+b = 2a > 2α). ∎
+
+All cases are covered (β < 2α, β > 2α, β = 2α with
+a < b, a = b ≤ α, a = b > α; a > b is the swap). In
+each case m ≥ 1: Cases 1, 2, 3b use m = a ≥ 1 (branch
+(α)); Cases 3a, 3c use m = α ≥ 1. The descended root
+s/q^m < s. ∎
+
+**Corollary 1 (the reduction; PROVED).** If a Type II
+tuple exists at any odd square, there exists one at an
+odd square s₀², with s₀ minimal among all odd squares
+admitting a tuple, such that **every** prime
+q | gcd(s₀, e₀) is in branch (β): q ∤ u₀v₀ and q | t₀.
+
+*Proof.* The set of odd s admitting a tuple is nonempty
+by assumption; let s₀ be its minimum. s₀ > 1: at n = 1
+the forcing 4uv ≤ n+e ≤ n+u+v (e | u+v ⇒ e ≤ u+v;
+t ≥ 1 ⇒ 4uv ≤ n+e) gives 4uv ≤ u+v+1, impossible for
+u, v ≥ 1 since 4uv−u−v ≥ 3u−1 ≥ 2 > 1 at v = 1 and
+4uv−u−v is increasing in v. By Cycle 44 Theorem 2,
+gcd(s₀, e₀) > 1. Let q | gcd(s₀, e₀). If q were in
+branch (α), Theorem 3 would produce a tuple at an odd
+square with root s₀/q^m < s₀, contradicting minimality.
+So q is in branch (β), and q | t₀ by Cycle 44 §4.2. ∎
+
+**Corollary 2 (PROVED).** In branch (α) with β ≠ 2α,
+v_q(u) = v_q(v) (Cases 1–2), and: β < 2α forces
+v_q(t) = β − 2a and α > a; β > 2α forces
+v_q(t) = 2(α−a), in particular v_q(t) is even and
+a ≤ α. In branch (α) with β = 2α and a ≠ b,
+min(a, b) ≥ 2α.
+
+**What Theorem 3 does and does not decide, exactly.**
+It decides branch (α) *as a primitive configuration*:
+no minimal tuple uses it, and any branch-(α) tuple at
+s² certifies a tuple at a strictly smaller odd square.
+It does **not** prove that no branch-(α) tuple exists
+at any given non-minimal s² (the descent produces a
+tuple elsewhere, not a contradiction), and it does not
+touch branch (β) at all: the descent's first move is
+"divide u, v by q", which branch (β) forbids by
+definition (q ∤ uv). (T-odd) inherits Corollary 1
+verbatim (it is an odd-square Type II tuple, Cycle 44
+§5): its terminal tuple is also reducible to pure
+branch (β).
+
+## 4. Where the descent terminates, and why that is not a contradiction
+
+Iterating Theorem 3 from any tuple, choosing any
+branch-(α) prime at each stage, strictly decreases the
+root, so iteration stops. It can stop only at: root 1 —
+excluded, since no tuple exists at n = 1 (Corollary 1's
+forcing) — or at a tuple whose every gcd prime is
+branch (β). The second stop is a genuine configuration
+class, not an artefact: its valuation system is
+consistent. Explicitly (script V): the vector
+(α, β, a, b, γ) = (1, 1, 0, 0, 1) at a prime q satisfies
+(D) (v ≡ −u (mod q) gives v_q(u+v) ≥ 1 with q ∤ uv),
+(E) (a+b+γ = 1) and (V) (β = 1 ≠ 2α = 2, min = 1 =
+v_q(n+e)). So no argument using only (D), (E), (V) —
+i.e. only q-adic valuations at one prime — can exclude
+pure branch (β). Grip is lost exactly at the descent's
+first move: there is no q in u or v to divide out.
+
+## 5. Route (ii): the prime-power lift degenerates exactly
+
+The assigned lift: conditions (M) (−e ≡ s² (mod u),
+(mod v), (mod t); Cycle 44 §2) and the §5.2 residue
+conditions are proved modulo primes. Read them at the
+prime power q^{2α}, q | gcd(s, e).
+
+**The congruences are vacuous below the valuation
+threshold.** Since q | e and q | s, both sides of
+−e ≡ s² vanish mod q: v_q(−e) = β ≥ 1, v_q(s²) = 2α ≥ 2.
+For every modulus q^j with j ≤ min(β, 2α), the
+congruence −e ≡ s² (mod q^j) is 0 ≡ 0 after reduction
+of the q-parts — it carries no residue information.
+The first level with content is j₀ = min(β, 2α)+1,
+where the congruence becomes a condition on the unit
+part of whichever of e, s² has the smaller valuation
+(e.g. β < 2α: −e ≡ s² (mod q^{β+1}) would force
+q | ẽ, false — so the congruence *fails* at level
+β+1; it is not a consequence of the equations there).
+
+**What the available moduli actually supply.**
+- *Modulus t:* its q-depth is γ = v_q(t). In branch
+  (β), (E)+(V) give γ = min(β, 2α) when β ≠ 2α —
+  exactly one power **below** j₀. So (M) mod t, reduced
+  mod q^γ, is vacuous, and no modulus in the system
+  reaches j₀. In the balanced case β = 2α, γ = 2α+σ
+  exceeds 2α, but (M) mod q^γ divided by q^{2α} is
+  −ẽ ≡ s₁² (mod q^σ), which is exactly the definition
+  of σ = v_q(s₁²+ẽ): a tautology, not a condition.
+  Its mod-q shadow, −ẽ ≡ s₁² (mod q), is a genuine
+  quadratic-residue condition on units — and it is
+  satisfiable (half of all unit pairs (ẽ, s₁) meet it),
+  so it contradicts nothing.
+- *Moduli u, v in branch (β):* q ∤ u, q ∤ v, so (M) at
+  u, v contains no q-power at all; the q-information
+  there is nil.
+- *Moduli u, v in branch (α):* (M) mod q^a has content
+  only for a > min(β, 2α), where it restates the same
+  unit conditions; but branch (α) is already decided
+  by §3, so the lift is moot there.
+- *The §5.2 condition at q itself:* at a prime dividing
+  both s and e, every Legendre symbol of Cycle 44
+  §4.1(2)–(3) at q is 0/undefined — this is exactly the
+  degeneration Cycle 44 §4.3 recorded. Lifting to
+  q-powers does not revive it, by the vacuity above:
+  Hensel lifting a square condition needs a non-zero
+  residue to lift; here the residue is 0 on both sides.
+
+**Verdict for route (ii):** the lift yields no
+contradiction in either branch. It degenerates at a
+precisely located point: the first informative modulus
+is q^{min(β,2α)+1}, the deepest modulus the equations
+supply at q is q^{min(β,2α)} (branch (β), unbalanced)
+or a tautology (balanced). The prime-power conditions
+are *equivalent to* the valuation identities (E), (V)
+already exhausted in §4 — no new residue content
+exists at a single prime q | gcd(s, e).
+
+## 6. Disposition of (T-both-odd): NOT decided
+
+Theorem 3 does not reach (T-both-odd), and the reason is
+structural, not a gap in effort. (T-both-odd) is the
+relaxed equation UVT = N/4 + E/4 with E/4 | (U+V)/4 at
+an even square N (Cycle 43 Lemma B): its data is *not*
+a Type II tuple at N/4, so neither Theorem 2 nor
+Theorem 3 (both of which open with "let (u, v, e) be a
+Type II tuple") applies. The shared shape with Cycle 44
+§4.3(i) is real but the positions are reversed: in
+branch (α), the relaxed divisibility was an *artefact
+of descending one step*, and §3 dissolves it by
+re-scaling (descend by q^a, scale e by q^{2a}, spend
+the slack β−a vs β−2a). In (T-both-odd) the relaxation
+is in the *defining* data at N/4 — the factor 4 has
+already been spent by Lemma B's halving, both-odd
+U, V leave no factor 2 in U+V beyond v₂(U+V) itself,
+and there is no larger tuple above it to re-scale
+from. A 2-adic analogue of §3 would need a Type II
+tuple at N (not N/4) in a "branch (α) at 2" position;
+but at even squares Lemma B already gives the complete
+2-adic descent, and its both-odd terminal is populated
+in the population (Cycle 43 S3: 565 both-odd witnesses
+at n ≡ 0 (mod 4)) — the relaxed configuration is not
+empty in general, only (conjecturally) at squares.
+**Nothing in this file decides (T-both-odd); its
+missing input is unchanged** (a handle on the relaxed
+equation at squares specifically), and §3's success
+removes the hope that the branch-(α) relaxation and
+(T-both-odd) fall to one argument: they do not — the
+first fell to re-scaling, the second has nothing to
+re-scale.
+
+## 7. The next missing input, named exactly
+
+After Theorem 3 and §5, the Type II odd-square problem
+is exactly: **rule out (or construct) a Type II tuple
+at an odd square s² in pure branch (β) — for every
+prime q | gcd(s, e): q ∤ uv, q | t.** §§4–5 prove that
+no single-prime q-adic argument can do this: the
+valuation system (D), (E), (V) at q is consistent
+(explicit witness vector in §4), and every prime and
+prime-power residue condition at q is vacuous,
+tautological, or satisfiable (§5). The missing input
+must therefore use data that no filed argument has
+used, in one of these exact forms:
+
+- **(β-i) Two primes at once:** a coupling between two
+  distinct primes q₁ ≠ q₂, both dividing gcd(s, e)
+  (e.g. a reciprocity ping-pong between the unit
+  conditions −ẽ₁ ≡ s₁² (mod q₁) and −ẽ₂ ≡ s₁²
+  (mod q₂) in the balanced case, or a Jacobi symbol
+  over the full gcd(s, e) rather than prime by prime).
+  All filed arguments (Cycle 43 §5.2, Cycle 44 §4,
+  this file §§3–5) are single-prime.
+- **(β-ii) Global size in pure branch (β):** every
+  q | gcd(s, e) divides t, so rad(gcd(s, e)) | gcd(s, t)
+  in a minimal tuple; combined with e ≤ u+v,
+  4uvt = s²+e and t ≥ rad(gcd(s,e)) — a size/descent
+  argument on t or on the second-smallest prime of
+  gcd(s, e). No filed argument uses the size of t.
+- **(β-iii) A descent at a prime of t not dividing s:**
+  in pure branch (β), t is divisible by every common
+  prime of s and e; a halving/descent at an odd prime
+  r | t, r ∤ s (if one exists) is untouched territory.
+  (If no such r exists, t's odd part is composed
+  solely of gcd primes — itself a strong condition
+  feeding (β-ii).)
+
+Any one of these, or a construction of a pure-(β)
+tuple, decides the next step. (T-both-odd)'s missing
+input remains as Cycle 43/44 left it (§6).
+
+## 8. Sanity gate (script branch_descent.py; COMPUTED)
+
+File: `branch_descent.json` — verdict "ALL CHECKS PASS".
+Box and cost stated before the run (script docstring):
+complete enumeration (forcing 4uv ≤ n+u+v) at the 51
+odd squares s², s odd ≤ 101, plus controls at all odd
+n ≤ 999 and n ∈ {20, 36}; a few million exact integer
+operations, ~5 s wall.
+
+- **S (odd squares; Theorem 2 check).** At all 51 odd
+  squares s² (s odd, 1 ≤ s ≤ 101, n ≤ 10201):
+  **zero** Type II tuples — extending Cycle 44 §6 T1
+  (s ≤ 31 plus the 13) by complete enumeration. The
+  Theorem 2 check (gcd(s, e) > 1 on every tuple,
+  0 exceptions allowed) and the branch (α)/(β) tally
+  are therefore **vacuous in this box**, recorded
+  plainly: exceptions 0, branch instances 0/0. This is
+  COMPUTED evidence only; Theorem 3's support is its
+  proof plus parts C and V, which exercise the descent
+  on real tuples. (n = 1 is in the box: zero tuples,
+  consistent with the forcing proof in Corollary 1.)
+- **C (controls; the descent exercised on real
+  tuples).** 501 values of n, **11,881** Type II
+  tuples, all Fraction-verified through the ET form
+  and cross-checked against verify.py `check_identity`
+  on the ET denominators (uvt, nukt, nvkt) — 0
+  failures; known witnesses found (20:(1,3,4),
+  33:(3,3,3), 63:(3,6,9)), so the enumerator is not
+  vacuously negative. Branch-(α)-analogue instances
+  (odd q | gcd(n, e) with q | uv; the descent algebra
+  uses no squareness — squareness only makes the
+  descended n a square again): **563**. Of these, the
+  **117** in the proof's scope were descended by the
+  proof's case selector and the descended tuples
+  verified exactly (closed-form conditions, same t,
+  ET form): 50 unbalanced (β ≠ v_q(n)) — in **every**
+  one a = b, as Cases 1–2 force (0 violations) — and
+  67 balanced with v_q(n) even. The remaining **446**
+  are balanced with v_q(n) **odd**, a case that cannot
+  occur at a square (v_q(n) = 2α is even) and is
+  outside the proof's scope; counted, not descended.
+  Worked example: (3, 6, 9) at n = 63, q = 3 (α-analogue
+  A = 2, B = 2, a = b = 1) descends to (1, 2, 1) at
+  n = 7 with the same t = 1 — machine-verified.
+  Theorem 3 therefore does not "prove" non-existence
+  at any witnessed rep: its descent step checks out
+  on every in-scope witnessed instance.
+- **V (synthetic valuation sweep).** All valuation
+  vectors (A, B, a, b, γ) in the stated ranges
+  satisfying (D) and (E)/(V): the a < b, B ≠ A
+  exclusion of Cases 1–2 has **0 violations** (210
+  constraint-satisfying a < b vectors, all balanced);
+  the case selector returns a valid m (m ≥ 1, m ≤ a,
+  2m ≤ A, 2m ≤ B) on all 122 in-scope branch-(α)
+  vectors, 0 violations; the pure-(β) consistency
+  witness of §4 checks out.
+
+## 9. Rule 2 scan, provenance, hashes
+
+- `branch_descent.py` — scan `branch_descent_scan.txt`
+  (scanner `rule2_scan.py`, copied unchanged from
+  cycle44/gateb): AST float literals **none**; AST Div
+  nodes **none** (all divisions are `//` integer
+  divisions or `Fraction` constructions — exact). Grep
+  float hits (7) are the shebang and docstring/comment
+  text. Bounds hits (18): the prime sieve limit and the
+  **stated** boxes of §8 (s ≤ 101; odd n ≤ 999 plus
+  {20, 36}; the V-sweep ranges) — the enumeration
+  bounds inside the boxes are the proved forcing
+  4uv ≤ n+u+v, i.e. completeness bounds, not caps, and
+  no scored claim rests on the box (Theorem 3 is
+  proved in §3). Truncation hits (30): ordinary
+  returns, the factoriser's `p*p > m` exit (exact trial
+  division), the e-loop exit at e > u+v (the forcing
+  bound itself), and `continue`s skipping out-of-scope
+  or constraint-failing cases as labelled in §8.
+  Defaults hits (7): `dict.get` bookkeeping in the
+  factoriser and the gcd-exceptions counter — no data
+  loads, no fallbacks, no exception handlers, no
+  randomness, no environment reads. The script was not
+  modified between its scored run and the scan; hashes
+  below are of the scored bytes.
+- Files (SHA-256): branch_descent.py
+  6bfad85c73a8df98213a229c54c836ea3cadca59978830e852c7e422a271a76e
+  (14,843 B); branch_descent.json
+  be591abbad425ebf949b2cb1f37bc8d2214098c9b6cc748b8a62e7fe22143eb4
+  (2,891 B); branch_descent_scan.txt
+  99bb06857229e37387afc46969b95dd7cc66574f79c2a402257672307cae92cd
+  (2,522 B); rule2_scan.py
+  c8876efc843637c75aa3b5c96554eae645addaac05f0fa3b0b11962bd39c2210
+  (copied from cycle44/gateb).
+- Fidelity (Mechanism Rule 1): status per component as
+  in the header — Theorem 3 and Corollaries 1–2 are
+  PROVEN (complete proof in §3, checkable without the
+  code); the §8 tallies are COMPUTED (single
+  deterministic computation; the tuple verification
+  inside it is double-pathed, ET Fraction form and
+  verify.py `check_identity`). No coordinator sign-off
+  has been sought. UNSIGNED.
+- Novelty record: no novelty claim is made. Definitions
+  and carried facts: wild5/I5_VARYING_SCOPING.md
+  §1.2/§3; cycle43/gateb/FINDINGS.md §§3, 5.2 (Lemma B,
+  the Type II residue system); cycle44/gateb/FINDINGS.md
+  §§3–5 (Theorems 1–2, the (α)/(β) corollary, the
+  §4.3 missing input this line answers).
+- Nothing public was made of any part of this work. No
+  file outside cycle45/gateb/ was created or edited, and
+  nothing was staged to the laptop.
+
+## Proposed registry integration
+
+For the coordinator to integrate into CHECKPOINT.md (this
+line does not edit it):
+
+- **Uniform square theorem entry: update.** (a) Type I:
+  decided for all 36 square reps (unchanged; Cycle 43
+  Lemma A + Cycle 44 Theorem 1). (b) Type II at odd
+  squares: **further reduced by Cycle 45 Theorem 3** —
+  branch (α) at any q | gcd(s, e) descends explicitly
+  (full-valuation descent, e scaled by q^{2m}, same t)
+  to a Type II tuple at a strictly smaller odd square,
+  so a minimal tuple is in **pure branch (β)** at every
+  prime of gcd(s, e) (q ∤ uv, q | t). (T-odd) inherits
+  the same reduction. The uniform theorem therefore
+  stands or falls with: **pure branch (β) Type II at
+  odd squares, and (T-both-odd)**. Next missing input,
+  named: a two-prime coupling (β-i), a global size
+  argument on t in pure branch (β) (β-ii), or a descent
+  at a prime r | t with r ∤ s (β-iii) — single-prime
+  valuations and prime-power residues at q | gcd(s, e)
+  are proved exhausted (Cycle 45 §§4–5). (c)
+  (T-both-odd): unchanged, not reached (Cycle 45 §6).
+- **13 odd squares entry:** Type I — excluded uniformly
+  (Cycle 44 Theorem 1). Type II — reduced first to
+  branches (α)/(β) (Cycle 44 Theorem 2), now further:
+  any tuple at any of the 13 certifies a pure-(β)
+  tuple at an odd square ≤ it (Cycle 45 Corollary 1);
+  complete-enumeration zero at all 13 stands (Cycle 44
+  §6 T1; extended COMPUTED to all odd squares ≤ 101²
+  by Cycle 45 §8 S), per-rep status unchanged
+  (Cycle 42, DECIDED).
+- The 38 reps' per-rep status is unchanged (Cycle 42,
+  DECIDED); this line adds no witness, removes none, and
+  makes no statement about Erdős–Straus at any n.
+
+---
+
+**Coordinator Rule 1 sign-off (Cycle 45 synthesis).**
+fidelity: signed by coordinator (non-author checker),
+definitions at wild5/I5_VARYING_SCOPING.md §1.2/§3 (the
+Type II witness definition) and cycle44/gateb/FINDINGS.md
+§4.2 (branches (α)/(β)) + §4.3 (the missing input this
+line answers). Coordinator checks performed: Theorem 3's
+proof re-verified case by case in full — the (D)/(E)/(V)
+constraints, the a<b exclusions in Cases 1–2, the
+divisibility chains q^{β−a}ẽ | u*+v* ⊇ q^{β−2a}ẽ in
+Cases 1/2/3b and the q^{2α}-depth argument in 3a/3c,
+integrality (2m ≤ β and 2m ≤ 2α) in every case, and case
+coverage (β ⋛ 2α; a<b / a=b≤α / a=b>α); Corollary 1's
+n = 1 forcing re-derived; §4's consistency vector
+(1,1,0,0,1) checked against (D)/(E)/(V); §5's
+degeneration arithmetic checked (γ = min(β, 2α) in
+branch (β) unbalanced; the balanced congruence reduces
+to the definition of σ); the worked example (3,6,9) at
+n = 63 → (1,2,1) at n = 7 re-verified by hand (9 | 9,
+4·3·6 = 72 = 63+9, t = 1; descended: 1 | 3, 4·1·2 = 8 =
+7+1, t = 1); branch_descent.py SHA-256 recomputed
+(6bfad85c73a8df98213a229c54c836ea3cadca59978830e852c7e422a271a76e
+— MATCH with §9) and branch_descent.json's verdict read
+directly (ALL CHECKS PASS). Scope discipline confirmed
+in-file: branch (α) is decided in the minimal sense
+only — no non-existence at any given non-minimal square
+is claimed; branch (β) and (T-both-odd) are explicitly
+NOT decided. Status PROVEN (Theorem 3 + Corollaries
+1–2) / COMPUTED (§8) confirmed.

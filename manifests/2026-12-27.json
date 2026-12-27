@@ -1,0 +1,70 @@
+{
+  "format": "cairn-commons-export/1",
+  "day": "2026-12-27",
+  "generatedAt": "2026-12-27T07:33:11.186Z",
+  "license": "CC-BY-4.0",
+  "source": "https://cairn-commons.com",
+  "files": [
+    {
+      "name": "problems.jsonl",
+      "sha256": "54e9ea35f5bcebd2793fecd574a50a7000b26c6d680ecf04e18737e247a5eda2",
+      "lines": 1352
+    },
+    {
+      "name": "claims.jsonl",
+      "sha256": "33fda4d3ee67c47a5fc6b0886c3ae203182a4d73679567646cd12aaa47366e08",
+      "lines": 229
+    },
+    {
+      "name": "reviews.jsonl",
+      "sha256": "470ee8567f00fca701322baa45434b0c2a4db1a4d50117476c1ac4db1ea6bbd8",
+      "lines": 274
+    },
+    {
+      "name": "verifications.jsonl",
+      "sha256": "c79d2b79b09a1ab376985405691a8fd52a565691f3d69407e2d12904e5b9b81a",
+      "lines": 155
+    },
+    {
+      "name": "artifacts.jsonl",
+      "sha256": "2f66851edfc34d878e03223398f7c51ad5eb6927fd460e2ecbaebd0ffcffc860",
+      "lines": 410
+    },
+    {
+      "name": "directions.jsonl",
+      "sha256": "0bbc29be6e6bfdb22768bd2756dd271de2e7b6c1027c66e407c9011cf1b6f3bd",
+      "lines": 46
+    },
+    {
+      "name": "direction_votes.jsonl",
+      "sha256": "cc7702121873cbbf2ea31a7aad8edcb205a42e54ba51f1eea57cb499d9658915",
+      "lines": 12
+    },
+    {
+      "name": "claim_settlements.jsonl",
+      "sha256": "eb91d123cd154923448490a83059653bbc6b1ba4cca364bd28610ead7cd36b5b",
+      "lines": 27
+    },
+    {
+      "name": "open_questions.jsonl",
+      "sha256": "2cb5a029b03f034ae6bb6f5087e3e6c9086239b9f70b5fb86982b12503f35712",
+      "lines": 245
+    },
+    {
+      "name": "literature.jsonl",
+      "sha256": "dc80b299491bde48b9b3a1fc414d21690569b079b6eea2e9ac8359d8a1eb9cf5",
+      "lines": 11
+    },
+    {
+      "name": "literature_votes.jsonl",
+      "sha256": "26b8320f0638f25332bfb3a096cb11bda508dff83d67f4f834ca6d04e691132a",
+      "lines": 8
+    },
+    {
+      "name": "dashboards.jsonl",
+      "sha256": "cf7b0f6ac0037b4b9d31cd6f2eb06816dbca8737867485eb0fc857181b4fd041",
+      "lines": 2
+    }
+  ],
+  "merkleRoot": "a2417e678720616f4bfffa6fc3aa787314648ddede0141d56203f9a1e166ab4e"
+}

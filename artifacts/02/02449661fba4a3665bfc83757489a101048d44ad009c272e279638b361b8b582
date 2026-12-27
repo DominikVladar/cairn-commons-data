@@ -1,0 +1,82 @@
+# Wave 51 — Repairs closure: the laptop repairs2 run DECIDES all seven repair instances (2026-11-23)
+
+**Result: all 1,843 repairs2 cases UNSAT — 7 of 7 instances fully decided, 0 SAT,
+0 NO CONCLUSION, 0 NOT ATTEMPTED.** No coefficient re-choice in {0,±1} on the freed
+terms repairs any of the seven banked states to an exact scheme. For the six wrong=2
+states (22-term states of rank-23 parents) that means: **no rank-22 scheme is
+reachable by this repair move from these states.** For the off-support wrong=1 state
+it closes the free-4 {0,±1} repair route to a new rank-23 point. FRONTIER fronts
+16 and 17 are DECIDED-CLOSED at this scope.
+
+## The run
+
+- **Venue:** laptop pool (rtgaming-1, WSL, `/home/spark/work/matmul/`). Kernel
+  `kaggle/repairs2_kernel.py` launched detached 2026-11-23 17:39 PT; first
+  timestamped log line 17:39:52, last 19:40:12 — **~2h00m wall including the full
+  control gate**. The same kernel sat in the Kaggle queue for days (built Wave 42,
+  behind five long fleet sessions); the laptop finished it in one evening.
+- **Harvest:** `compute-harvest/laptop-repairs2/` — `repairs2.log` (1,386,845 B,
+  byte-size identical to the laptop original) + `out/` holding exactly the three
+  control artefacts (`ctrl_a1.json`, `ctrl_a2.json`, `ctrl_b.json`). No main-case
+  candidate files exist, consistent with zero SATs.
+
+## Verified tally (counted independently from the pulled log at home)
+
+| instance | free terms | cases | UNSAT | SAT | NO CONCLUSION | NOT ATTEMPTED |
+|---|---|---|---|---|---|---|
+| w40-proj24-m0 | {0,1,3,13} | 19 | 19 | 0 | 0 | 0 |
+| w41-c88-m15 | {0,13,18,21} | 304 | 304 | 0 | 0 | 0 |
+| w41-kau-m19 | {2,16,19,20} | 304 | 304 | 0 | 0 | 0 |
+| w41-kau-m22 | {1,5,9,20} | 304 | 304 | 0 | 0 | 0 |
+| w41-cn119-m6 | {2,5,8,9} | 304 | 304 | 0 | 0 | 0 |
+| w41-cn97-m20 | {0,8,14,19} | 304 | 304 | 0 | 0 | 0 |
+| w41-c88-m20 | {2,6,11,16} | 304 | 304 | 0 | 0 | 0 |
+| **total** | | **1,843** | **1,843** | **0** | **0** | **0** |
+
+Exactly 1,843 `REPAIRS2 <case>: <verdict>` lines in the pulled log; every one is
+UNSAT; no non-UNSAT verdict line exists. This matches the kernel's own SUMMARY
+block ("instances DECIDED this run: 7 (of 7)") and the parent's SSH read — **no
+discrepancy**.
+
+## Controls and the judging basis (spot re-judgement)
+
+The 1,843 UNSATs come from the control-validated generalised paritysplit machinery
+(`wave42/paritysplit_gen.py`); an UNSAT has no artefact to re-judge, so the closure
+rests on the control gate, which the laptop run passed in full (per its log):
+derivation asserts OK (padded proj-24, padded c88); machinery regression asserts
+reproducing the three known instances exactly (16 / 19 / 304 cases); CTRL-A1
+SAT + VERIFIED; CTRL-B SAT + VERIFIED; CTRL-A2 (the non-gating coeff-"2" restoring
+leg) SAT + VERIFIED.
+
+**Home spot re-judgement of the control artefacts (fresh `verify.py check`,
+exact over Q):** ctrl_a1 VERIFIED (rank 24, 0/729); ctrl_a2 VERIFIED (rank 24,
+0/729); ctrl_b VERIFIED (rank 23, 0/729). The machinery's SAT side is confirmed by
+the home judge; its UNSAT side is sound only under the validated encoder, scoped
+exactly as the kernel's own summary states it:
+
+> *each UNSAT excludes only that case's covering vector(s) for the freed terms on
+> that seed, coefficients {0,±1}, the other terms frozen.*
+
+## What was decided, per front
+
+- **Front 16 (off-support, Wave 40):** proj-24 minus term 0 — the campaign's only
+  off-support wrong=1 state (have +1 / want 0 at (5,8,4)) — cannot be repaired to
+  an exact rank-23 scheme by re-choosing the freed terms {0,1,3,13} over {0,±1}
+  under any of the 19 covering vectors. **DECIDED-CLOSED** at free-4 {0,±1}.
+- **Front 17 (wrong=2, Wave 41):** none of the six wrong=2 states (perminov_c88
+  minus15, kauers_2026 minus19, kauers_2026 minus22, cn119 minus6, cn97 minus20,
+  perminov_c88 minus20) can be repaired to an exact scheme by re-choosing their
+  freed terms over {0,±1} under any of their 304 covering vectors each. A SAT
+  would have been a rank-22 candidate; there is none by this move from these
+  states. **DECIDED-CLOSED** at free-4 {0,±1}.
+
+## Anatomy / where the repair line continues (failure rule)
+
+The closure is scoped, not general: it covers free-4 neighbourhoods, coefficients
+{0,±1}, the other terms frozen, on these seven states. The repair idea itself
+remains open at other settings already in the campaign's queue: the free-4
+instances of the 192 hinge wrong=1 states (newbasins2, FRONTIER front 21, Kaggle
+queue), free-5 repair instances (s3free5-class machinery), and wider coefficient
+sets. Nothing about this result bears on rank 22 over Q in general — the bound
+stands at 19 ≤ R ≤ 23, best known 23, no rank-22 candidate anywhere in the
+campaign to date.
