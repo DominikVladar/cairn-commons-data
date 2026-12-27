@@ -1,18 +1,21 @@
 {
- "checkedAt": "2026-12-26T13:15:52.323Z",
+ "checkedAt": "2026-12-26T21:56:42.046Z",
  "sources": {
   "covering-repository": {
-   "checkedAt": "2026-12-26T13:15:52.323Z",
+   "checkedAt": "2026-12-26T21:56:42.046Z",
    "ok": true,
    "parser": 3,
    "rev": "24119701",
    "rows": 9482,
-   "seconds": 1,
+   "seconds": 10,
    "warnings": []
   },
   "erdosproblems": {
+   "blocked": false,
    "checkedAt": "2026-12-26T13:15:52.323Z",
-   "ok": true,
+   "error": "https://raw.githubusercontent.com/teorth/erdosproblems/350b210f569a1dfc93ea1ba6a9d1ac02b44eab71/data/problems.yaml: HTTP 503",
+   "failedAt": "2026-12-26T21:56:42.046Z",
+   "ok": false,
    "parser": 1,
    "rev": "73d784cdcf6437a9f6964dbc903fcf424934d425",
    "rows": 1221,
@@ -20,27 +23,30 @@
    "warnings": []
   },
   "formal-conjectures": {
-   "checkedAt": "2026-12-26T13:15:52.323Z",
+   "checkedAt": "2026-12-26T21:56:42.046Z",
    "ok": true,
    "parser": 4,
-   "rev": "685248b9d6c7d694d8f07fa39723ebd7d4c32768",
+   "rev": "d3dbc6f0a6e87ee69238d653b045db30ca5a6c63",
    "rows": 1044,
-   "seconds": 1,
+   "seconds": 2,
    "warnings": [
     "FormalConjectures/ErdosProblems/1110.lean: Erdos1110.erdos_1110 not found among the categorised statements"
    ]
   },
   "optimization-constants": {
-   "checkedAt": "2026-12-26T13:15:52.323Z",
+   "checkedAt": "2026-12-26T21:56:42.046Z",
    "ok": true,
    "parser": 4,
-   "rev": "ad40c0f897cec38762d6f4980717d9ea52bd9bce",
+   "rev": "ce3f5bfc89f32f8264a8f468eabc867f92e5a777",
    "rows": 120,
-   "seconds": 15,
-   "warnings": []
+   "seconds": 66,
+   "warnings": [
+    "4a: https://raw.githubusercontent.com/teorth/optimizationproblems/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/4a.md: HTTP 503",
+    "19a: https://raw.githubusercontent.com/teorth/optimizationproblems/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/19a.md: HTTP 503"
+   ]
   },
   "palomar": {
-   "checkedAt": "2026-12-26T13:15:52.323Z",
+   "checkedAt": "2026-12-26T21:56:42.046Z",
    "ok": true,
    "parser": 1,
    "registry": {
@@ -48,7 +54,7 @@
     "results": 4677
    },
    "rows": 4677,
-   "seconds": 19,
+   "seconds": 23,
    "warnings": []
   }
  }
