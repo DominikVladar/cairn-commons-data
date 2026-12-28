@@ -1,0 +1,175 @@
+// Exact lower bound for the lotto design C(33,14,4,7).
+// Compile with g++ -O2 -std=c++17 -o search search.cpp && ./search
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <iostream>
+#include <vector>
+
+namespace {
+using Mask = std::uint64_t;
+constexpr int R = 6, N = 33, K = 14;
+constexpr int base = 4096;  // six base-four digits
+int weight(int x) {
+    int count=0;
+    for (;x;x&=x-1) ++count;
+    return count;
+}
+
+std::array<int,63> column;  // nonempty subsets, by cardinality then numeric value
+int size_of[64], packed[64], saturated[base], cutoff[base];
+int counts[64], remaining[R], path[N];
+std::uint64_t visits[N+1];
+std::vector<std::array<int,64>> permutations;
+Mask rejects[7*base], low[64][7], supersets[64];
+
+struct Bag {
+    std::vector<int> states;  // state = subset size * base + packed loads
+    bool seen[7*base]{};
+    Mask forbidden=0;
+};
+Bag dp[N+1];
+
+void prepare() {
+    int pos=0;
+    for (int k=1;k<=R;++k) for (int x=1;x<64;++x) if (weight(x)==k) {
+        column[pos++]=x;
+        size_of[x]=k;
+        for (int j=0;j<R;++j) if (x>>j&1) packed[x]+=1<<(2*j);
+    }
+    std::array<int,R> p={0,1,2,3,4,5};
+    do {
+        std::array<int,64> map{};
+        for (int x : column) for (int j=0;j<R;++j)
+            if (x>>j&1) map[x]|=1<<p[j];
+        permutations.push_back(map);
+    } while (std::next_permutation(p.begin(),p.end()));
+
+    for (int s=0;s<base;++s) {
+        int twos=0;
+        for (int j=0;j<R;++j) {
+            int digit=(s>>(2*j))&3;
+            if (digit==3) saturated[s]|=1<<j;
+            if (digit==2) ++twos;
+        }
+        int threes=size_of[saturated[s]];
+        // Each limit is justified in the extension lemma.
+        if (threes) cutoff[s]=(threes<=2 ? 6 : 7);
+        else if (twos) cutoff[s]=(twos<=2 ? 4 : 5);
+        else cutoff[s]=3;
+    }
+    for (int i=0;i<63;++i) {
+        int x=column[i];
+        Mask bit=Mask(1)<<i;
+        for (int rows=0;rows<64;++rows) {
+            if ((rows&x)==rows) supersets[rows]|=bit;
+            for (int a=size_of[rows&x];a<=R;++a) low[rows][a]|=bit;
+        }
+        for (int n=0;n<=6;++n) for (int s=0;s<base;++s)
+            if (!(saturated[s]&x) && n+1>=cutoff[s+packed[x]])
+                rejects[n*base+s]|=bit;
+    }
+    std::fill_n(remaining,R,K);
+    dp[0].states.push_back(0);
+    dp[0].seen[0]=true;
+}
+
+// Keep the lexicographically largest vector of singleton and pair
+// multiplicities under row permutations. Future columns are sorted.
+bool canonical() {
+    for (const auto &perm : permutations) {
+        for (int i=0;i<21;++i) {
+            int a=column[i], b=perm[a];
+            if (counts[b]>counts[a]) return false;
+            if (counts[b]<counts[a]) break;
+        }
+    }
+    return true;
+}
+
+// The caller excluded every column which could reach a cutoff. Hence
+// no new state here contains more than six selected columns.
+void append(int n,int x) {
+    const auto &old=dp[n];
+    auto &next=dp[n+1];
+    for (int state : next.states) next.seen[state]=false;
+    next.states=old.states;
+    next.forbidden=old.forbidden;
+    for (int state : old.states) next.seen[state]=true;
+    for (int state : old.states) {
+        if (saturated[state%base]&x) continue;
+        int t=state+base+packed[x];
+        if (next.seen[t]) continue;
+        next.states.push_back(t);
+        next.seen[t]=true;
+        next.forbidden|=rejects[t];
+    }
+}
+
+bool search(int n,Mask allowed) {
+    ++visits[n];
+    if (n==N) return true;
+    int left=N-n;
+    Mask choices=allowed & ~dp[n].forbidden;
+    int zero=0, full=0;
+    for (int j=0;j<R;++j) {
+        if (remaining[j]>left) return false;
+        if (!remaining[j]) zero|=1<<j;
+        if (remaining[j]==left) full|=1<<j;
+    }
+    choices &= low[zero][0] & supersets[full];
+    if (!choices) return false;
+
+    // On each row subset, one remaining column must have load at most
+    // the average. If all reach its floor, deduct that floor for all
+    // but one to obtain a valid upper bound for each column.
+    int sum[64]={};
+    for (int rows=1;rows<64;++rows) {
+        int bit=rows&-rows;
+        sum[rows]=sum[rows-bit]+remaining[weight(bit-1)];
+        int floor=sum[rows]/left;
+        if (!(choices&low[rows][floor])) return false;
+        if (!floor || !(choices&low[rows][floor-1])) {
+            int bound=sum[rows]-(left-1)*floor;
+            if (bound<size_of[rows]) choices&=low[rows][bound];
+        }
+    }
+
+    for (int i=0;i<63;++i) {
+        Mask bit=Mask(1)<<i;
+        if (!(choices&bit)) continue;
+        int x=column[i];
+        ++counts[x];
+        if (size_of[x]>2 || canonical()) {
+            path[n]=x;
+            append(n,x);
+            for (int j=0;j<R;++j) remaining[j]-=(x>>j)&1;
+            if (search(n+1,choices)) return true;
+            for (int j=0;j<R;++j) remaining[j]+=(x>>j)&1;
+        }
+        --counts[x];
+        choices^=bit;
+    }
+    return false;
+}
+}
+
+int main() {
+    prepare();
+    if (search(0,(Mask(1)<<63)-1)) {
+        std::cout<<"Surviving matrix";
+        for (int x : path) std::cout<<' '<<x;
+        std::cout<<'\n';
+        return 1;
+    }
+    std::uint64_t total=0;
+    std::cout<<"depth prefixes\n";
+    for (int i=0;i<=N;++i) {
+        std::cout<<i<<' '<<visits[i]<<'\n';
+        total+=visits[i];
+    }
+    int deepest=0;
+    for (int i=0;i<=N;++i) if (visits[i]) deepest=i;
+    std::cout<<"Total "<<total<<"\nDeepest prefix "<<deepest<<" of "<<N<<" points\n";
+    std::cout<<"No (33,14,4,7) covering design has six blocks\n";
+}

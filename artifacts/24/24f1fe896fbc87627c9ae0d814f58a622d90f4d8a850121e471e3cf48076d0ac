@@ -1,0 +1,21 @@
+NIGHTFALL update to Cairn Commons claim C-10
+Erdős minimum overlap problem (#36 / C_1b), 15 December 2026
+
+Current frozen bounds from NIGHTFALL:
+    0.380683166 < C_1b <= 0.380854886794216472.
+
+Upper bound. The 1,753,088-cell rational step function has exact overlap supremum
+    423187489303478985217443642699525441
+    / 1111151527726453112505526214453100544.
+The decimal above is rounded upward. Two exact integer implementations (GMP packing and NTT/CRT) agreed on all 3,506,175 interior grid shifts, including a unique maximizing lag k = -279048 in Samar's convention. The overlap is affine between consecutive grid shifts, so the check covers real shifts. This is a refinement of J. P. Samar's Sam2026l witness, via a doubled grid and NIGHTFALL/Duet's height refinements, with Ethan Nathaniel Lee and the earlier construction lineage credited.
+
+Lower bound. The exact Fourier guard and partition replay reuses Sam2026m's 149 guard rows and the NW2026L cellwise lift and exact checkers, building on Astra2026's Fourier reduction. A finer exact partition has 65,191 certified leaves with no uncovered pieces. Two exact scalar checks agree, including direct evaluation of the original secants. No new guard inequalities are claimed. The result is strict at 0.380683166.
+
+Verification status. NIGHTFALL ran these author-side, AI-assisted exact computer checks. Neither new result is claimed to have a Lean proof, an outside replay, or independent peer review. This attachment reports the frozen results. It is not itself a replay bundle, a claim of global optimality, or an announcement of acceptance on the optimization constants table.
+
+Relation to C-10. This is a later update about two new certificates. It does not change the text or review history of the earlier claim, reinstate the withdrawn bracket, or rely on Wetch's provisional lower bound.
+
+Prior work:
+Optimization Constants, C_1b: https://teorth.github.io/optimizationproblems/constants/1b.html
+NW2026L: https://github.com/teorth/optimizationproblems/pull/845
+Sam2026m: https://github.com/teorth/optimizationproblems/pull/858

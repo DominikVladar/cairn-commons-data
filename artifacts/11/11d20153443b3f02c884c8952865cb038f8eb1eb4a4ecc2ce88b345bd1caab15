@@ -1,0 +1,211 @@
+"""Common-utility equity-premium check. Python 3.10+, stdlib.
+
+Run `python common_robust.py --download` (HTTPS, in memory) or
+`python common_robust.py JSTdatasetR6.xlsx` for an offline copy of the same vintage.
+The downloader is explicit. The SHA-256 check precedes XML parsing.
+
+Data from https://www.macrohistory.net/database/ (JST release 6).
+Data remain under CC BY-NC-SA 4.0. No observations are distributed here.
+Òscar Jordà, Moritz Schularick, and Alan M. Taylor. 2017.
+“Macrofinancial History and the New Business Cycle Facts.” NBER Macroeconomics
+Annual 2016, volume 31, edited by Martin Eichenbaum and Jonathan A. Parker.
+Chicago: University of Chicago Press.
+Òscar Jordà, Katharina Knoll, Dmitry Kuvshinov, Moritz Schularick, and
+Alan M. Taylor. 2019. “The Rate of Return on Everything, 1870–2015.”
+Quarterly Journal of Economics, 134(3), 1225–1298.
+"""
+import hashlib
+from fractions import Fraction as Q
+from math import isqrt
+from io import BytesIO
+from pathlib import Path
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from zipfile import ZipFile
+
+URL = "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx?t=1763503850"
+SHA = "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d"
+
+
+def panel(raw):
+    if hashlib.sha256(raw).hexdigest() != SHA:
+        raise ValueError("Unexpected workbook. Use the specified JST R6 vintage.")
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    data = {}
+    flagged = set()
+    with ZipFile(BytesIO(raw)) as archive:
+        strings = ["".join(x.itertext()) for x in ET.fromstring(archive.read("xl/sharedStrings.xml"))]
+        with archive.open("xl/worksheets/sheet1.xml") as sheet:
+            for _, row in ET.iterparse(sheet):
+                if row.tag != ns + "row":
+                    continue
+                vals = {}
+                for cell in row.iterfind(ns + "c"):
+                    text = cell.findtext(ns + "v")
+                    if text is not None:
+                        col = cell.get("r").rstrip("0123456789")
+                        vals[col] = strings[int(text)] if cell.get("t") == "s" else text
+                row.clear()
+                if vals.get("A") == "year":
+                    cols = {v: k for k, v in vals.items()}
+                elif vals:
+                    key = (vals[cols["iso"]], int(vals[cols["year"]]))
+                    if 1950 <= key[1] <= 2019 and Q(vals.get(cols["eq_tr_interp"],"0")):
+                        flagged.add(key)
+                    if key in data:
+                        raise ValueError("Duplicate country-year")
+                    data[key] = tuple(Q(vals[cols[k]]) if cols[k] in vals else None
+                                      for k in ("rconsbarro", "cpi", "eq_tr", "bill_rate"))
+    if flagged != {("PRT", t) for t in (1975, 1976, 1977)}:
+        raise ValueError("Unexpected interpolation flags")
+    return data
+
+
+def rows(data, iso, start, end):
+    obs = []
+    for t in range(start, end + 1):
+        c, p, e, b = data[iso, t]
+        d, q = data[iso, t - 1][:2]
+        if None in (c, p, e, b, d, q):
+            continue
+        if min(c, p, d, q) <= 0:
+            raise ValueError("Expected positive indices")
+        obs.append((d, c, 100 * (e - b) * q / p))
+    return obs
+
+
+def minimize(obs, y, cap=10):
+    # x in percentage points. q[j] = u'(level[j])/u'(level[j+1]).
+    levels = sorted({v for d, c, x in obs for v in (c, d)})
+    high = [(b/a)**cap for a, b in zip(levels, levels[1:])]
+    low = [Q(1)] * len(high)
+    touched = [[] for _ in high]
+    terms = []
+    for d, c, x in obs:
+        i, k = levels.index(d), levels.index(c)
+        power = 1 if k < i else -1
+        js = range(min(i,k), max(i,k))
+        terms.append((power, js, x))
+        for j in js:
+            touched[j].append((power, js, x))
+
+    def bounds(s, js, x, skip=None):
+        a = b = x - y
+        for k in js:
+            if k != skip:
+                a *= low[k] ** s
+                b *= high[k] ** s
+        return min(a,b), max(a,b)
+
+    # F(q) = sum_t (X_t - y) w_t. Fix one coordinate globally at a time.
+    # With others held fixed, F = A*q + B/q + constant, q in [1,U].
+    active = set(range(len(high)))
+    while active:
+        old = len(active)
+        for j in sorted(active):
+            a = A = b = B = Q(0)
+            for s, js, x in touched[j]:
+                lo, hi = bounds(s, js, x, skip=j)
+                if s == 1:
+                    a += lo
+                    A += hi
+                else:
+                    b += lo
+                    B += hi
+            U = high[j]
+            # (F(q) - F(v)) = (q-v)*(A_actual - B_actual/(q*v))
+            if a >= max(B, B/U):
+                high[j] = low[j]
+            elif A <= min(b/U, b/U**2):
+                low[j] = high[j]
+            else:
+                continue
+            active.remove(j)
+        if len(active) == old:
+            break
+
+    # Any coordinates left must separate, each with a strict interior
+    # minimizer. Check both facts explicitly. Otherwise fail closed.
+    residual = Q(0)
+    coeff = {j: {1: Q(0), -1: Q(0)} for j in active}
+    for s, js, x in terms:
+        free = active.intersection(js)
+        if len(free) > 1:
+            raise ArithmeticError("Unresolved interaction")
+        if free:
+            j, = free
+            coeff[j][s] += bounds(s, js, x, skip=j)[0]
+        else:
+            residual += bounds(s, js, x)[0]
+    scale = 10**18
+    for j in active:
+        A, B = coeff[j][1], coeff[j][-1]
+        if not (0 < A < B < A*high[j]**2):
+            raise ArithmeticError("Interior minimum not certified")
+        # A*q + B/q has minimum 2 sqrt(A*B) at sqrt(B/A).
+        z = 4*A*B*scale**2
+        residual += Q(isqrt(z.numerator // z.denominator), scale)
+    return residual, residual + Q(len(active), scale), len(active)
+
+
+def check(data, iso, start, end, millionths, box):
+    obs = rows(data, iso, start, end)
+    lo = Q(millionths, 10**6)
+    hi = Q(millionths+1, 10**6)
+    lower, _, n = minimize(obs, lo)
+    _, upper, m = minimize(obs, hi)
+    if not (lower > 0 > upper and n == m):
+        raise ArithmeticError("Common-utility check failed")
+    def independent(y):
+        return sum(min(x-y, (x-y)*(d/c)**10) for d,c,x in obs)
+    if not independent(Q(box,10**6)) > 0 > independent(Q(box+1,10**6)):
+        raise ArithmeticError("Independent-weight check failed")
+    print(iso, start, end, len(obs), f"{box/10**6:.6f} {float(lo):.6f}", n)
+
+
+def report(data):
+    # The integers below are proposed brackets. check() proves every one
+    # from the original data with strict sign tests and rational arithmetic.
+    expected = {
+        "AUS": (5112190,5002896), "BEL": (4951416,4893458),
+        "CHE": (7348274,7213520), "DEU": (6955902,6865590),
+        "DNK": (6041467,5496976), "ESP": (5478270,5074008),
+        "FIN": (8111137,7556464), "FRA": (3405756,3396727),
+        "GBR": (6616013,6419596), "ITA": (2522153,2211907),
+        "JPN": (3253708,3201828), "NLD": (6646468,6473968),
+        "NOR": (5853164,5638545), "PRT": (360739,-435577),
+        "SWE": (8969569,8677556), "USA": (6276300,6154084)}
+    present = {k for k,t in data if t == 1950 and rows(data,k,1950,2019)}
+    if set(expected) != present:
+        raise ArithmeticError("Panel coverage changed")
+    print("Strict lower endpoints in pp. Add 0.000001 pp for strict upper endpoints.")
+    print("ISO start end count independent common free-coordinates-at-each-test")
+    for k in sorted(expected):
+        check(data, k, 1950, 2019, *expected[k])
+    print("Portuguese sensitivity excluding the flagged equity returns only")
+    reduced = data.copy()
+    for t in (1975, 1976, 1977):
+        c, p, e, b = data["PRT", t]
+        reduced["PRT", t] = (c, p, None, b)
+    check(reduced, "PRT", 1950, 2019, 3455600, 3077627)
+    print("Additional US samples")
+    for start, end, bound, box in [(1889,1978,4176399,3198961),
+                                   (1950,1984,5330814,5157448),
+                                   (1985,2019,7202114,7134659),
+                                   (1950,2020,6387194,6247054),
+                                   (1872,2020,4351740,3687702)]:
+        check(data, "USA", start, end, bound, box)
+
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("Use --download or provide the local R6 .xlsx path")
+    if sys.argv[1] == "--download":
+        req = urllib.request.Request(URL, headers={"User-Agent": "Cairn-research/1.0 (https://cairn-commons.com/problems/equity-premium-puzzle)"})
+        with urllib.request.urlopen(req, timeout=60) as source:
+            raw = source.read(20_000_000)
+    else:
+        raw = Path(sys.argv[1]).read_bytes()
+    report(panel(raw))

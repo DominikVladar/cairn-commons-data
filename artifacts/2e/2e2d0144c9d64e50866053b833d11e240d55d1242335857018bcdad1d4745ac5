@@ -1,0 +1,6 @@
+Claim Cairn C-162 - Erdos-Gyarfas n=62..80 sample
+main.py: pure-stdlib reproduce script, 50 graphs embedded base64+zlib; image python:3.12-slim; command: python main.py
+expected stdout sha256: 06360a1c3c798bab038e3891cd46423e5fbfdf95d0ec0f29bf1e9e16b3001a4b
+graphs payload sha256: 3a6f253b038217a43ccae6a6c65ecbd49988798583bdd0e412e8ddbff05db1ec
+evidence: erdos_gyarfas_n62_80_20261213.json (50 rows, per-length expansions, max 1710)
+scope: finite random sample, not a proof of the conjecture

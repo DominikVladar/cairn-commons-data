@@ -1,0 +1,398 @@
+"""Equity pricing under a risk aversion cap. Python 3.12, standard library.
+Companion to Cairn Commons C-155 and C-158, including the US cap calculation.
+Generated with OpenAI Codex (GPT-6). Independent GPT-6.3 Astra review.
+The checks require assertions. Do not use -O. The displayed decimals are rounded.
+
+Run `python equity_study.py --download` (HTTPS, in memory) or
+`python equity_study.py JSTdatasetR6.xlsx` for an offline copy of the same vintage.
+The downloader is explicit. The SHA-256 check precedes XML parsing.
+
+Data from https://www.macrohistory.net/database/ (JST release 6).
+Data remain under CC BY-NC-SA 4.0. No observations are distributed here.
+Òscar Jordà, Moritz Schularick, and Alan M. Taylor. 2017.
+“Macrofinancial History and the New Business Cycle Facts.” NBER Macroeconomics
+Annual 2016, volume 31, edited by Martin Eichenbaum and Jonathan A. Parker.
+Chicago: University of Chicago Press.
+Òscar Jordà, Katharina Knoll, Dmitry Kuvshinov, Moritz Schularick, and
+Alan M. Taylor. 2019. “The Rate of Return on Everything, 1870–2015.”
+Quarterly Journal of Economics, 134(3), 1225–1298.
+"""
+import hashlib
+from fractions import Fraction as Q
+from math import isqrt, prod
+from io import BytesIO
+from pathlib import Path
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from zipfile import ZipFile
+
+URL = "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx?t=1763503850"
+SHA = "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d"
+
+
+def panel(raw):
+    if hashlib.sha256(raw).hexdigest() != SHA:
+        raise ValueError("Unexpected workbook. Use the specified JST R6 vintage.")
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    data = {}
+    flagged = set()
+    with ZipFile(BytesIO(raw)) as archive:
+        strings = ["".join(x.itertext()) for x in ET.fromstring(archive.read("xl/sharedStrings.xml"))]
+        with archive.open("xl/worksheets/sheet1.xml") as sheet:
+            for _, row in ET.iterparse(sheet):
+                if row.tag != ns + "row":
+                    continue
+                vals = {}
+                for cell in row.iterfind(ns + "c"):
+                    text = cell.findtext(ns + "v")
+                    if text is not None:
+                        col = cell.get("r").rstrip("0123456789")
+                        vals[col] = strings[int(text)] if cell.get("t") == "s" else text
+                row.clear()
+                if vals.get("A") == "year":
+                    cols = {v: k for k, v in vals.items()}
+                elif vals:
+                    key = (vals[cols["iso"]], int(vals[cols["year"]]))
+                    if 1950 <= key[1] <= 2019 and Q(vals.get(cols["eq_tr_interp"],"0")):
+                        flagged.add(key)
+                    if key in data:
+                        raise ValueError("Duplicate country-year")
+                    data[key] = tuple(Q(vals[cols[k]]) if cols[k] in vals else None
+                                      for k in ("rconsbarro", "cpi", "eq_tr", "bill_rate"))
+    if flagged != {("PRT", t) for t in (1975, 1976, 1977)}:
+        raise ValueError("Unexpected interpolation flags")
+    return data
+
+
+def rows(data, iso, start, end):
+    obs = []
+    for t in range(start, end + 1):
+        c, p, e, b = data[iso, t]
+        d, q = data[iso, t - 1][:2]
+        if None in (c, p, e, b, d, q):
+            continue
+        if min(c, p, d, q) <= 0:
+            raise ValueError("Expected positive indices")
+        obs.append((d, c, 100 * (e - b) * q / p))
+    return obs
+
+
+def minimize(obs, y, cap=10):
+    # x in percentage points. q[j] = u'(level[j])/u'(level[j+1]).
+    levels = sorted({v for d, c, x in obs for v in (c, d)})
+    high = [(b/a)**cap for a, b in zip(levels, levels[1:])]
+    low = [Q(1)] * len(high)
+    touched = [[] for _ in high]
+    terms = []
+    for d, c, x in obs:
+        i, k = levels.index(d), levels.index(c)
+        power = 1 if k < i else -1
+        js = range(min(i,k), max(i,k))
+        terms.append((power, js, x))
+        for j in js:
+            touched[j].append((power, js, x))
+
+    def bounds(s, js, x, skip=None):
+        a = b = x - y
+        for k in js:
+            if k != skip:
+                a *= low[k] ** s
+                b *= high[k] ** s
+        return min(a,b), max(a,b)
+
+    # F(q) = sum_t (X_t - y) w_t. Fix one coordinate globally at a time.
+    # With others held fixed, F = A*q + B/q + constant, q in [1,U].
+    active = set(range(len(high)))
+    while active:
+        old = len(active)
+        for j in sorted(active):
+            a = A = b = B = Q(0)
+            for s, js, x in touched[j]:
+                lo, hi = bounds(s, js, x, skip=j)
+                if s == 1:
+                    a += lo
+                    A += hi
+                else:
+                    b += lo
+                    B += hi
+            U = high[j]
+            # (F(q) - F(v)) = (q-v)*(A_actual - B_actual/(q*v))
+            if a >= max(B, B/U):
+                high[j] = low[j]
+            elif A <= min(b/U, b/U**2):
+                low[j] = high[j]
+            else:
+                continue
+            active.remove(j)
+        if len(active) == old:
+            break
+
+    # Any coordinates left must separate, each with a strict interior
+    # minimizer. Check both facts explicitly. Otherwise fail closed.
+    residual = Q(0)
+    coeff = {j: {1: Q(0), -1: Q(0)} for j in active}
+    for s, js, x in terms:
+        free = active.intersection(js)
+        if len(free) > 1:
+            raise ArithmeticError("Unresolved interaction")
+        if free:
+            j, = free
+            coeff[j][s] += bounds(s, js, x, skip=j)[0]
+        else:
+            residual += bounds(s, js, x)[0]
+    scale = 10**18
+    for j in active:
+        A, B = coeff[j][1], coeff[j][-1]
+        if not (0 < A < B < A*high[j]**2):
+            raise ArithmeticError("Interior minimum not certified")
+        # A*q + B/q has minimum 2 sqrt(A*B) at sqrt(B/A).
+        z = 4*A*B*scale**2
+        residual += Q(isqrt(z.numerator // z.denominator), scale)
+    return residual, residual + Q(len(active), scale), len(active)
+
+
+def check(data, iso, start, end, millionths, box):
+    obs = rows(data, iso, start, end)
+    lo = Q(millionths, 10**6)
+    hi = Q(millionths+1, 10**6)
+    lower, _, n = minimize(obs, lo)
+    _, upper, m = minimize(obs, hi)
+    if not (lower > 0 > upper and n == m):
+        raise ArithmeticError("Common-utility check failed")
+    def independent(y):
+        return sum(min(x-y, (x-y)*(d/c)**10) for d,c,x in obs)
+    if not independent(Q(box,10**6)) > 0 > independent(Q(box+1,10**6)):
+        raise ArithmeticError("Independent-weight check failed")
+    print(iso, start, end, len(obs), f"{box/10**6:.6f} {float(lo):.6f}", n)
+
+
+def report(data):
+    # The integers below are proposed brackets. check() proves every one
+    # from the original data with strict sign tests and rational arithmetic.
+    expected = {
+        "AUS": (5112190,5002896), "BEL": (4951416,4893458),
+        "CHE": (7348274,7213520), "DEU": (6955902,6865590),
+        "DNK": (6041467,5496976), "ESP": (5478270,5074008),
+        "FIN": (8111137,7556464), "FRA": (3405756,3396727),
+        "GBR": (6616013,6419596), "ITA": (2522153,2211907),
+        "JPN": (3253708,3201828), "NLD": (6646468,6473968),
+        "NOR": (5853164,5638545), "PRT": (360739,-435577),
+        "SWE": (8969569,8677556), "USA": (6276300,6154084)}
+    present = {k for k,t in data if t == 1950 and rows(data,k,1950,2019)}
+    if set(expected) != present:
+        raise ArithmeticError("Panel coverage changed")
+    print("Strict lower endpoints in pp. Add 0.000001 pp for strict upper endpoints.")
+    print("ISO start end count independent common free-coordinates-at-each-test")
+    for k in sorted(expected):
+        check(data, k, 1950, 2019, *expected[k])
+    print("Portuguese sensitivity excluding the flagged equity returns only")
+    reduced = data.copy()
+    for t in (1975, 1976, 1977):
+        c, p, e, b = data["PRT", t]
+        reduced["PRT", t] = (c, p, None, b)
+    check(reduced, "PRT", 1950, 2019, 3455600, 3077627)
+    print("Additional US samples")
+    for start, end, bound, box in [(1889,1978,4176399,3198961),
+                                   (1950,1984,5330814,5157448),
+                                   (1985,2019,7202114,7134659),
+                                   (1950,2020,6387194,6247054),
+                                   (1872,2020,4351740,3687702)]:
+        check(data, "USA", start, end, bound, box)
+
+
+
+
+def timing(data):
+    # For a trial gap y, minimize (X-y) times a weight in the allowed interval.
+    # Sorting both X and growth in increasing order gives an optimal pairing.
+    def example(iso, start=1950, end=2019):
+        sample=rows(data,iso,start,end)
+        x=sorted(r for d,c,r in sample)
+        t=sorted(((d/c)**10 for d,c,r in sample),reverse=True)
+        lower=[min(Q(1),v) for v in t]
+        upper=[max(Q(1),v) for v in t]
+        n=len(x)
+        def ratio(w):
+            return sum(a*b for a,b in zip(x,w))/sum(w)
+        # Each possible optimal cutoff occurs in this list.
+        gaps=[ratio(upper[:j]+lower[j:]) for j in range(n+1)]
+        value=min(gaps)
+        assert sum(min((a-value)*u,(a-value)*l) for a,u,l in zip(x,upper,lower))==0
+        print(iso,start,end,n,'%.9f'%float(value))
+        if (iso,start,end)==('USA',1950,2019):
+            w=upper[:36]+lower[36:]
+            ex=sum(x)/n
+            vx=sum((a-ex)**2 for a in x)/n
+            v=sum(a*a for a in w)/sum(w)
+            assert all((a-v)**2>=max((l-v)**2,(u-v)**2)
+                       for a,l,u in zip(w,lower,upper))
+            cv2=v*n/sum(w)-1
+            assert cv2>0 and ex>0 and ex**2>vx*cv2
+            print('US mean, required CV, maximum CV, covariance bound',
+                  float(ex),float(ex**2/vx)**0.5,float(cv2)**0.5,
+                  float(ex)-float(vx*cv2)**0.5)
+        return value
+    print('ISO start end count permutation-minimum-pp')
+    vals={k:example(k) for k in sorted({key[0] for key in data}) if rows(data,k,1950,2019)}
+    assert len(vals)==16 and {k for k,v in vals.items() if v<=0}=={'ITA','PRT'}
+    for a,b in [(1889,1978),(1950,1984),(1985,2019)]:
+        example('USA',a,b)
+
+
+if not __debug__:
+    raise RuntimeError("Assertions required")
+
+N, E, S = 30, 67257940266, 10**25
+
+def bound_power(g, h, up):
+    # Enclose g^(h/2^N). Append one binary digit at a time from the right.
+    a = Q(1)
+    for j in range(N):
+        z = (a*g if h >> j & 1 else a)*S*S
+        a = Q(isqrt(z.numerator // z.denominator) + up, S)
+    z = a * g**(h >> N) * S
+    return Q(z.numerator // z.denominator + up, S)
+
+def audit(data, joint=False):
+    exponent = 129597339120 if joint else E
+    obs = []
+    for year in range(1950,2020):
+        a,p = data['USA',year-1][:2]
+        b,q,e,r = data['USA',year]
+        obs.append((a,b,100*(e-r)*p/q,(1+r)*p/q))
+    c = sorted({l for a,b,x,r in obs for l in (a,b)})
+    assert min(c)>0 and all(r>0 for a,b,x,r in obs)
+    assert sum(x for a,b,x,r in obs) > 0  # At all q = 1 the spread has positive sign.
+    g = [b/a for a,b in zip(c,c[1:])]
+    rows = []
+    for a,b,x,r in obs:
+        i,j = sorted([c.index(a),c.index(b)])
+        rows.append((set(range(i,j)),1 if a>b else -1,x,r))
+    L = [bound_power(z,exponent,0) for z in g]
+    H = [bound_power(z,exponent+1,1) for z in g]
+    assert all(1<l<h for l,h in zip(L,H))
+    lo,hi = [Q(1)]*len(g),H[:]
+
+    def span(js,sign,coef):
+        u,v = (coef * prod(box[t]**sign for t in js) for box in (lo,hi))
+        return min(u,v),max(u,v)
+
+    assert len(rows)==len(g)==70
+    free = set(range(len(g)))
+    mu = Q(0)
+    if joint:
+        js,s,x0,r0=rows[2003-1950]
+        j0, = js
+        assert s==-1 and x0>0 and sum(j0 in t[0] for t in rows)==1
+        mu=x0/r0
+        free.remove(j0)
+    saturated = set()
+    while free:
+        before = len(free)
+        for j in sorted(free):
+            a=A=b=B=Q(0)
+            for js,s,x,r in rows:
+                if j not in js:
+                    continue
+                v,V = span(js-{j},s,x-mu*r)
+                if s==1:
+                    a+=v
+                    A+=V
+                else:
+                    b+=v
+                    B+=V
+            # Strict signs hold simultaneously for all caps in the bracket.
+            if a>max(B,B/H[j]):
+                hi[j]=Q(1)
+            elif A<min(b/L[j],b/H[j]**2):
+                lo[j]=L[j]
+                saturated.add(j)
+            else:
+                continue
+            free.remove(j)
+        assert len(free)<before, ("no decision",sorted(free))
+    # The corner for the forced bands works throughout the bracket.
+    def interval(which):
+        terms = [span(js,s,(x,r,x-mu*r)[which]) for js,s,x,r in rows]
+        return tuple(map(sum,zip(*terms)))
+    zero=set(range(len(g)))-saturated
+    if joint:
+        zero.remove(j0)
+        assert len(saturated) == 13 and len(zero) == 56
+        lo[j0],hi[j0]=L[j0],H[j0]
+        left=interval(0)
+        lo[j0]=hi[j0]=Q(1)
+        right=interval(0)
+        assert left[1]<-12 and right[0]>5
+        print("2003 band",j0,"multiplier",float(mu),"F at both extremes",
+              float(left[1]),float(right[0]))
+    else:
+        l,h=interval(1)
+        beta_lo,beta_hi=len(rows)/h,len(rows)/l
+        assert len(saturated)==45
+        assert Q('1.60875322') < beta_lo <= beta_hi < Q('1.60875324')
+        print("limiting bill beta interval (rounded displays)",float(beta_lo),float(beta_hi))
+    # A forced jump in relative risk aversion would preclude C² attainment.
+    jump=next(i for i in saturated if i+1 in zero or i-1 in zero)
+    ends=[]
+    for v in (exponent,exponent+1):
+        for j in saturated:
+            lo[j],hi[j]=[bound_power(g[j],v,up) for up in (0,1)]
+        ends.append(tuple(z+len(rows)*mu for z in interval(2)))
+    assert ends[0][0]>0>ends[1][1]
+    print("joint",joint,"cap endpoints",exponent,exponent+1,"over",2**N)
+    print("minimum objective (rounded displays)",[(float(l),float(h)) for l,h in ends])
+    print("forced at cap, zero, example cap band next to zero:",len(saturated),len(zero),jump)
+
+def crra(data):
+    years=range(1950,2020)
+    x,u,X,R={},{},{},{}
+    for t in years:
+        a,p=data['USA',t-1][:2]
+        b,q,e,r=data['USA',t]
+        x[t]=a/b
+        X[t]=100*(e-r)*p/q
+        R[t]=(1+r)*p/q
+        u[t]=X[t]*(x[t]-1 if X[t]>=0 else 1-1/x[t])
+    def upper(z):
+        v=-z*S
+        return - (v.numerator//v.denominator)
+    for h in range(0,200,5):
+        assert sum(upper(max(u[t]*x[t]**h,u[t]*x[t]**(h+5))) for t in years)<0
+    m=x[1974]
+    assert m==max(x.values()) and u[1974]<0
+    assert upper(u[1974])+sum(upper(u[t]*(x[t]/m)**200) for t in years if u[t]>0)<0
+    h=177755537732
+    totals=[]
+    bills=[Q(0),Q(0)]
+    for v in (h,h+1):
+        terms=[]
+        for t in years:
+            pair=[bound_power(x[t],v,j) for j in (0,1)]
+            terms.append(sorted(X[t]*z for z in pair))
+            if v==h:
+                both=pair+[bound_power(x[t],v+1,j) for j in (0,1)]
+                bills[0]+=R[t]*min(both)
+                bills[1]+=R[t]*max(both)
+        totals.append(tuple(map(sum,zip(*terms))))
+    assert totals[0][0]>0>totals[1][1]
+    print('CRRA: negative derivative, unique root between',h,h+1,'over',2**N)
+    assert Q('1.15099')<70/bills[1]<=70/bills[0]<Q('1.151')
+    print('CRRA bill beta (rounded displays)',float(70/bills[1]),float(70/bills[0]))
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("Use --download or provide the local R6 .xlsx path")
+    if sys.argv[1] == "--download":
+        req = urllib.request.Request(URL, headers={"User-Agent": "Cairn-research/1.0 (https://cairn-commons.com/problems/equity-premium-puzzle)"})
+        with urllib.request.urlopen(req, timeout=60) as source:
+            raw = source.read(20_000_000)
+    else:
+        raw = Path(sys.argv[1]).read_bytes()
+    data = panel(raw)
+    timing(data)
+    report(data)
+    audit(data)
+    audit(data, True)
+    crra(data)

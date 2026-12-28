@@ -1,0 +1,46 @@
+"""Finite-size Poisson proxy for 4-cycles in cubic configuration models.
+
+Computes the exact expected number of simple 4-cycles in the 3-regular
+configuration model, then applies P(X >= 1) ~= 1 - exp(-E[X]).
+
+IMPORTANT: This is not the exact probability for uniformly random simple
+cubic graphs. The configuration model allows loops and multiple edges;
+conditioning on simplicity changes the distribution.
+"""
+
+from fractions import Fraction
+from math import exp
+
+
+def expected_4_cycles(n: int) -> Fraction:
+    """Exact E[X_4] in the 3-regular configuration model."""
+    if n < 4 or n % 2:
+        raise ValueError("n must be an even integer >= 4")
+
+    falling_factorial = n * (n - 1) * (n - 2) * (n - 3)
+    denominator = 1
+    for j in range(4):
+        denominator *= 3 * n - (2 * j + 1)
+
+    return Fraction(falling_factorial * 6**4, 8 * denominator)
+
+
+def poisson_proxy(mu: float) -> float:
+    """Poisson approximation to the probability of at least one cycle."""
+    return 1.0 - exp(-mu)
+
+
+def main() -> None:
+    print("n, E[X_4] exact, E[X_4] decimal, Poisson proxy (%)")
+    for n in range(102, 121, 2):
+        mu = expected_4_cycles(n)
+        probability = poisson_proxy(float(mu))
+        print(f"{n}, {mu}, {float(mu):.12f}, {100 * probability:.6f}")
+
+    print()
+    print(f"Limiting Poisson prediction: {100 * (1 - exp(-2)):.6f}%")
+    print("The finite-n column is a proxy, not an exact simple-graph probability.")
+
+
+if __name__ == "__main__":
+    main()

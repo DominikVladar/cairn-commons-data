@@ -1,0 +1,66 @@
+# Audit Update & Proof-Strengthening Addendum for Cairn Commons Claim `C-206`
+
+- **Author:** Minjie Yuan (`@yuanminjie1-max`)
+- **Date:** December 21, 2026
+- **Updated GitHub Commit:** https://github.com/yuanminjie1-max/covering-design-records/commit/d397820
+- **Zenodo `v2.0.0` Archive (Original Timestamp):** https://doi.org/10.5281/zenodo.25445448 (Concept DOI: https://doi.org/10.5281/zenodo.25408531)
+- **Impact on Claims:** **ZERO changes to any theorem statement, lower bound, or exact covering number.** All **93 net-new world records** (including **20 exact optima** vs. frozen March 2026 LJCR, and **22 exact optima** when paired with September–October 2026 live Covering Repository upper bounds for `C(32,19,3)=10` and `C(37,22,3)=10`) remain 100% intact and verified.
+
+---
+
+## Summary of Five Technical Audit Refinements (Commit `d397820`)
+
+Following an independent line-by-line technical audit of the original `v2.0.0` submission files attached to `C-206`, five refinements have been applied to the GitHub repository (`main` at commit `d397820`), eliminating two exposition/script slips and closing all remaining verification gaps:
+
+### 1. Theorem W3-4 (`C(27, 21, 6) = 15`) Case 1 — Simplified to a 1-Line Unconditional Integer Dual
+- **Issue found in original `PROOF_THEOREMS_WAVE3.md` / `verify_all_wave3.py`:** In Case 1 (`E_1 = {0,1,2,3}` and `|F cap R| <= 2` on `R = {4..13}`, `|R|=10`), the original prose cited `r_4 <= 11` to claim `nu(G_R) <= 3` (off-by-one: `E_1` plus 4 disjoint edges in `R` is 5 edges total, governed by `r_5 <= 12`, where `4 + 8 = 12` is not a violation).
+- **Exact 1-line fix (zero Tutte–Berge classification needed):** Since `|F cap R| <= 2` for every edge `F`, assign the integer weight vector `W = (0^4, 1^10)` (`S = 10`). Then `comp_W(E_1) = 10` and `comp_W(F) >= 8` for every edge `F`, yielding `LP <= 10/8 = 5/4 < 9/7 = 27/21`, and with forced edge `E_1`:
+  $$10 \cdot 21 = 210 < 218 = 10 + 26 \cdot 8 \qquad (\text{slack} = -8 < 0).$$
+- All 20 other `nu(G_R)` derivations across Waves 2 and 3 were independently re-audited and confirmed free of off-by-one errors.
+
+### 2. Universal Pairwise-Intersecting Triple Bound (Wave 3 Section 0.4) — Explicit `K_4^(3)` Subcase
+- **Issue found:** The original proof assumed every non-star pairwise-intersecting triple family contains three triples with empty common intersection, overlooking the unique `K_4^(3)` exception (all triples pairwise 2-intersecting inside a 4-set `U`).
+- **Exact fix:** Explicitly split into the two exhaustive subcases:
+  - *Subcase (a) (All triples pairwise 2-intersect, hence contained in a 4-set `U`):* Assign `W_i = 2` (`i in U`), `W_i = 3` (`i not in U`) giving `S = 3b - 4` and `W(E) <= 6` for every triple, pair, and singleton, proving `LP <= (3b - 4)/(3b - 10) < (2b - 6)/(2b - 10)` for all `b >= 6` (since `(3b-4)(2b-10) - (2b-6)(3b-10) = -20 < 0`; e.g., `41/35 < 6/5` at `b=15` and `47/41 < 7/6` at `b=17`).
+  - *Subcase (b) (Some two triples intersect in 1 vertex `{x}`):* Non-star provides a third triple missing `x` (`|U| <= 6`, empty triple intersection), and `W = (1^|U|, 2^(b-|U|))` gives `LP <= (2b - 6)/(2b - 10)`.
+
+### 3. Zero-Float Exact Integer Duals (`fractions.Fraction`) Embedded Directly in Both Python Verification Suites
+- **Issue found:** Although exact rational duals had been verified externally, `verify_all_wave2.py` and `verify_all_wave3.py` originally checked LP bounds via floating-point `scipy.optimize.linprog` objectives.
+- **Fix:** Both `verify_all_wave2.py` and `verify_all_wave3.py` now extract integer dual weights `W in Z_{>=0}^b` and strictly certify `Fraction(S, min_comp)` using arbitrary-precision Python integers (zero floating-point trust) across every Tutte–Berge class and every MWU false positive:
+  - `surv_b11_t4_1466.txt`: 10 copies of `PG(2,2)-comp` certified exact `37/25` (`W in {3,4}^11`); 3 MWU false positives certified `<= 19/13 < 1466/1000`.
+  - `surv_b11_t5_1318.txt`: all 15 MWU false positives certified `<= 101/77 < 25/19 < 1318/1000`.
+  - `verify_all_wave2.py` Check 1 now also directly executes the zero-MILP pure integer + Fano-line parity verification on `H*` for all 9 `t=4` direct targets.
+
+### 4. Intermediate Steps Closed in `verify_all_wave3.py`
+- **W3-5 `C(27,22,7)` Subcase 1:** Explicitly enumerates all surviving `(sum_A, sorted (B,C,D) loads)` shapes for `degs=(3,4,4)` and asserts exact equality with `{(6, (5,0,0)), (0, (6,5,0)), (0, (7,4,0))}`, then programmatically verifies bin-packing uniqueness into three capacity-10 bins (`{((5,5), (6,4), (7,))}`).
+- **W3-6 Case 2-disj (`|R|=11, nu<=4`):** Explicitly iterates over all 11 Tutte–Berge types in `build_tb(11, 4)`, verifying 9/11 give exact integer `sl24 <= -4` and `sl30 <= -4` and only `(5,3,3)` and `hub+(3,3,3,1)` survive (`sl24=0, sl30=1`). Also explicitly verifies all 7 types of `TB(9,3)` in W3-5 Case 2-disj and all 4 types of `TB(8,2)` in W3-6 Case 3-disj.
+
+### 5. Reproducibility & Exposition Clarifications
+- Made Wave 1 `b11_t4/verify_all_proofs.py` strictly **read-only** (removed file overwrites, added Check 7 `SHA256SUMS.txt` verification; 7/7 PASS).
+- Corrected `r_1' <= 4 - ceil((v'-1)/(k'-1)) <= 2` in Sublemma W3-1.1.
+- Explicitly defined `A`, `B`, `Z`, `c_F(p)`, `c_K(p)` in Wave 2 Theorem 1.
+- Added explicit explanation of the `r=4 <= 10` exclusion of `{9,10}` in the header comment of `wave2_complete/src/prove_b11_t4_5orb.cpp` (recompiled cleanly with `g++ -O3 -std=c++14 -Wall -Wextra -pthread`, zero warnings).
+
+---
+
+## Independent Verification Status & SHA-256 Digests (Commit `d397820`)
+
+All three verification suites pass **100%** with zero warnings and byte-exact `SHA256SUMS.txt` manifests:
+- `python -B proofs_lower_bounds/b11_t4/verify_all_proofs.py` — **7/7 PASS** (read-only, 13/13 SHA-256)
+- `python -B proofs_lower_bounds/wave2_complete/verify_all_wave2.py` — **6/6 PASS** (31/31 SHA-256)
+- `python -B proofs_lower_bounds/wave3_complete/verify_all_wave3.py` — **8/8 PASS** (29/29 SHA-256)
+
+Updated file SHA-256 digests at commit `d397820`:
+```text
+8f2fafa97b4e3fb66e7cc162867ba551a6d7aec1981930f471b17dad28a8ff0f  proofs_lower_bounds/wave2_complete/PROOF_THEOREMS_WAVE2.md
+7b9b30bb271430210d7ea3424c52eabe76175d52b6f7d4c645a4d775fe1ba804  proofs_lower_bounds/wave2_complete/verify_all_wave2.py
+1b3cde312eab192b7c6ad9b890c98b9265713a395cb99aeea3483ad031f47628  proofs_lower_bounds/wave2_complete/src/prove_b11_t4_5orb.cpp
+64ffcc1d3a41f9969c173f4625e091a7a9578891bba2fffb00a304122127e269  proofs_lower_bounds/wave2_complete/SHA256SUMS.txt
+2c63c4caeaaa4bbdd416135853997da054342a7d4b5e7b6e608d36ce76a84bce  proofs_lower_bounds/wave3_complete/PROOF_THEOREMS_WAVE3.md
+6f90396c96859a37e88973fa0be1ea8a3d7b3927da3ba175948179dbb85f22c9  proofs_lower_bounds/wave3_complete/verify_all_wave3.py
+b6a9a3ac6e7e83c19d9fa1a54c3586508de32dd4235645a54a8fdd787933f0dc  proofs_lower_bounds/wave3_complete/SHA256SUMS.txt
+54aed44786a95c02cae43781f52d0d50d8238c6ccd7f6802151215540202d6b0  proofs_lower_bounds/b11_t4/verify_all_proofs.py
+45477892f2fb0874eefa05fc350d7dd6462881869edea3e4f0462eb65c1bc578  proofs_lower_bounds/b11_t4/SHA256SUMS.txt
+```
+
+Referees auditing `C-206` are encouraged to pull commit `d397820` from `https://github.com/yuanminjie1-max/covering-design-records` for the strengthened manuscripts and zero-float integer-dual verification scripts.

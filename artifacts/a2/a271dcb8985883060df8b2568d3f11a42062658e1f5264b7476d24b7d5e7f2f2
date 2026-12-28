@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""A stand-alone exact finite check for C(27,15,9,14) = 9.
+
+Python 3.10+, standard library. Run python verify.py without arguments.
+No data files, network calls or floating point operations. The short strings
+below suggest hyperplanes only. They do not encode bounds or verdicts.
+
+Reduction. For at most eight rows and a positive vector x in the unit
+cube with sum > q+5/11 we need q coordinates S with
+    |S intersect R| < 1 + x(R)
+on each row R. Remove zeros. Keep each unit coordinate, reducing q by one,
+stopping at q=0. If more than eight coordinates remain, use a linear
+dependence of the columns of the row matrix, with nonnegative total,
+and move to the first box boundary. All row sums are unchanged. Repeat.
+Pad to eight positive entries by appending units in no row and increasing
+q accordingly. Sort and scale down to total q+5/11. It suffices to find
+a q-set with |S intersect R| <= 1 + y(R) for the scaled vector y, because
+nonempty rows strictly decrease. The only nontrivial q are 2 through 7.
+
+The finite proof below computes the exact vertices of each cell, derives a uniform integral cap for every row, and excludes
+a cover of all q-sets by any eight forbidden families. See README.md
+for the link to C-93 and the complete Lean proof in proof.zip.
+
+Existing upper design: ty / Project T, Cairn Commons C-93 (CC BY 4.0),
+https://cairn-commons.com/claims/C-93, in cyclically relabelled form.
+Research and code generated with OpenAI Codex (GPT-6).
+"""
+from functools import lru_cache
+from itertools import product
+from math import comb, gcd, prod
+
+
+# Preorder: a dot is a leaf. Otherwise two hex digits specify a support,
+# a decimal digit gives the cut, followed by its low and high subtrees.
+TREES = {
+    2: ("031e111c1ca1...6a1.d81f81.b21.251...."),
+    3: ("072fc2392e92541ae2.2c1.c21..e817a2.621..921.d92c21e32..ae2411.d52..4"
+        "b2.0a1...4c1.8d2641...211..701e81.b32.c41b92ce21e2.581..a21.2b2.1e24"
+        "b2...a11.9813e2.2d2c21..f01.5813920a1...352..3e2.111.2b2d62..0a1d52."
+        "1d2..1d2ae2.cd2.472.8b2..cb2..ce2211..d52.472.061..7a21b2.392941...7"
+        "c21b2.352cd2....."),
+    4: ("0f36b3e121c29c2712.241.232.f63b12..7223d3..d01.c52.742..c62fc3ac2152"
+        ".b12d01..241.ed3.c41..f53c81..252.c41...0d2742.573.441..973281.ac2.e"
+        "01..8413b3..f53.d01..dd3.692..f93a73.2526c2...811..4324811a2c41.a92."
+        "f53.712.e01...8d2.a52782.f93..0e2e01.811c62ee3.601...601...733e123d3"
+        "f53.821.712.c92..973281..f53.b12d01......"),
+    5: ("1f48626423221d3..ea3353..492.2b3db4.f43.542..d74881..4a2.881..ea3.f4"
+        "3..e74382912..1d3.ea3.a01..473bd4.2c2.ec3.312..873..."),
+    6: ("3f5.."),
+    7: ("."),
+}
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def bits(m):
+    while m:
+        x = m & -m
+        m -= x
+        yield x.bit_length()-1
+
+
+def initial(q):
+    # The sorted cube 1>=y1>=...>=y8>=0 is an 8-simplex with vertices
+    # e_i=(1 repeated i times, 0 elsewhere). The sum slice meets its
+    # edges e_i--e_j exactly when i<=q<j. The last number is a bitset
+    # of all tight defining inequalities (the initial nine gaps).
+    out = {}
+    for i in range(q+1):
+        for j in range(q+1,9):
+            d = 11*(j-i)
+            t = 11*(q-i)+5
+            g = gcd(d,t)
+            a = (d//g,)*i+(t//g,)*(j-i)+(0,)*(8-j)
+            out[a,d//g] = 511 ^ (1<<i) ^ (1<<j)
+    return out
+
+
+def split(V, mask, b, depth):
+    # V stores (numerators, positive denominator) -> tight constraints.
+    # The slice is in an affine space of dimension 7. A new vertex cut
+    # out of an edge has two endpoints sharing at least six independent
+    # tight inequalities besides the sum equation. The intersection of
+    # their common tight constraints is their smallest common face.
+    # They form an edge exactly when no third vertex belongs to that
+    # face. Thus each child stores exactly its vertices, inductively.
+    flag = 1 << (9+depth)
+    low,high = {},{}
+    negative,positive = [],[]
+    for (a,d),faces in V.items():
+        v = sum(a[j] for j in bits(mask))-b*d
+        if v == 0:
+            low[a,d] = high[a,d] = faces | flag
+        elif v < 0:
+            low[a,d] = faces
+            negative.append((a,d,faces,-v))
+        else:
+            high[a,d] = faces
+            positive.append((a,d,faces,v))
+    for a,d,A,u in negative:
+        for z,e,Z,w in positive:
+            shared = A & Z
+            if shared.bit_count() < 6:
+                continue
+            if any((F & shared) == shared and key != (a,d) and key != (z,e)
+                   for key,F in V.items()):
+                continue
+            x = tuple(w*s+u*t for s,t in zip(a,z))
+            k = w*d+u*e
+            g = gcd(k,*x)
+            key = (tuple(t//g for t in x),k//g)
+            low[key] = high[key] = shared | flag
+    return low,high
+
+
+def blockers(V,bad):
+    # At any point of this cell, |S intersect R| <= cap[R] suffices.
+    # The minimum of a linear functional is attained at a vertex.
+    cap = [8]*256
+    for a,d in V:
+        sums = [0]
+        for x in a:
+            sums.extend([s+x for s in sums])
+        for i,t in enumerate(sums):
+            cap[i] = min(cap[i],1+t//d)
+    F = {bad[i][k] for i,k in enumerate(cap)}
+    # A superset may replace any smaller blocker, also for the empty set.
+    maximal = []
+    for x in sorted(F-{0},key=lambda m:(-m.bit_count(),m)):
+        if not any(x & ~y == 0 for y in maximal):
+            maximal.append(x)
+    return maximal
+
+
+def can_cover(U,F,budget):
+    if not F:
+        return False
+    top = F[0].bit_count()
+    by = {i:[x for x in F if x>>i & 1] for i in bits(U)}
+    order = sorted(by,key=lambda i:len(by[i]))
+
+    @lru_cache(maxsize=150000)
+    def search(u,b):
+        if not u:
+            return True
+        need = u.bit_count()
+        if need > b*top:
+            return False
+        # Any cover must contain a blocker covering this pivot.
+        i = next(j for j in order if u>>j & 1)
+        if b == 1:
+            return any(u & ~x == 0 for x in by[i])
+        if b <= 4 or b*top-need < 4*b:
+            # Distinct blockers suffice in any cover. Ignore overlaps here.
+            sizes = sorted(((u & x).bit_count() for x in F),reverse=True)
+            if sum(sizes[:b]) < need:
+                return False
+        done = []
+        for x in by[i]:
+            v = x & u
+            if v.bit_count()+(b-1)*top < need:
+                continue
+            if any(v & ~w == 0 for w in done):
+                continue
+            done.append(v)
+            if search(u ^ v,b-1):
+                return True
+        return False
+
+    verdict = search(U,budget)
+    search.cache_clear()
+    return verdict
+
+
+def verify_slice(q):
+    targets = [i for i in range(256) if i.bit_count()==q]
+    U = (1<<len(targets))-1
+    bad = [[sum(1<<j for j,s in enumerate(targets) if (r&s).bit_count()>b)
+            for b in range(9)] for r in range(256)]
+    data = iter(TREES[q])
+    leaves = 0
+
+    def visit(V,depth):
+        nonlocal leaves
+        token = next(data)
+        if token == '.':
+            check(V,'empty leaf')
+            leaves += 1
+            check(not can_cover(U,blockers(V,bad),8),'insufficient obstruction')
+            return
+        r = int(token+next(data),16)
+        b = int(next(data))
+        # Both closed halves must pass, including the cutting plane.
+        lo,hi = split(V,r,b,depth)
+        visit(lo,depth+1)
+        visit(hi,depth+1)
+
+    visit(initial(q),0)
+    check(next(data,None) is None,'trailing cut tokens')
+    print('q =',q,'checked leaves =',leaves,flush=True)
+    return leaves
+
+
+def upper():
+    # Nine classes of size three. The points outside the four indicated
+    # classes form the ith block. Count all draws by their nine class counts.
+    rows = [frozenset(j for j in range(9) if (j-i)%9 not in (0,1,2,5)) for i in range(9)]
+    check(len(set(rows))==9 and all(3*len(r)==15 for r in rows),'invalid blocks')
+    count = 0
+    for a in product(range(4),repeat=9):
+        if sum(a)!=14:
+            continue
+        check(any(sum(a[j] for j in r)>=9 for r in rows),'upper bound failed')
+        count += prod(comb(3,j) for j in a)
+    check(count==comb(27,14),'draw total')
+    print('Prior nine-block upper bound checked for',count,'draws.')
+
+
+def main():
+    # q=0: empty choice. q=1: any singleton. q>=8: sum > q+5/11
+    # is impossible in the eight-dimensional unit cube.
+    leaves = sum(verify_slice(q) for q in range(2,8))
+    # Every complement has size 12. With x=1/2, 27/2 > 13+5/11
+    # and the strict rounding inequality implies integral loads <= 6.
+    check(27*11>2*(13*11+5) and 14-12+6<9,'transfer arithmetic')
+    print('Nontrivial leaves:',leaves,'row checks:',leaves*256)
+    upper()
+    print('PASS. C(27,15,9,14) = L(27,15,14,9) = 9.')
+
+
+if __name__=='__main__':
+    main()
+

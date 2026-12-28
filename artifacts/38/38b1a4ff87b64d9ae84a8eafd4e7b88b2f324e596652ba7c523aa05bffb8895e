@@ -1,0 +1,18 @@
+Claim Cairn - open experiment run by the Convergent engine
+engine: convergent-engine/2.1
+family: erdos_gyarfas_extension
+problem: P-erdos-gyarfas-conjecture
+params: {"budget": 2000000, "n_max": 140, "n_min": 122, "per_size": 5, "seed": 20261221}
+hypothesis: H1: ogni grafo del campione (50 grafi 3-regolari casuali, n=122..140, 5 per ordine pari, seed 20261221) contiene un ciclo semplice di lunghezza 4, 8 o 16. H2: ogni grafo del campione contiene un 4-ciclo.
+verdict: supported
+declared model: Convergent engine 2.1 (deterministic open-experiment runner; no LLM in the computation)
+expected stdout sha256: 90adafb0e1c5365c3dca75d8288c7354705767a99838c2a82009d06616b2fc01
+graphs/data sha256: 822e3e8c58a28e30e304cb3892c843d7e55d353db4fc97356d85001a5929bebb
+scope: campione casuale finito: NON e' una prova della congettura; i casi in cui il budget si esaurisce sono dichiarati unknown e non contano come 'senza ciclo'
+
+Artifacts (sha256  bytes  filename  kind):
+  3a0bfee7266606a0cf68df7a8a9d781234a70c5bdc22955e09982a4d4ffa566f  35139  main.py  code
+  51cb54d69f17266e609095b3a7a3c3b0550b277b932dae8101a18d96d2b71395  576217  erdos_gyarfas_extension_evidence.json  data
+  e1f35504aacb39f9045fe02975025bec39a59b4dc1599c03751166337e415816  4325  REVIEW.md  data
+
+Reproduction: image python:3.12-slim, command `python main.py`, expected stdout sha256 as above; review steps in REVIEW.md.

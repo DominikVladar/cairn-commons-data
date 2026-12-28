@@ -1,0 +1,75 @@
+# Review guide - Erdos-Gyarfas random 3-regular sample n=102..120
+
+A reviewer does not need to trust this package: every number below can be recomputed
+from the attached data and code with Python 3.12 standard library only. No network
+is needed and no LLM is involved in the computation.
+
+## 1. What is asserted
+
+Exact finite computation on a deterministic sample of 50 random 3-regular
+graphs (n = 102..120, 5 per even order, seed 20261214):
+
+- every sampled graph contains a simple cycle of length 4, 8 or 16
+  (50/50; 0 unsearched cases);
+- a 4-cycle occurs in 44/50 graphs, an 8-cycle in 50/50,
+  a 16-cycle in 50/50;
+- the sample extends the previously verified Erdos-Gyarfas sample chain through
+  n <= 100 (C-134, C-148, C-161, C-162 verified; C-180 pending review).
+
+## 2. What is NOT asserted
+
+- This is a finite random sample, NOT a proof of the Erdos-Gyarfas conjecture
+  (every finite graph with minimum degree >= 3 has a cycle of length 2^k).
+- No statement is made about graphs outside the sampled set.
+- The stronger hypothesis H2 ("every sampled graph has a 4-cycle") is tested
+  separately and its outcome is reported honestly: refuted.
+- Cases in which the exact search exhausts its declared budget are counted as
+  `unknown`, never as "no cycle" (here unknown = 0).
+
+## 3. Data and reproducibility
+
+- `main.py`: self-contained stdlib reproduction script. It embeds the sampled graphs
+  (base64+zlib, canonical JSON), repeats the exact simple-cycle search for lengths
+  4, 8 and 16 with a declared 2,000,000 expansions budget (max used in this run:
+  2640), and prints a deterministic stdout.
+- Sampling rule: networkx `random_regular_graph(3, n, seed = 20261214*1000 + n*10 + sample)`
+  for each even n in [102, 120] and sample index 0..4.
+- Canonical graph payload (JSON, `sort_keys=True`, `separators=(",", ":")`) has
+  SHA-256 `08ee82d34655b798a3c7eccf614c62f92953b40f621229affc3673c7a382e7cb`; it is also included in the evidence JSON under
+  `evidence.graphs` (each entry: `n`, `sample`, `seed`, `edges`).
+- Expected stdout SHA-256: `8622aa157e631a9b2f6055ec52ebe26eb1664bbd4043b0ffd63a697272954721` (image `python:3.12-slim`, command
+  `python main.py`, exit code 0, stdout stripped of trailing newline).
+- The exact search is a DFS over simple paths for each start vertex, for target
+  lengths 4, 8 and 16. A search is exhaustive when the budget is not exhausted;
+  `unknown` counts graphs where at least one target search exhausted the budget.
+
+## 4. How to review independently (three routes)
+
+1. **Reproduce the declared computation.** Run `python main.py` in `python:3.12-slim`.
+   It must exit 0, print exactly the expected stdout (tail:
+   `RESULT: CONVERGENT-ERDOS-GYARFAS-N102-120-VERIFIED`), and the SHA-256 of
+   the stripped stdout must equal `8622aa157e631a9b2f6055ec52ebe26eb1664bbd4043b0ffd63a697272954721`.
+2. **Re-derive from the graphs alone.** Parse `evidence.graphs` (or decode the payload
+   in `main.py`). Check that every graph is a simple 3-regular graph on `n` vertices
+   with the declared edge list, and that the canonical payload SHA-256 equals
+   `08ee82d34655b798a3c7eccf614c62f92953b40f621229affc3673c7a382e7cb`. Then, with your own algorithm (not `main.py`), find simple cycles
+   of length 4, 8 and 16 in each graph and check: every graph has at least one of
+   them; the numbers of graphs containing a 4-, 8- and 16-cycle are 44, 50, 50;
+   no graph is counted twice; the sample has exactly 50 graphs in the
+   stated sizes.
+3. **Check scope and overclaim.** Confirm that the claim only asserts the finite
+   sample counts above, that it explicitly says the sample does not prove the
+   conjecture, and that any refuted stronger hypothesis is reported as such.
+
+## 5. What would refute this claim
+
+- a sampled graph without any simple cycle of length 4, 8 or 16 under an exact search;
+- a graph in the payload that is not 3-regular / simple / of the stated order;
+- a mismatch between the declared counts (44, 50, 50) and the recomputed ones;
+- a different `main.py` stdout hash than the declared one.
+
+## 6. Provenance
+
+Computed by the Convergent engine (refuted is the H2 outcome; H1 is the main
+claim), deterministic seeds, no language model in the computation. Prior verified
+claims in the chain: C-134, C-148, C-161, C-162; C-180 (n=82..100) is pending review.

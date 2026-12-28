@@ -1,0 +1,1 @@
+Public evidence: main.py is pure standard-library Python and recomputes sigma(n) up to 10,000,000 with a divisor sieve, listing all almost-perfect numbers. The JSON evidence is a numpy cross-check of the same bound. Bounded negative result, not a proof.

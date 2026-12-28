@@ -1,0 +1,828 @@
+{
+  "experiment": "Erdos-Gyarfas n=82..100 sample",
+  "field": "graph theory",
+  "taken_at_utc": "2026-12-14T11:09:35+00:00",
+  "method": "50 random 3-regular graphs (networkx 3.6.1 random_regular_graph(3, n, seed=20261213*1000+n*10+sample)), 5 per even order n=82..100; exact simple-cycle search for lengths 4, 8, 16 with a declared 2,000,000 expansion budget",
+  "result": {
+    "graphs": 50,
+    "with_power_of_two_cycle": 50,
+    "unknown": 0,
+    "counts": {
+      "4": 44,
+      "8": 50,
+      "16": 50
+    },
+    "max_expansions": 2050
+  },
+  "rows": [
+    {
+      "n": 82,
+      "sample": 0,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 157,
+        "8": 23,
+        "16": 145
+      }
+    },
+    {
+      "n": 82,
+      "sample": 1,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 52,
+        "8": 142,
+        "16": 38
+      }
+    },
+    {
+      "n": 82,
+      "sample": 2,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 8,
+        "8": 333,
+        "16": 562
+      }
+    },
+    {
+      "n": 82,
+      "sample": 3,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 254,
+        "8": 40,
+        "16": 491
+      }
+    },
+    {
+      "n": 82,
+      "sample": 4,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 49,
+        "8": 50,
+        "16": 94
+      }
+    },
+    {
+      "n": 84,
+      "sample": 0,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 136,
+        "8": 15,
+        "16": 61
+      }
+    },
+    {
+      "n": 84,
+      "sample": 1,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 71,
+        "8": 140,
+        "16": 92
+      }
+    },
+    {
+      "n": 84,
+      "sample": 2,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 71,
+        "8": 32,
+        "16": 119
+      }
+    },
+    {
+      "n": 84,
+      "sample": 3,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 24,
+        "8": 361,
+        "16": 38
+      }
+    },
+    {
+      "n": 84,
+      "sample": 4,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 212,
+        "8": 1526,
+        "16": 27
+      }
+    },
+    {
+      "n": 86,
+      "sample": 0,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 70,
+        "8": 421,
+        "16": 17
+      }
+    },
+    {
+      "n": 86,
+      "sample": 1,
+      "found": {
+        "4": false,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 1886,
+        "8": 71,
+        "16": 120
+      }
+    },
+    {
+      "n": 86,
+      "sample": 2,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 528,
+        "8": 30,
+        "16": 68
+      }
+    },
+    {
+      "n": 86,
+      "sample": 3,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 47,
+        "8": 87,
+        "16": 48
+      }
+    },
+    {
+      "n": 86,
+      "sample": 4,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 112,
+        "8": 1438,
+        "16": 79
+      }
+    },
+    {
+      "n": 88,
+      "sample": 0,
+      "found": {
+        "4": false,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 1918,
+        "8": 23,
+        "16": 152
+      }
+    },
+    {
+      "n": 88,
+      "sample": 1,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 248,
+        "8": 18,
+        "16": 109
+      }
+    },
+    {
+      "n": 88,
+      "sample": 2,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 138,
+        "8": 28,
+        "16": 104
+      }
+    },
+    {
+      "n": 88,
+      "sample": 3,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 228,
+        "8": 72,
+        "16": 62
+      }
+    },
+    {
+      "n": 88,
+      "sample": 4,
+      "found": {
+        "4": false,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 1936,
+        "8": 80,
+        "16": 65
+      }
+    },
+    {
+      "n": 90,
+      "sample": 0,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 74,
+        "8": 50,
+        "16": 124
+      }
+    },
+    {
+      "n": 90,
+      "sample": 1,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 222,
+        "8": 39,
+        "16": 142
+      }
+    },
+    {
+      "n": 90,
+      "sample": 2,
+      "found": {
+        "4": false,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 1974,
+        "8": 93,
+        "16": 23
+      }
+    },
+    {
+      "n": 90,
+      "sample": 3,
+      "found": {
+        "4": false,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 1962,
+        "8": 46,
+        "16": 63
+      }
+    },
+    {
+      "n": 90,
+      "sample": 4,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 12,
+        "8": 178,
+        "16": 50
+      }
+    },
+    {
+      "n": 92,
+      "sample": 0,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 184,
+        "8": 94,
+        "16": 521
+      }
+    },
+    {
+      "n": 92,
+      "sample": 1,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 49,
+        "8": 34,
+        "16": 243
+      }
+    },
+    {
+      "n": 92,
+      "sample": 2,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 122,
+        "8": 111,
+        "16": 245
+      }
+    },
+    {
+      "n": 92,
+      "sample": 3,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 606,
+        "8": 58,
+        "16": 143
+      }
+    },
+    {
+      "n": 92,
+      "sample": 4,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 52,
+        "8": 89,
+        "16": 88
+      }
+    },
+    {
+      "n": 94,
+      "sample": 0,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 999,
+        "8": 676,
+        "16": 37
+      }
+    },
+    {
+      "n": 94,
+      "sample": 1,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 296,
+        "8": 469,
+        "16": 185
+      }
+    },
+    {
+      "n": 94,
+      "sample": 2,
+      "found": {
+        "4": false,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 2050,
+        "8": 61,
+        "16": 80
+      }
+    },
+    {
+      "n": 94,
+      "sample": 3,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 527,
+        "8": 72,
+        "16": 45
+      }
+    },
+    {
+      "n": 94,
+      "sample": 4,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 137,
+        "8": 486,
+        "16": 49
+      }
+    },
+    {
+      "n": 96,
+      "sample": 0,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 81,
+        "8": 19,
+        "16": 121
+      }
+    },
+    {
+      "n": 96,
+      "sample": 1,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 74,
+        "8": 749,
+        "16": 27
+      }
+    },
+    {
+      "n": 96,
+      "sample": 2,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 158,
+        "8": 77,
+        "16": 147
+      }
+    },
+    {
+      "n": 96,
+      "sample": 3,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 498,
+        "8": 34,
+        "16": 284
+      }
+    },
+    {
+      "n": 96,
+      "sample": 4,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 404,
+        "8": 19,
+        "16": 17
+      }
+    },
+    {
+      "n": 98,
+      "sample": 0,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 48,
+        "8": 8,
+        "16": 428
+      }
+    },
+    {
+      "n": 98,
+      "sample": 1,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 554,
+        "8": 184,
+        "16": 809
+      }
+    },
+    {
+      "n": 98,
+      "sample": 2,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 309,
+        "8": 496,
+        "16": 21
+      }
+    },
+    {
+      "n": 98,
+      "sample": 3,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 205,
+        "8": 420,
+        "16": 20
+      }
+    },
+    {
+      "n": 98,
+      "sample": 4,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 140,
+        "8": 19,
+        "16": 112
+      }
+    },
+    {
+      "n": 100,
+      "sample": 0,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 30,
+        "8": 171,
+        "16": 76
+      }
+    },
+    {
+      "n": 100,
+      "sample": 1,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 118,
+        "8": 439,
+        "16": 288
+      }
+    },
+    {
+      "n": 100,
+      "sample": 2,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 30,
+        "8": 156,
+        "16": 146
+      }
+    },
+    {
+      "n": 100,
+      "sample": 3,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 399,
+        "8": 464,
+        "16": 84
+      }
+    },
+    {
+      "n": 100,
+      "sample": 4,
+      "found": {
+        "4": true,
+        "8": true,
+        "16": true
+      },
+      "has": true,
+      "unknown": false,
+      "expansions": {
+        "4": 35,
+        "8": 39,
+        "16": 136
+      }
+    }
+  ],
+  "graphs_sha256": "ebc09ab3a342b6a4de98d77ce572cd1efc2bb6d4852b8188d9115398df263970",
+  "reproduce": {
+    "script": "cairn_reproduce_erdos_gyarfas_n82_100.py",
+    "image": "python:3.12-slim",
+    "command": "python main.py",
+    "stdout_sha256": "98b560c30cb16b3ae3db481fa64b04ad612d629dc214d60359a13a2a65d94603",
+    "stdout": "graphs=50\ngraphs_sha256=ebc09ab3a342b6a4de98d77ce572cd1efc2bb6d4852b8188d9115398df263970\nwith_power_of_two_cycle=50\nunknown=0\ncounts_4=44 counts_8=50 counts_16=50\nRESULT: CONVERGENT-ERDOS-GYARFAS-N82-100-VERIFIED"
+  },
+  "caveat": "finite random sample only: NOT a proof of the conjecture; graphs where the search budget was exhausted would be counted as unknown, not as no-cycle"
+}

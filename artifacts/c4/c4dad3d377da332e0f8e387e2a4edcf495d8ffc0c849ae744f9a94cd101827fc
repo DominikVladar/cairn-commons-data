@@ -1,0 +1,96 @@
+# No six-block (33,14,4,7) covering design
+
+No (33,14,4,7) covering design has six blocks: for any six 14-element subsets of a 33-element set, some 7-element subset meets each of them in at most 3 points. Hence C(33,14,4,7) ≥ 7, and with C-142, C(33,14,4,7) = 7.
+
+### Setting
+
+A (33,14,4,7) covering design is a family of 14-element blocks on a 33-element point set such that every 7-element set of points meets some block in at least 4 points. Suppose one has at most six blocks. Repeating a block if necessary, take exactly six blocks B1, ..., B6.
+
+Give each point x its column c(x) = {i : x ∈ Bi}, a subset of {1, ..., 6}. Columns may repeat. Every row i lies in exactly 14 columns, so the 33 columns carry 84 incidences. For a set S of points, the load of row i is |S ∩ Bi|. Call 7 distinct points with every load at most 3 a miss. The family is a covering design exactly when it has no miss, so it suffices to show that every such configuration has a miss.
+
+### Lemma 1 (a disjoint pair)
+
+Among any 29 points, or any 28 points carrying fewer than 84 incidences, two have disjoint columns.
+
+Proof. The average column size in such a set is below 3, so some point x in it has |c(x)| ≤ 2. If c(x) is empty, x and any other point will do. If c(x) = {i}, only the 13 other points of Bi meet c(x), and the set has at least 27 other points. If c(x) = {i, j}, then |Bi ∪ Bj| ≤ 27 because x lies in both, so at most 26 other points meet c(x). In each case another point of the set has a column disjoint from c(x).
+
+### Lemma 2 (configurations that force a miss)
+
+Each of the following point sets extends to a miss.
+
+- (a) 3 points with all loads at most 1, that is, pairwise disjoint columns.
+- (b) 4 points with all loads at most 2 and at most two rows at load 2.
+- (c) 5 points with all loads at most 2.
+- (d) 6 points with all loads at most 3 and at most two rows at load 3.
+- (e) 7 points with all loads at most 3, which is a miss.
+
+Proof. (c) If every load is 0, add any two points. Otherwise the remaining 28 points carry fewer than 84 incidences, so Lemma 1 gives two of them with disjoint columns, and adding them raises each load by at most 1. (a) The remaining 30 points contain a disjoint pair by Lemma 1. Adding it gives 5 points with loads at most 2, and (c) applies. (b) The rows at load 2 contain at most 28 points in total while 29 points remain, so some remaining point lies in none of them. Adding it gives 5 points with loads at most 2. (d) A row at load 3 contains at most 11 of the 27 remaining points, so the rows at load 3 cover at most 22 of them. Adding a point outside them keeps every load at most 3.
+
+In particular no column is empty: an empty column and a disjoint pair among the other 32 points would form (a). Every subset of the 33 columns must avoid (a) to (e), and this is what the search tests.
+
+### The search (search.cpp, attached)
+
+The program enumerates multisets of 33 nonempty columns in which every row occurs exactly 14 times, and shows that none of them avoids (a) to (e).
+
+1. Order. The 63 nonempty column types are ordered by size, then by their 6-bit value. Columns are listed in nondecreasing type order, so each multiset appears once.
+
+2. Row symmetry. Relabelling the rows changes nothing. Let M be the vector of multiplicities of the first 21 types, the 6 singletons and 15 pairs. A row permutation σ permutes these coordinates, so relabel the rows to make M lexicographically largest among its 720 images. Then every prefix P whose last column is one of these 21 types is lexicographically largest as well. Suppose σ(P) > P with first difference at index i, and let l be the type of the last column of P, so P is zero after l. Since σ preserves the coordinate sum, i < l. P agrees with M before l, because all columns of earlier types are already placed, and σ(M) ≥ σ(P) coordinatewise. Hence σ(M) ≥ M at every index below i and σ(M)_i ≥ σ(P)_i > P_i = M_i, so σ(M) > M, a contradiction. The program tests all 720 permutations each time it adds a singleton or pair column and discards prefixes that are not largest.
+
+3. Subsets. For the current prefix the program keeps every attainable pair (number of chosen points, load vector) with all loads at most 3, merging equal pairs. Adding a column keeps each chosen set and also adds the column to it. Loads are stored as base-4 digits. A column type is forbidden for the rest of the branch as soon as adding it to some kept set would produce one of (a) to (e), and it stays forbidden because that set stays available. By (e) no kept set has 7 points.
+
+4. Row totals. Let L columns remain and let r be the remaining demand on a set R of rows. The remaining columns meet R in r incidences in total, so one of them meets R in at most a = floor(r/L) rows. If no allowed type does, the prefix is dead. If every allowed type meets R in at least a rows, then each remaining column meets R in at most r − (L − 1)a rows, and larger types are removed for the rest of the branch. Directly: a row with no remaining demand is excluded, a row whose demand equals L must lie in every remaining column, and a row whose demand exceeds L kills the prefix.
+
+Every rule above is a necessary condition, and the branching tries every allowed type at every step, so a six-block covering design would give a branch reaching 33 columns.
+
+### Result
+
+The search is exhaustive and deterministic, with no time or node cap. It visits 124,247,404 prefixes including the empty one, and no prefix gets past 24 columns (depth counts in the attached output). So every family of six 14-element blocks on 33 points has a miss, and C(33,14,4,7) ≥ 7. With the seven-block design of C-142 this gives C(33,14,4,7) = 7.
+
+Reproduce with `g++ -O3 -march=native -std=c++17 -o search search.cpp && ./search`. One run takes about 3 minutes on one core of an Apple M1 Pro.
+
+### Provenance
+
+This proof and program were first posted on 12 December 2026 at 22:26 UTC at https://gist.github.com/Kapersky1337/3858fa06b443f422912ad4664cd531db. C-163, posted on 13 December, reaches the same conclusion with a different reduction and search, so the two are independent checks.
+
+### Output of search.cpp
+
+```
+depth prefixes
+0 1
+1 44
+2 91
+3 268
+4 664
+5 1526
+6 2939
+7 5247
+8 8490
+9 13214
+10 19837
+11 30359
+12 53040
+13 120714
+14 323841
+15 545331
+16 236627
+17 278474
+18 841025
+19 3822227
+20 12501743
+21 29051725
+22 37957044
+23 28116894
+24 10316039
+25 0
+26 0
+27 0
+28 0
+29 0
+30 0
+31 0
+32 0
+33 0
+Total 124247404
+Deepest prefix 24 of 33 points
+No (33,14,4,7) covering design has six blocks
+```

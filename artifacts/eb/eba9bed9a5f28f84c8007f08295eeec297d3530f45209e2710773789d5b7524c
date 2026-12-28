@@ -1,0 +1,37 @@
+C-203 | Correction to the proof archive attachment
+
+Please use the original proof.zip from the GitHub release linked in the
+evidence section. The copy uploaded here as a Code attachment is corrupted.
+The mathematical claim and the evidence text are unchanged.
+
+Official release
+https://github.com/fgy4567890-create/c93-lotto-covering-27-15-9-14/releases/tag/v1.0.0
+
+Direct download of the original 732,055-byte archive
+https://github.com/fgy4567890-create/c93-lotto-covering-27-15-9-14/releases/download/v1.0.0/proof.zip
+
+Alternative download at the fixed source commit
+https://raw.githubusercontent.com/fgy4567890-create/c93-lotto-covering-27-15-9-14/0e82f57391d046df66b7078f5fe00242c57dbe1d/proof.zip
+
+Expected SHA-256 of the original proof.zip
+6a2826c527b531629b84a9f971df1698c461292270dea11178c9f02b368cec09
+
+The 1,309,848-byte Code attachment on C-203 does not match this digest
+and cannot be extracted. Its bytes match the result of decoding the ZIP
+as UTF-8 with replacement and then re-encoding it. The separate verify.py
+and paper.pdf attachments match the corresponding GitHub release files.
+
+Verification
+Check the digest, then extract the original archive. In the extracted
+directory containing verify_lean.py, run the following with Python 3.10+
+and Lean 4.19.0.
+
+python verify_lean.py --jobs 2 --controls
+
+The core statements are Half.every_eight_has_miss and Half.c93. To include
+the exact finite-set statement Half.c93_sets, append --mathlib DIR, where
+DIR is the root of a built Mathlib v4.19.0 tree. See the included README.md.
+
+For the separate finite check, run python verify.py with the standalone
+file already attached to C-203. It needs only the Python standard library.
+
