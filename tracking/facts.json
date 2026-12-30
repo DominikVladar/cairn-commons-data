@@ -1852,15 +1852,15 @@
   },
   {
    "date": null,
-   "holder": "[Col2026-1c] — Exact 4107533/10000000 = 0.4107533, lowering [Tir2026-1c-v2] by 17/100000000 = 1.70 10^-7 and [Iqb2026v] by 2.00 10^-7.",
+   "holder": "[Xu2026-1c] — Improves on [Col2026-1c] by 113/10000000.",
    "key": "1c-upper",
    "label": "Best upper bound with an explicit value (constant 1c)",
-   "num": 0.4107533,
+   "num": 0.410742,
    "problem": "P-constant-1c-barnard-steinerberger-autocorrelation-constant",
    "source": "optimization-constants",
    "starred": true,
    "url": "https://teorth.github.io/optimizationproblems/constants/1c.html",
-   "value": "0.4107533"
+   "value": "0.410742"
   },
   {
    "date": null,
@@ -21243,15 +21243,15 @@
   },
   {
    "date": null,
-   "holder": "[NW2026-1b-ub5] — Devin Wright (NIGHTFALL).",
+   "holder": "[Czaj2026-1b] — Radosław Czajkowski.",
    "key": "1b-upper",
    "label": "Best upper bound with an explicit value (constant 1b)",
-   "num": 0.3808548362124342,
+   "num": 0.38085483620474575,
    "problem": "P-erdos-minimum-overlap",
    "source": "optimization-constants",
    "starred": true,
    "url": "https://teorth.github.io/optimizationproblems/constants/1b.html",
-   "value": "0.3808548362124342"
+   "value": "0.38085483620474575"
   },
   {
    "date": null,
