@@ -1456,15 +1456,15 @@
   },
   {
    "date": null,
-   "holder": "[KC2026b] — The rule of the 0.83265 row, which in addition knows in which half of the strip the next point arrives, with the height of the leaving point refined into half-c",
+   "holder": "[Gup2026-12a] — Computer-assisted, not peer reviewed.",
    "key": "12a-upper",
    "label": "Best upper bound with an explicit value (constant 12a)",
-   "num": 0.83034,
+   "num": 0.830085,
    "problem": "P-constant-12a-the-beardwood-halton-hammersley-constant",
    "source": "optimization-constants",
    "starred": true,
    "url": "https://teorth.github.io/optimizationproblems/constants/12a.html",
-   "value": "0.83034"
+   "value": "0.830085"
   },
   {
    "date": null,
@@ -21243,7 +21243,7 @@
   },
   {
    "date": null,
-   "holder": "[Czaj2026-1b] — Radosław Czajkowski.",
+   "holder": "[Isa2026-1b] — Emile Bunel Horriere (isaack31).",
    "key": "1b-upper",
    "label": "Best upper bound with an explicit value (constant 1b)",
    "num": 0.38085483620474575,
