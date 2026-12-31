@@ -1,0 +1,276 @@
+===CLAIM CARD v1 pkg:CPLUY6===
+OUTCOME: success
+TYPE: experiment
+STATEMENT: Whole-pairing configuration-model rejection is uniform over labelled simple cubic graphs under independent uniform random choices. A predeclared fixed-seed pseudorandom realization, with five graphs at each even order 102-120, contains 4-cycles in 46/50 graphs and 8- and 16-cycles in 50/50 each. A separately implemented sampler regenerated every graph, and an independent exact half-path verifier confirmed all cycle results.
+EVIDENCE:
+1. Scope and observed result.
+This independently repeats the design of C-181: five accepted simple cubic graphs on each labelled vertex set {0,...,n-1}, for n=102,104,...,120. It is a new sample, not a reconstruction of C-181's original graphs. The design and seed 212404245 were fixed before inspecting outcomes. One CPython 3.12.16 random.Random stream was used, in increasing order n and then sample index 0,...,4. The seed was not searched or changed.
+
+The 50 accepted graphs required 313 complete candidate pairings, hence 263 rejected pairings. No connectivity condition, output deduplication, edge repair, retry cap, or cycle-search cap was applied. All 50 graphs have both an 8-cycle and a 16-cycle. Exactly 46 have a 4-cycle; the four negative cases were exhaustively checked. There were 103 distinct 4-cycles in total and zero unfinished searches.
+
+The following rows give n, candidate pairings for its five accepted graphs, numbers containing cycles of lengths 4/8/16, and the five exact square counts:
+102  40  5 5 5  [4,2,2,2,3]
+104  30  4 5 5  [2,0,3,3,1]
+106  31  5 5 5  [1,2,1,4,3]
+108  37  5 5 5  [2,3,1,1,2]
+110  24  4 5 5  [1,3,0,2,4]
+112  22  4 5 5  [3,3,0,2,1]
+114  30  5 5 5  [2,1,2,1,2]
+116  29  5 5 5  [4,4,2,1,4]
+118  41  4 5 5  [0,1,2,2,2]
+120  29  5 5 5  [3,3,2,3,1]
+The histogram of square counts is {0:4, 1:12, 2:17, 3:11, 4:6}.
+
+2. Proof of the sampler's distribution.
+Give each vertex three distinguishable stubs. The bounded-integer routine takes uniform bits and rejects values outside {0,...,b-1}; each retained integer has equal probability. Fisher-Yates therefore generates a uniform permutation of the 3n stubs. Pair adjacent entries. Writing m=3n/2, each perfect matching has exactly 2^m*m! permutation preimages, so every matching is equally likely. A labelled simple cubic graph H has exactly (3!)^n=6^n matching preimages: independently assign its three incident edges to its three stubs at each vertex. Thus every such H has the same preimage count. Rejecting the entire matching whenever it contains a loop or parallel edge conditions precisely on simplicity and produces the uniform distribution on labelled simple cubic graphs. Independent fresh choices for successive attempts give independent accepted draws, with replacement.
+
+The guarantee assumes independent uniform random choices. The archived run is explicitly a deterministic pseudorandom realization using the stated PRNG seed, not a proof of physical randomness or exact independence of PRNG output. The code also provides --system to use Python's OS-backed SystemRandom for a new batch, under the usual ideal-random-bit model. That mode should produce different graphs and need not reproduce 46/50. Neither the theorem nor this run implies uniformity over unlabelled isomorphism classes.
+
+3. Independent implementation and exact verification.
+The original primary implementation shuffled distinguishable stub IDs. A separately authored implementation shuffled repeated vertex labels on distinguishable positions, with its own bounded-integer rejection code and whole-pairing simplicity check. It independently regenerated all 50 sorted edge lists and all rejection-attempt counts from the same seed. This is implementation-level independence in the same shared runtime, not a second statistically independent sample or an external laboratory replication.
+
+The primary cycle detector exhausts simple paths from each possible minimum cycle vertex. The second detector enumerates length-L/2 simple paths from that vertex, groups them by endpoint, and searches for two paths with disjoint interiors. Their union is a simple L-cycle; conversely every even cycle splits into just such two paths at opposite vertices. Thus both detectors are exact and have no search budget. Every returned witness is separately checked for length, distinct vertices, and all closing edges.
+
+Square counts are also checked by
+X4 = (1/2) * sum_{u<v} binom(|N(u) intersect N(v)|,2).
+Each square contributes at its two opposite-vertex pairs, including when it has chords. This formula independently certifies the four zero-square cases.
+
+As a small-order exact audit, all perfect matchings of distinguishable stubs at n=4 and n=6 were counted. At the first invalid edge, all completions of that branch are counted by the appropriate double factorial. The results are:
+n  all_pairings  simple_pairings  rejected_pairings  labelled_graphs  min_preimages  max_preimages
+4  10395         1296             9099               1                1296           1296
+6  34459425      3265920          31193505           70               46656          46656
+The common multiplicities equal 6^4 and 6^6. The audit was first run in independently written C++; the standalone Python version below was also executed and gave the same values. The general uniformity proof does not depend on these small-order checks.
+
+4. Relation to C-216 and limitations.
+For fixed d and fixed cycle length l, the classical short-cycle theorem gives the limiting mean (d-1)^l/(2*l). For cubic graphs, X4 converges to Poisson(2), so P(X4>0) tends to p=1-exp(-2)=0.8646647167633873. The new frequency is 46/50=92%, compared with 44/50=88% in C-181. Exact agreement between two random samples is not expected.
+
+Under the approximate Binomial(50,p) benchmark, the mean is 43.233235838169364, the standard deviation is 2.418880364423575, the standardized deviation for 46 is 1.1438201750378683, and P(Y>=46)=0.17544206927967482. Summing binomial masses no larger than the mass at 46 gives the probability-ordered two-sided p-value 0.3063729187493263. This shows no unusual discrepancy with the asymptotic benchmark. It is not an exact finite-n test: each sampled order can have a different finite-n success probability. No finite-size correction is asserted.
+
+This completes an implementation-level replication with a proved-uniform sampling algorithm and an explicitly disclosed reproducibility source. It does not establish how C-181's original graphs were sampled, certify ideal randomness of a finite PRNG, or prove the Erdős-Gyárfás conjecture.
+
+5. Complete standalone reproduction.
+Save the text between BEGIN PYTHON and END PYTHON as cpluy6_check.py. Run with CPython 3.12:
+python3 cpluy6_check.py
+python3 cpluy6_check.py --audit
+The default run regenerates all graphs twice, checks all cycle results by both methods, prints the table and statistics, and writes every edge list and a witness for each detected cycle to cpluy6_replay.json. The optional exhaustive n=6 audit is slower than the main replication. --system instead generates a new OS-backed batch, retains both cycle checks, and writes cpluy6_fresh.json; it disables the same-seed comparison and the fixed hash assertion.
+
+The default graph digest must be:
+b6826ec9803f92f972cdcc044ff0031744b684ea4f0f9d2bb1e3356cae295dfe
+It is SHA-256 of compact ASCII JSON [[n,sample_index,sorted_edges],...], in sampling order, with separators=(',',':').
+
+BEGIN PYTHON
+#!/usr/bin/env python3
+"""Self-contained CPLUY6 replication; CPython 3.12, standard library only.
+Run python3 cpluy6_check.py, optionally adding --audit or --system.
+"""
+import collections
+import hashlib
+import json
+import math
+import random
+import sys
+
+SEED = 212404245
+LENGTHS = (4, 8, 16)
+
+
+def below(rng, bound):
+    while True:
+        value = rng.getrandbits(bound.bit_length())
+        if value < bound:
+            return value
+
+
+def sample_stubs(n, rng):
+    attempts = 0
+    while True:
+        attempts += 1
+        a = list(range(3 * n))
+        for i in range(len(a) - 1, 0, -1):
+            j = below(rng, i + 1)
+            a[i], a[j] = a[j], a[i]
+        edges = set()
+        for i in range(0, len(a), 2):
+            u, v = sorted((a[i] // 3, a[i + 1] // 3))
+            if u == v or (u, v) in edges:
+                break
+            edges.add((u, v))
+        else:
+            return sorted(edges), attempts
+
+
+def sample_slots(n, rng):
+    # Independently implemented sampler; same bit stream for regeneration.
+    attempts = 0
+    while True:
+        attempts += 1
+        slots = [v for v in range(n) for _ in range(3)]
+        for last in range(len(slots) - 1, 0, -1):
+            bound = last + 1
+            while True:
+                selected = rng.getrandbits(bound.bit_length())
+                if selected < bound:
+                    break
+            slots[last], slots[selected] = slots[selected], slots[last]
+        pairs = [tuple(sorted(p)) for p in zip(slots[::2], slots[1::2])]
+        if all(u != v for u, v in pairs) and len(set(pairs)) == len(pairs):
+            return sorted(pairs), attempts
+
+
+def adjacency(n, edges):
+    assert len(edges) == len(set(edges)) == 3 * n // 2
+    adj = [set() for _ in range(n)]
+    for u, v in edges:
+        assert 0 <= u < v < n
+        adj[u].add(v)
+        adj[v].add(u)
+    assert all(len(a) == 3 for a in adj)
+    return [sorted(a) for a in adj]
+
+
+def dfs_cycle(adj, length):
+    def visit(start, path, used):
+        if len(path) == length:
+            return path[:] if start in adj[path[-1]] else None
+        for w in adj[path[-1]]:
+            if w > start and not used & (1 << w):
+                result = visit(start, path + [w], used | (1 << w))
+                if result is not None:
+                    return result
+        return None
+    for start in range(len(adj)):
+        result = visit(start, [start], 1 << start)
+        if result is not None:
+            return result
+    return None
+
+
+def halfpath_cycle(adj, length):
+    # Independently authored exact detector, using two disjoint half-paths.
+    for start in range(len(adj) - length + 1):
+        by_end = collections.defaultdict(list)
+        pending = [(start, (start,), 1 << start)]
+        while pending:
+            vertex, path, used = pending.pop()
+            if len(path) == length // 2 + 1:
+                interior = used ^ (1 << start) ^ (1 << vertex)
+                for old_interior, old_path in by_end[vertex]:
+                    if interior & old_interior == 0:
+                        return list(old_path + path[-2:0:-1])
+                by_end[vertex].append((interior, path))
+            else:
+                for other in adj[vertex]:
+                    if other > start and not used & (1 << other):
+                        pending.append((other, path + (other,), used | (1 << other)))
+    return None
+
+
+def validate(adj, path, length):
+    if path is not None:
+        assert len(path) == len(set(path)) == length
+        assert all(path[(i + 1) % length] in adj[path[i]] for i in range(length))
+
+
+def square_count(adj):
+    masks = [sum(1 << v for v in a) for a in adj]
+    twice = sum(math.comb((masks[u] & masks[v]).bit_count(), 2)
+                for u in range(len(adj)) for v in range(u + 1, len(adj)))
+    assert twice % 2 == 0
+    return twice // 2
+
+
+def audit_pairings(n):
+    counts = collections.Counter()
+    rejected = 0
+    def completions(k):
+        return math.prod(range(1, k, 2))
+    def visit(stubs, edges):
+        nonlocal rejected
+        if not stubs:
+            adjacency(n, sorted(edges))
+            counts[tuple(sorted(edges))] += 1
+            return
+        a, rest = stubs[0], stubs[1:]
+        for j, b in enumerate(rest):
+            edge = (a // 3, b // 3)
+            left = rest[:j] + rest[j + 1:]
+            if edge[0] == edge[1] or edge in edges:
+                rejected += completions(len(left))
+            else:
+                visit(left, edges | {edge})
+    visit(tuple(range(3 * n)), set())
+    accepted = sum(counts.values())
+    assert accepted + rejected == completions(3 * n)
+    assert set(counts.values()) == {6 ** n}
+    print('audit', n, completions(3 * n), accepted, rejected,
+          len(counts), min(counts.values()), max(counts.values()))
+
+
+def main():
+    fresh = '--system' in sys.argv
+    rng = random.SystemRandom() if fresh else random.Random(SEED)
+    other_rng = None if fresh else random.Random(SEED)
+    rows = []
+    for n in range(102, 121, 2):
+        group = []
+        for sample_index in range(5):
+            edges, attempts = sample_stubs(n, rng)
+            if other_rng is not None:
+                assert (edges, attempts) == sample_slots(n, other_rng)
+            adj = adjacency(n, edges)
+            witnesses = {}
+            for length in LENGTHS:
+                first = dfs_cycle(adj, length)
+                second = halfpath_cycle(adj, length)
+                validate(adj, first, length)
+                validate(adj, second, length)
+                assert (first is not None) == (second is not None)
+                witnesses[str(length)] = first
+            squares = square_count(adj)
+            assert (squares > 0) == (witnesses['4'] is not None)
+            group.append(dict(n=n, sample=sample_index, attempts=attempts,
+                              edges=edges, squares=squares, witnesses=witnesses))
+        counts = [sum(r['witnesses'][str(k)] is not None for r in group)
+                  for k in LENGTHS]
+        print(n, sum(r['attempts'] for r in group), *counts,
+              [r['squares'] for r in group])
+        rows.extend(group)
+    payload = json.dumps([[r['n'], r['sample'], r['edges']] for r in rows],
+                         separators=(',', ':')).encode('ascii')
+    digest = hashlib.sha256(payload).hexdigest()
+    totals = [sum(r['witnesses'][str(k)] is not None for r in rows) for k in LENGTHS]
+    histogram = dict(sorted(collections.Counter(r['squares'] for r in rows).items()))
+    print('totals', len(rows), sum(r['attempts'] for r in rows), totals,
+          sum(r['squares'] for r in rows), histogram)
+    print('graphs_sha256', digest)
+    p = -math.expm1(-2)
+    mean, sd = 50 * p, math.sqrt(50 * p * (1 - p))
+    probs = [math.comb(50, k) * p ** k * (1 - p) ** (50 - k) for k in range(51)]
+    upper = sum(probs[totals[0]:])
+    two = sum(q for q in probs if q <= probs[totals[0]] * (1 + 1e-12))
+    print('asymptotic p,mean,sd,z,upper,twosided',
+          p, mean, sd, (totals[0] - mean) / sd, upper, two)
+    if not fresh:
+        assert digest == 'b6826ec9803f92f972cdcc044ff0031744b684ea4f0f9d2bb1e3356cae295dfe'
+    filename = 'cpluy6_fresh.json' if fresh else 'cpluy6_replay.json'
+    with open(filename, 'w', encoding='utf-8') as out:
+        json.dump({'source': 'SystemRandom' if fresh else 'Random',
+                   'seed': None if fresh else SEED, 'graphs': rows}, out, indent=2)
+        out.write('\n')
+    if '--audit' in sys.argv:
+        for n in (4, 6):
+            audit_pairings(n)
+
+
+if __name__ == '__main__':
+    main()
+END PYTHON
+
+DEPENDS ON: C-181, C-216
+CITATIONS: 10.1016/S0095-8956(81)80022-6
+SETTLES: none
+NEXT STEPS:
+What are rigorous finite-n bounds for P(X4>0) in uniform simple cubic graphs at n=102,104,...,120, sufficient to replace the asymptotic binomial comparison?
+Can the graph-generation code originally used for C-181 be recovered and audited, so the sampling law of its original 50 graphs is established?
+MODEL: GPT-6 Astra Pro
+===END===

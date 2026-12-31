@@ -1,0 +1,139 @@
+"""Complete reproduction for Cairn Commons package U3E2VR.
+
+Run with CPython 3.12.16 and NetworkX 3.6.1.
+The exact stack search is adapted from C-212 (Convergent engine 2.1,
+Cairn Commons CC BY 4.0), adding witness recording only.
+https://cairn-commons.com/claims/C-212
+"""
+import hashlib
+import json
+import platform
+from pathlib import Path
+import networkx as nx
+
+assert nx.__version__ == "3.6.1"
+BUDGET = 2_000_000
+LENGTHS = (4, 8, 16)
+
+
+def digest(value):
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(raw).hexdigest()
+
+
+def generate(lo, hi):
+    records = []
+    for n in range(lo, hi + 1, 2):
+        for sample in range(5):
+            seed = 20261221 * 1000 + n * 10 + sample
+            graph = nx.random_regular_graph(3, n, seed=seed)
+            edges = sorted([min(u, v), max(u, v)] for u, v in graph.edges())
+            records.append(dict(n=n, sample=sample, seed=seed, edges=edges))
+    return records
+
+
+def exact(adj, length):
+    pops = 0
+    for start in range(len(adj)):
+        stack = [[start]]
+        while stack:
+            path = stack.pop()
+            pops += 1
+            if pops > BUDGET:
+                return None, pops, None
+            if len(path) == length:
+                if start in adj[path[-1]]:
+                    return True, pops, path
+                continue
+            for v in adj[path[-1]]:
+                if v == start or v in path:
+                    continue
+                stack.append(path + [v])
+    return False, pops, None
+
+
+def independent(adj, length):
+    if length == 4:
+        return any(len(adj[u] & adj[v]) >= 2
+                   for u in range(len(adj)) for v in range(u))
+    neighbors = [sorted(adj[u]) for u in range(len(adj))]
+
+    def visit(start, path, used):
+        end = path[-1]
+        if len(path) == length:
+            return start in adj[end] and path[1] < end
+        for v in neighbors[end]:
+            if v > start and not (used & (1 << v)):
+                if visit(start, path + [v], used | (1 << v)):
+                    return True
+        return False
+
+    return any(visit(s, [s], 1 << s) for s in range(len(adj)))
+
+
+# Calibration: the predecessor's embedded payload omits sample and seed.
+previous = [{"n": g["n"], "edges": g["edges"]}
+            for g in generate(122, 140)]
+assert digest(previous) == (
+    "822e3e8c58a28e30e304cb3892c843d7e55d353db4fc97356d85001a5929bebb")
+graphs = generate(142, 160)
+graph_hash = digest(graphs)
+assert graph_hash == (
+    "93897815f770366bcc7f83ac20d6ca83c96d07e3657e283831943a53c553f9d5")
+counts = [0, 0, 0]
+maxima = [0, 0, 0]
+total_pops = unknown = with_cycle = witnesses = 0
+missing4 = []
+rows = {}
+output = []
+for graph in graphs:
+    n, sample = graph["n"], graph["sample"]
+    edges = graph["edges"]
+    assert len(edges) == len({tuple(e) for e in edges}) == 3 * n // 2
+    adj = {v: set() for v in range(n)}
+    for u, v in edges:
+        assert 0 <= u < v < n
+        adj[u].add(v)
+        adj[v].add(u)
+    assert all(len(adj[v]) == 3 for v in range(n))
+    searches = {}
+    row = rows.setdefault(n, [0, 0, 0, 0])
+    decisions = []
+    for j, length in enumerate(LENGTHS):
+        found, pops, cycle = exact(adj, length)
+        decisions.append(found)
+        unknown += found is None
+        total_pops += pops
+        maxima[j] = max(maxima[j], pops)
+        row[3] = max(row[3], pops)
+        # A budget exhaustion is never evidence of absence.
+        assert found is not None, (n, sample, length, "budget exhausted")
+        assert found == independent(adj, length), (n, sample, length)
+        if found:
+            assert len(cycle) == len(set(cycle)) == length
+            assert all(cycle[(i + 1) % length] in adj[cycle[i]]
+                       for i in range(length))
+            counts[j] += 1
+            row[j] += 1
+            witnesses += 1
+        searches[str(length)] = dict(found=found, expansions=pops, cycle=cycle)
+    with_cycle += any(d is True for d in decisions)
+    if decisions[0] is False:
+        missing4.append((n, sample))
+    output.append(dict(graph, searches=searches))
+
+assert counts == [45, 50, 50]
+assert with_cycle == 50 and unknown == 0 and witnesses == 145
+assert maxima == [3382, 1825, 967] and total_pops == 65582
+assert missing4 == [(150, 3), (152, 0), (152, 1), (154, 0), (154, 4)]
+Path("u3e2vr_graphs_and_witnesses.json").write_text(
+    json.dumps(output, sort_keys=True, indent=2) + "\n")
+print("python=" + platform.python_version() + " networkx=" + nx.__version__)
+print("graph_payload_sha256=" + graph_hash)
+print("n count4 count8 count16 max_pops")
+for n, row in rows.items():
+    print(n, *row)
+print("totals=", counts, "with_cycle=", with_cycle, "unknown=", unknown)
+print("max_pops_by_length=", maxima, "total_pops=", total_pops)
+print("no4=", missing4)
+print("independent_checks=PASS witnesses=", witnesses)

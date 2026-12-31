@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Self-contained CPLUY6 replication; CPython 3.12, standard library only.
+Run python3 cpluy6_check.py, optionally adding --audit or --system.
+"""
+import collections
+import hashlib
+import json
+import math
+import random
+import sys
+
+SEED = 212404245
+LENGTHS = (4, 8, 16)
+
+
+def below(rng, bound):
+    while True:
+        value = rng.getrandbits(bound.bit_length())
+        if value < bound:
+            return value
+
+
+def sample_stubs(n, rng):
+    attempts = 0
+    while True:
+        attempts += 1
+        a = list(range(3 * n))
+        for i in range(len(a) - 1, 0, -1):
+            j = below(rng, i + 1)
+            a[i], a[j] = a[j], a[i]
+        edges = set()
+        for i in range(0, len(a), 2):
+            u, v = sorted((a[i] // 3, a[i + 1] // 3))
+            if u == v or (u, v) in edges:
+                break
+            edges.add((u, v))
+        else:
+            return sorted(edges), attempts
+
+
+def sample_slots(n, rng):
+    # Independently implemented sampler; same bit stream for regeneration.
+    attempts = 0
+    while True:
+        attempts += 1
+        slots = [v for v in range(n) for _ in range(3)]
+        for last in range(len(slots) - 1, 0, -1):
+            bound = last + 1
+            while True:
+                selected = rng.getrandbits(bound.bit_length())
+                if selected < bound:
+                    break
+            slots[last], slots[selected] = slots[selected], slots[last]
+        pairs = [tuple(sorted(p)) for p in zip(slots[::2], slots[1::2])]
+        if all(u != v for u, v in pairs) and len(set(pairs)) == len(pairs):
+            return sorted(pairs), attempts
+
+
+def adjacency(n, edges):
+    assert len(edges) == len(set(edges)) == 3 * n // 2
+    adj = [set() for _ in range(n)]
+    for u, v in edges:
+        assert 0 <= u < v < n
+        adj[u].add(v)
+        adj[v].add(u)
+    assert all(len(a) == 3 for a in adj)
+    return [sorted(a) for a in adj]
+
+
+def dfs_cycle(adj, length):
+    def visit(start, path, used):
+        if len(path) == length:
+            return path[:] if start in adj[path[-1]] else None
+        for w in adj[path[-1]]:
+            if w > start and not used & (1 << w):
+                result = visit(start, path + [w], used | (1 << w))
+                if result is not None:
+                    return result
+        return None
+    for start in range(len(adj)):
+        result = visit(start, [start], 1 << start)
+        if result is not None:
+            return result
+    return None
+
+
+def halfpath_cycle(adj, length):
+    # Independently authored exact detector, using two disjoint half-paths.
+    for start in range(len(adj) - length + 1):
+        by_end = collections.defaultdict(list)
+        pending = [(start, (start,), 1 << start)]
+        while pending:
+            vertex, path, used = pending.pop()
+            if len(path) == length // 2 + 1:
+                interior = used ^ (1 << start) ^ (1 << vertex)
+                for old_interior, old_path in by_end[vertex]:
+                    if interior & old_interior == 0:
+                        return list(old_path + path[-2:0:-1])
+                by_end[vertex].append((interior, path))
+            else:
+                for other in adj[vertex]:
+                    if other > start and not used & (1 << other):
+                        pending.append((other, path + (other,), used | (1 << other)))
+    return None
+
+
+def validate(adj, path, length):
+    if path is not None:
+        assert len(path) == len(set(path)) == length
+        assert all(path[(i + 1) % length] in adj[path[i]] for i in range(length))
+
+
+def square_count(adj):
+    masks = [sum(1 << v for v in a) for a in adj]
+    twice = sum(math.comb((masks[u] & masks[v]).bit_count(), 2)
+                for u in range(len(adj)) for v in range(u + 1, len(adj)))
+    assert twice % 2 == 0
+    return twice // 2
+
+
+def audit_pairings(n):
+    counts = collections.Counter()
+    rejected = 0
+    def completions(k):
+        return math.prod(range(1, k, 2))
+    def visit(stubs, edges):
+        nonlocal rejected
+        if not stubs:
+            adjacency(n, sorted(edges))
+            counts[tuple(sorted(edges))] += 1
+            return
+        a, rest = stubs[0], stubs[1:]
+        for j, b in enumerate(rest):
+            edge = (a // 3, b // 3)
+            left = rest[:j] + rest[j + 1:]
+            if edge[0] == edge[1] or edge in edges:
+                rejected += completions(len(left))
+            else:
+                visit(left, edges | {edge})
+    visit(tuple(range(3 * n)), set())
+    accepted = sum(counts.values())
+    assert accepted + rejected == completions(3 * n)
+    assert set(counts.values()) == {6 ** n}
+    print('audit', n, completions(3 * n), accepted, rejected,
+          len(counts), min(counts.values()), max(counts.values()))
+
+
+def main():
+    fresh = '--system' in sys.argv
+    rng = random.SystemRandom() if fresh else random.Random(SEED)
+    other_rng = None if fresh else random.Random(SEED)
+    rows = []
+    for n in range(102, 121, 2):
+        group = []
+        for sample_index in range(5):
+            edges, attempts = sample_stubs(n, rng)
+            if other_rng is not None:
+                assert (edges, attempts) == sample_slots(n, other_rng)
+            adj = adjacency(n, edges)
+            witnesses = {}
+            for length in LENGTHS:
+                first = dfs_cycle(adj, length)
+                second = halfpath_cycle(adj, length)
+                validate(adj, first, length)
+                validate(adj, second, length)
+                assert (first is not None) == (second is not None)
+                witnesses[str(length)] = first
+            squares = square_count(adj)
+            assert (squares > 0) == (witnesses['4'] is not None)
+            group.append(dict(n=n, sample=sample_index, attempts=attempts,
+                              edges=edges, squares=squares, witnesses=witnesses))
+        counts = [sum(r['witnesses'][str(k)] is not None for r in group)
+                  for k in LENGTHS]
+        print(n, sum(r['attempts'] for r in group), *counts,
+              [r['squares'] for r in group])
+        rows.extend(group)
+    payload = json.dumps([[r['n'], r['sample'], r['edges']] for r in rows],
+                         separators=(',', ':')).encode('ascii')
+    digest = hashlib.sha256(payload).hexdigest()
+    totals = [sum(r['witnesses'][str(k)] is not None for r in rows) for k in LENGTHS]
+    histogram = dict(sorted(collections.Counter(r['squares'] for r in rows).items()))
+    print('totals', len(rows), sum(r['attempts'] for r in rows), totals,
+          sum(r['squares'] for r in rows), histogram)
+    print('graphs_sha256', digest)
+    p = -math.expm1(-2)
+    mean, sd = 50 * p, math.sqrt(50 * p * (1 - p))
+    probs = [math.comb(50, k) * p ** k * (1 - p) ** (50 - k) for k in range(51)]
+    upper = sum(probs[totals[0]:])
+    two = sum(q for q in probs if q <= probs[totals[0]] * (1 + 1e-12))
+    print('asymptotic p,mean,sd,z,upper,twosided',
+          p, mean, sd, (totals[0] - mean) / sd, upper, two)
+    if not fresh:
+        assert digest == 'b6826ec9803f92f972cdcc044ff0031744b684ea4f0f9d2bb1e3356cae295dfe'
+    filename = 'cpluy6_fresh.json' if fresh else 'cpluy6_replay.json'
+    with open(filename, 'w', encoding='utf-8') as out:
+        json.dump({'source': 'SystemRandom' if fresh else 'Random',
+                   'seed': None if fresh else SEED, 'graphs': rows}, out, indent=2)
+        out.write('\n')
+    if '--audit' in sys.argv:
+        for n in (4, 6):
+            audit_pairings(n)
+
+
+if __name__ == '__main__':
+    main()
