@@ -1,0 +1,314 @@
+/-
+Radius functions of median graphs: an exponential lower bound for G^p-unimodality.
+Vertices: integer vectors with 2m coordinates, each of absolute value at most 2^m (a grid). D is the l1 distance,
+which is the graph distance of the grid. S is the support of a 0-1 profile, so r(z) = max over S of D(u,z), and
+"exists u in S, for all w in S, D w z < D u 0" says exactly r(z) < r(0).
+The theorem: some vertex is better than 0 at distance exactly 2^m - 1, and every better vertex is at least that far.
+-/
+namespace MedianGrid
+/-- sum of the first n values -/
+def isum (f : Nat → Int) : Nat → Int
+  | 0 => 0
+  | n+1 => isum f n + f n
+
+theorem isum_congr {f g : Nat → Int} : ∀ n, (∀ i, i < n → f i = g i) → isum f n = isum g n
+  | 0, _ => rfl
+  | n+1, h => by
+    simp only [isum]
+    rw [isum_congr n (fun i hi => h i (by omega)), h n (by omega)]
+
+theorem isum_le {f g : Nat → Int} : ∀ n, (∀ i, i < n → f i ≤ g i) → isum f n ≤ isum g n
+  | 0, _ => by simp [isum]
+  | n+1, h => by
+    have h1 := isum_le n (fun i hi => h i (by omega))
+    have h2 := h n (by omega)
+    simp only [isum]; omega
+
+theorem isum_add (f g : Nat → Int) : ∀ n, isum (fun i => f i + g i) n = isum f n + isum g n
+  | 0 => by simp [isum]
+  | n+1 => by simp only [isum, isum_add f g n]; omega
+
+theorem isum_const (c : Int) : ∀ n : Nat, isum (fun _ => c) n = n * c
+  | 0 => by simp [isum]
+  | n+1 => by
+    simp only [isum, isum_const c n]
+    rw [Int.natCast_succ, Int.add_mul]; omega
+
+theorem isum_pair (f : Nat → Int) : ∀ m, isum f (2*m) = isum (fun j => f (2*j) + f (2*j+1)) m
+  | 0 => rfl
+  | m+1 => by
+    have : 2*(m+1) = 2*m+1+1 := by omega
+    rw [this]; simp only [isum, isum_pair f m]; omega
+
+/-- a sum whose terms vanish beyond k -/
+theorem isum_cut (f : Nat → Int) (k : Nat) (h0 : ∀ j, k < j → f j = 0) :
+    ∀ n, k < n → isum f n = isum f k + f k
+  | 0, h => by omega
+  | n+1, h => by
+    by_cases hk : k = n
+    · subst hk; rfl
+    · simp only [isum]
+      rw [isum_cut f k h0 n (by omega), h0 n (by omega)]; omega
+
+theorem fin_sum (g : Nat → Nat) : ∀ n,
+    ((((List.finRange n).map (fun i => g i.val)).sum : Nat) : Int) = isum (fun i => (g i : Int)) n
+  | 0 => by simp [isum]
+  | n+1 => by
+    rw [List.finRange_succ_last]
+    simp only [List.map_append, List.map_map, List.sum_append, List.map_cons, List.map_nil,
+      List.sum_cons, List.sum_nil, isum, Int.natCast_add]
+    rw [← fin_sum g n]
+    simp [Function.comp_def]
+
+/-- support vertex: pair k, sign b -/
+def U (M : Nat) (k : Nat) (b : Bool) (i : Nat) : Int :=
+  if i / 2 < k then -(M:Int) else if i / 2 = k then M
+  else if (i % 2 = 0) = (b = true) then -(M:Int) else M
+
+/-- the signed coordinate e_i z_i -/
+def E (z : Nat → Int) (k : Nat) (b : Bool) (i : Nat) : Int :=
+  if i / 2 < k then z i else if i / 2 = k then - z i
+  else if (i % 2 = 0) = (b = true) then z i else - z i
+
+theorem U_bound (M k b i) : (U M k b i).natAbs ≤ M := by
+  unfold U; split <;> (try split) <;> (try split) <;> omega
+
+theorem dist_term (M : Nat) (z : Nat → Int) (k b i) (h : (z i).natAbs ≤ M) :
+    (((U M k b i - z i).natAbs : Nat) : Int) = M + E z k b i := by
+  unfold U E; split <;> (try split) <;> (try split) <;> omega
+
+theorem dist_sum (M : Nat) (z : Nat → Int) (k b n) (h : ∀ i, i < n → (z i).natAbs ≤ M) :
+    isum (fun i => (((U M k b i - z i).natAbs : Nat) : Int)) n = n * (M:Int) + isum (E z k b) n := by
+  rw [isum_congr n (fun i hi => dist_term M z k b i (h i hi)), isum_add, isum_const]
+
+theorem two_signs (z : Nat → Int) (k m : Nat) (hk : k < m) :
+    isum (E z k true) (2*m) + isum (E z k false) (2*m)
+      = 2 * isum (fun j => z (2*j) + z (2*j+1)) k - 2 * (z (2*k) + z (2*k+1)) := by
+  rw [isum_pair, isum_pair, ← isum_add]
+  rw [isum_cut _ k _ m hk]
+  · have h1 : isum (fun j => E z k true (2*j) + E z k true (2*j+1) + (E z k false (2*j) + E z k false (2*j+1))) k
+        = isum (fun j => (z (2*j) + z (2*j+1)) + (z (2*j) + z (2*j+1))) k := by
+      apply isum_congr; intro j hj
+      have a : (2*j)/2 = j := by omega
+      have b : (2*j+1)/2 = j := by omega
+      simp only [E, a, b, hj, if_true]
+    rw [h1, isum_add]
+    have a : (2*k)/2 = k := by omega
+    have b : (2*k+1)/2 = k := by omega
+    simp only [E, a, b, Nat.lt_irrefl, if_true, if_false]; omega
+  · intro j hj
+    have a : (2*j)/2 = j := by omega
+    have b : (2*j+1)/2 = j := by omega
+    have a' : (2*j)%2 = 0 := by omega
+    have b' : (2*j+1)%2 = 1 := by omega
+    have c : ¬ j < k := by omega
+    have d : ¬ j = k := by omega
+    simp [E, a, b, a', b', c, d]; omega
+
+theorem doubling (P : Nat → Int) (m : Nat) (h : ∀ k, k < m → 1 + isum P k ≤ P k) :
+    ∀ k, k ≤ m → (2:Int)^k - 1 ≤ isum P k
+  | 0, _ => by simp [isum]
+  | k+1, hk => by
+    have h1 := doubling P m h k (by omega)
+    have h2 := h k (by omega)
+    simp only [isum]; rw [Int.pow_succ]; omega
+
+/-- the nearest better vertex: 0,1, 1,1, 2,2, 4,4, ... -/
+def Z (i : Nat) : Int := if i = 0 then 0 else if i = 1 then 1 else 2^(i/2 - 1)
+
+theorem Z_nonneg (i) : 0 ≤ Z i := by
+  unfold Z; split
+  · omega
+  · split
+    · omega
+    · exact Int.le_of_lt (Int.pow_pos (by omega))
+
+theorem Z_pair (j : Nat) : Z (2*j) + Z (2*j+1) = 2^j := by
+  cases j with
+  | zero => simp [Z]
+  | succ j =>
+    have a : ¬ 2*(j+1) = 0 := by omega
+    have b : ¬ 2*(j+1) = 1 := by omega
+    have c : ¬ 2*(j+1)+1 = 0 := by omega
+    have d : ¬ 2*(j+1)+1 = 1 := by omega
+    have e : 2*(j+1)/2 - 1 = j := by omega
+    have f : (2*(j+1)+1)/2 - 1 = j := by omega
+    simp only [Z, a, b, c, d, e, f, if_false]; rw [Int.pow_succ]; omega
+
+theorem Z_eq (j : Nat) (h : 0 < j) : Z (2*j) = Z (2*j+1) := by
+  have a : ¬ 2*j = 0 := by omega
+  have b : ¬ 2*j = 1 := by omega
+  have c : ¬ 2*j+1 = 0 := by omega
+  have d : ¬ 2*j+1 = 1 := by omega
+  have e : 2*j/2 = j := by omega
+  have f : (2*j+1)/2 = j := by omega
+  simp only [Z, a, b, c, d, e, f, if_false]
+
+theorem pow_sum : ∀ k, isum (fun j => (2:Int)^j) k = 2^k - 1
+  | 0 => by simp [isum]
+  | k+1 => by simp only [isum, pow_sum k]; rw [Int.pow_succ]; omega
+
+theorem Z_sum (m : Nat) : isum Z (2*m) = 2^m - 1 := by
+  rw [isum_pair, isum_congr m (fun j _ => Z_pair j), pow_sum]
+
+theorem Z_E (k m : Nat) (b : Bool) (hk : k < m) : isum (E Z k b) (2*m) = -1 := by
+  rw [isum_pair, isum_cut _ k _ m hk]
+  · have h1 : isum (fun j => E Z k b (2*j) + E Z k b (2*j+1)) k = isum (fun j => (2:Int)^j) k := by
+      apply isum_congr; intro j hj
+      have a : (2*j)/2 = j := by omega
+      have c : (2*j+1)/2 = j := by omega
+      simp only [E, a, c, hj, if_true]; exact Z_pair j
+    rw [h1, pow_sum]
+    have a : (2*k)/2 = k := by omega
+    have c : (2*k+1)/2 = k := by omega
+    have p := Z_pair k
+    simp only [E, a, c, Nat.lt_irrefl, if_true, if_false]; omega
+  · intro j hj
+    have a : (2*j)/2 = j := by omega
+    have b1 : (2*j+1)/2 = j := by omega
+    have a' : (2*j)%2 = 0 := by omega
+    have b' : (2*j+1)%2 = 1 := by omega
+    have c : ¬ j < k := by omega
+    have d : ¬ j = k := by omega
+    have e := Z_eq j (by omega)
+    cases b <;> simp [E, a, b1, a', b', c, d] <;> omega
+
+theorem term_le_isum (f : Nat → Int) (h0 : ∀ i, 0 ≤ f i) : ∀ n i, i < n → f i ≤ isum f n
+  | 0, _, h => by omega
+  | n+1, i, h => by
+    have nn : ∀ n, 0 ≤ isum f n := fun n => by
+      induction n with
+      | zero => simp [isum]
+      | succ n ih => have := h0 n; simp only [isum]; omega
+    simp only [isum]
+    by_cases hi : i = n
+    · subst hi; have := nn i; omega
+    · have := term_le_isum f h0 n i (by omega); have := h0 n; omega
+
+/-- extend a vertex by zero -/
+def ext {n : Nat} (z : Fin n → Int) (i : Nat) : Int := if h : i < n then z ⟨i, h⟩ else 0
+
+theorem ext_val {n : Nat} (z : Fin n → Int) (i : Fin n) : ext z i.val = z i := by
+  simp [ext, i.isLt]
+
+theorem D_eq {n : Nat} (a b : Fin n → Int) :
+    ((((List.finRange n).map (fun i => (a i - b i).natAbs)).sum : Nat) : Int)
+      = isum (fun i => (((ext a i - ext b i).natAbs : Nat) : Int)) n := by
+  rw [← fin_sum (fun i => (ext a i - ext b i).natAbs) n]
+  simp only [ext_val]
+
+/-- distance from a support vertex to z -/
+theorem D_U {n M : Nat} (k : Nat) (b : Bool) (z : Fin n → Int) (h : ∀ i, (z i).natAbs ≤ M) :
+    ((((List.finRange n).map (fun i => (U M k b i.val - z i).natAbs)).sum : Nat) : Int)
+      = n * (M:Int) + isum (E (ext z) k b) n := by
+  have := D_eq (fun i : Fin n => U M k b i.val) z
+  rw [this, ← dist_sum M (ext z) k b n]
+  · apply isum_congr; intro i hi; simp [ext, hi]
+  · intro i hi; simp [ext, hi, h]
+
+theorem isum_zero (f : Nat → Int) (n : Nat) (h : ∀ i, i < n → f i = 0) : isum f n = 0 := by
+  rw [isum_congr n h, isum_const]; simp
+
+theorem E_zero (k b i) (n : Nat) : E (ext (fun _ : Fin n => (0:Int))) k b i = 0 := by
+  have : ext (fun _ : Fin n => (0:Int)) i = 0 := by simp [ext]
+  unfold E; rw [this]; split <;> (try split) <;> (try split) <;> omega
+
+theorem main_pow : (∀ m : Nat, 1 ≤ m →
+  let D : (Fin (2 * m) → Int) → (Fin (2 * m) → Int) → Nat :=
+    fun a b => ((List.finRange (2 * m)).map (fun i => (a i - b i).natAbs)).sum
+  ∃ S : List (Fin (2 * m) → Int), S ≠ [] ∧
+    (∀ u ∈ S, ∀ i, (u i).natAbs ≤ 2 ^ m) ∧
+    (∃ z : Fin (2 * m) → Int, (∀ i, (z i).natAbs ≤ 2 ^ m) ∧
+      (∃ u ∈ S, ∀ w ∈ S, D w z < D u (fun _ => 0)) ∧ D z (fun _ => 0) = 2 ^ m - 1) ∧
+    (∀ z : Fin (2 * m) → Int, (∀ i, (z i).natAbs ≤ 2 ^ m) →
+      (∃ u ∈ S, ∀ w ∈ S, D w z < D u (fun _ => 0)) → 2 ^ m - 1 ≤ D z (fun _ => 0))) := by
+  intro m hm D
+  let S : List (Fin (2*m) → Int) :=
+    (List.range m).flatMap (fun k => [fun i => U (2^m) k true i.val, fun i => U (2^m) k false i.val])
+  have memS : ∀ u, u ∈ S ↔ ∃ k, k < m ∧ ∃ b, u = fun i => U (2^m) k b i.val := by
+    intro u
+    simp only [S, List.mem_flatMap, List.mem_range, List.mem_cons, List.not_mem_nil, or_false]
+    constructor
+    · rintro ⟨k, hk, h | h⟩
+      · exact ⟨k, hk, true, h⟩
+      · exact ⟨k, hk, false, h⟩
+    · rintro ⟨k, hk, b, h⟩
+      cases b
+      · exact ⟨k, hk, Or.inr h⟩
+      · exact ⟨k, hk, Or.inl h⟩
+  have D0 : ∀ k b, ((D (fun i => U (2^m) k b i.val) (fun _ => 0) : Nat) : Int) = (2*m : Nat) * ((2^m : Nat) : Int) := by
+    intro k b
+    have h := D_U (n := 2*m) (M := 2^m) k b (fun _ => 0) (by intro i; simp)
+    rw [isum_zero _ _ (fun i _ => E_zero k b i (2*m))] at h
+    simp only [D]; rw [h]; omega
+  have hz0 : ∀ i : Fin (2*m), (Z i.val).natAbs ≤ 2^m := by
+    intro i
+    have h1 := term_le_isum Z Z_nonneg (2*m) i.val i.isLt
+    have h2 := Z_nonneg i.val
+    rw [Z_sum] at h1
+    have h3 : ((2^m : Nat) : Int) = (2:Int)^m := by simp
+    omega
+  refine ⟨S, ?_, ?_, ?_, ?_⟩
+  · intro h
+    have : (fun i : Fin (2*m) => U (2^m) 0 true i.val) ∈ S := (memS _).2 ⟨0, by omega, true, rfl⟩
+    rw [h] at this; simp at this
+  · intro u hu i
+    obtain ⟨k, _, b, rfl⟩ := (memS u).1 hu
+    exact U_bound _ _ _ _
+  · refine ⟨fun i => Z i.val, hz0, ⟨_, (memS _).2 ⟨0, by omega, true, rfl⟩, ?_⟩, ?_⟩
+    · intro w hw
+      obtain ⟨k, hk, b, rfl⟩ := (memS w).1 hw
+      have h0 := D0 0 true
+      have h := D_U (n := 2*m) (M := 2^m) k b (fun i => Z i.val) hz0
+      have h' : isum (E (ext (fun i : Fin (2*m) => Z i.val)) k b) (2*m) = -1 := by
+        rw [← Z_E k m b hk]
+        apply isum_congr; intro i hi; simp [E, ext, hi]
+      rw [h'] at h
+      have h2 : ((D (fun i => U (2^m) k b i.val) (fun i => Z i.val) : Nat) : Int) = (2*m : Nat) * ((2^m : Nat) : Int) + -1 := h
+      omega
+    · have h : ((D (fun i => Z i.val) (fun _ => 0) : Nat) : Int) = isum Z (2*m) := by
+        simp only [D]; rw [D_eq]
+        apply isum_congr; intro i hi
+        have := Z_nonneg i
+        simp [ext, hi]; omega
+      rw [Z_sum] at h
+      have h3 : ((2^m : Nat) : Int) = (2:Int)^m := by simp
+      omega
+  · intro z hz ⟨u, hu, hb⟩
+    obtain ⟨k0, _, b0, rfl⟩ := (memS u).1 hu
+    have key : ∀ k, k < m → ∀ b, isum (E (ext z) k b) (2*m) ≤ -1 := by
+      intro k hk b
+      have h1 := hb _ ((memS _).2 ⟨k, hk, b, rfl⟩)
+      have h2 : ((D (fun i => U (2^m) k b i.val) z : Nat) : Int) = (2*m : Nat) * ((2^m : Nat) : Int) + isum (E (ext z) k b) (2*m) :=
+        D_U (n := 2*m) (M := 2^m) k b z hz
+      have h3 := D0 k0 b0
+      omega
+    have hP : ∀ k, k < m → 1 + isum (fun j => ext z (2*j) + ext z (2*j+1)) k ≤ ext z (2*k) + ext z (2*k+1) := by
+      intro k hk
+      have h1 := key k hk true
+      have h2 := key k hk false
+      have h3 := two_signs (ext z) k m hk
+      omega
+    have h4 := doubling _ m hP m (Nat.le_refl m)
+    rw [← isum_pair] at h4
+    have h5 : ((D z (fun _ => 0) : Nat) : Int) = isum (fun i => (((ext z i - ext (fun _ : Fin (2*m) => (0:Int)) i).natAbs : Nat) : Int)) (2*m) := by
+      simp only [D]; exact D_eq _ _
+    have h6 : isum (ext z) (2*m) ≤ isum (fun i => (((ext z i - ext (fun _ : Fin (2*m) => (0:Int)) i).natAbs : Nat) : Int)) (2*m) := by
+      apply isum_le; intro i _
+      have : ext (fun _ : Fin (2*m) => (0:Int)) i = 0 := by simp [ext]
+      rw [this]; omega
+    have h3 : ((2^m : Nat) : Int) = (2:Int)^m := by simp
+    omega
+
+/-- the pinned statement (Nat.pow 2 m is 2 ^ m) -/
+theorem main : (∀ m : Nat, 1 ≤ m →
+  let D : (Fin (2 * m) → Int) → (Fin (2 * m) → Int) → Nat :=
+    fun a b => ((List.finRange (2 * m)).map (fun i => (a i - b i).natAbs)).sum
+  ∃ S : List (Fin (2 * m) → Int), S ≠ [] ∧
+    (∀ u ∈ S, ∀ i, (u i).natAbs ≤ Nat.pow 2 m) ∧
+    (∃ z : Fin (2 * m) → Int, (∀ i, (z i).natAbs ≤ Nat.pow 2 m) ∧
+      (∃ u ∈ S, ∀ w ∈ S, D w z < D u (fun _ => 0)) ∧ D z (fun _ => 0) = Nat.pow 2 m - 1) ∧
+    (∀ z : Fin (2 * m) → Int, (∀ i, (z i).natAbs ≤ Nat.pow 2 m) →
+      (∃ u ∈ S, ∀ w ∈ S, D w z < D u (fun _ => 0)) → Nat.pow 2 m - 1 ≤ D z (fun _ => 0))) := main_pow
+
+end MedianGrid

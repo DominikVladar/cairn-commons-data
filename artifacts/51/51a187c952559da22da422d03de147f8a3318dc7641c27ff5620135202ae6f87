@@ -1,0 +1,72 @@
+"""Exact certificates excluding the three 12-heavy-block profiles."""
+from itertools import combinations, permutations
+from collections import Counter
+H=range(8)
+def mask(S): return sum(1<<p for p in S)
+def pts(m): return [p for p in range(16) if m>>p&1]
+def tr(m,h): return mask(p^h for p in pts(m))
+def canon(m): return min(tr(m,h) for h in H)
+def linear(a,x):
+    return (a[0] if x&1 else 0)^(a[1] if x&2 else 0)^(a[2] if x&4 else 0)
+def image(m,p): return mask(p[x] for x in pts(m))
+def block(d,c): return mask([0,d]+[8+x for x in H if x not in (c,c^d)])
+matrices=[a for a in permutations(range(1,8),3)
+          if len({linear(a,x) for x in H})==8]
+assert len(matrices)==168
+B=[];seen=set()
+for m in sorted(mask(s) for s in combinations(range(16),8)):
+    if m not in seen:
+        o={tr(m,h) for h in H}; seen|=o; B.append(o)
+assert len(B)==1670
+# The concurrent profile's 70 four-subsets require 102 additional blocks.
+residual_sizes=Counter()
+for S0 in combinations(H,4):
+    S=set(S0);R=set(H)
+    for d in (1,2,3):R&=S|{x^d for x in S}
+    residual_sizes[len(R)]+=1
+assert residual_sizes=={4:38,5:32}
+print('q=0 residual_histogram',dict(residual_sizes),'bound',13+38+2*32)
+data={
+1:(3,24,0,[(283,1),(313,1),(316,1),(852,1),(880,1),(1809,1),
+ (3841,5),(4377,1),(4884,1),(4996,1),(5889,7),(5890,5),(13057,6),(13569,6)]),
+4:(6,4,28,[(271,3),(283,1),(286,2),(299,4),(309,1),(314,2),(316,4),
+ (355,2),(369,1),(370,3),(433,2),(434,2),(880,1),(1810,3),(1825,3),
+ (1832,3),(4390,2),(4645,2),(4900,1),(4904,1),(4960,3),(4993,1),
+ (4994,4),(4996,4),(5000,2),(5666,3),(5889,13),(5896,12),(5904,16),
+ (6913,13),(6928,15),(13057,12),(13569,11),(13856,2),(26114,12),(26882,12)])}
+for q,(den,group_size,pweight,seeds) in data.items():
+    fixed={255}|{tr(block(d,c),h) for d,c in [(1,0),(2,0),(3,q)] for h in H}
+    assert len(fixed)==13
+    group=[]
+    for a in matrices:
+        for b in H:
+            p=tuple(linear(a,x&7)^(b if x&8 else 0)^(x&8) for x in range(16))
+            if {image(m,p) for m in fixed}==fixed:group.append(p)
+    assert len(group)==group_size
+    weights={}
+    for s,w in seeds:
+        assert s.bit_count()==5
+        o={canon(image(s,p)) for p in group}
+        assert not o.intersection(weights)
+        weights.update({r:w for r in o})
+    assert (len(weights),sum(weights.values()))==({1:(135,301),4:(113,489)}[q])
+    assert all(not any(s&b==s for b in fixed) for s in weights)
+    projections=[] if q==1 else [13824,22016]
+    for s in projections:
+        assert s&255==0 and s.bit_count()==4
+        residual=[p for p in H if not any((s|1<<p)&b==(s|1<<p) for b in fixed)]
+        assert len(residual)==5
+    demand=sum(weights.values())+2*pweight*len(projections)
+    checked=0;min_slack=10**9
+    for o in B:
+        r=min(o)
+        if (r>>8).bit_count()>4 or r==255:continue
+        load=sum(w for s,w in weights.items() if any(s&b==s for b in o))
+        load+=pweight*sum((b&65280)==s for b in o for s in projections)
+        assert load<=den*len(o)
+        min_slack=min(min_slack,den*len(o)-load);checked+=1
+        assert len(o)%2==0
+    assert checked==1156 and demand>100*den
+    print('q=',q,'fixed=13','group=',len(group),'rows=',len(weights),
+          'demand=',demand,'denominator=',den,'checked=',checked,
+          'min_slack=',min_slack,'odd_integer_bound=115')

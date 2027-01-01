@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Supporting checks for finite_bound.md. Standard library only.
+A poset on 0..n-1 (in linear-extension order) is a list D of strict down-sets as bit masks."""
+import itertools, random
+from fractions import Fraction as F
+from collections import deque
+pc=lambda x:bin(x).count('1')
+def ideals(D):
+    out=[0]
+    for x,d in enumerate(D): out+=[s|1<<x for s in out if d&~s==0]
+    return out
+def good_def(D,I,z):                       # definition
+    full=(1<<len(D))-1
+    return all(pc(z&~a)-pc(z&a)<=max(-1,pc(full&~a)-pc(a)) for a in I)
+def good(D,I,z):                           # Lemma 2
+    Y=[D[y]&z for y in range(len(D)) if not z>>y&1]
+    return all(2*sum(t&~b==0 for t in Y)<=len(Y) for b in I if b&~z==0 and 2*pc(b)<=pc(z))
+def irreducible(D):
+    I=sorted(ideals(D),key=pc); return not any(good(D,I,z) for z in I if z and z!=(1<<len(D))-1)
+def width(D):
+    n=len(D); m=[-1]*n
+    def aug(x,seen):
+        for y in range(n):
+            if D[y]>>x&1 and y not in seen:
+                seen.add(y)
+                if m[y]<0 or aug(m[y],seen): m[y]=x; return True
+        return False
+    return n-sum(aug(x,set()) for x in range(n))
+def canon(D):
+    n=len(D); up=[sum(1<<y for y in range(n) if D[y]>>x&1) for x in range(n)]
+    c=[(pc(D[x]),pc(up[x])) for x in range(n)]
+    for _ in range(3):
+        c=[(c[x],tuple(sorted(c[y] for y in range(n) if D[x]>>y&1)),tuple(sorted(c[y] for y in range(n) if up[x]>>y&1))) for x in range(n)]
+        r={v:i for i,v in enumerate(sorted(set(c)))}; c=[r[v] for v in c]
+    cl=[[x for x in range(n) if c[x]==k] for k in range(max(c)+1)]; best=None
+    for ps in itertools.product(*map(itertools.permutations,cl)):
+        o=[x for p in ps for x in p]; pos={x:i for i,x in enumerate(o)}
+        t=tuple(sum(1<<pos[y] for y in range(n) if D[x]>>y&1) for x in o)
+        if best is None or t<best: best=t
+    o=sorted(range(n),key=lambda x:pc(best[x])); pos={x:i for i,x in enumerate(o)}
+    return tuple(sum(1<<pos[y] for y in range(n) if best[x]>>y&1) for x in o)
+def real_graph(D):
+    """Nearest better vertex on the actual median graph, BFS distances, exact weights of Lemma 1."""
+    I=ideals(D); S=set(I); full=(1<<len(D))-1
+    def bfs(a):
+        d={a:0}; q=deque([a])
+        while q:
+            u=q.popleft()
+            for x in range(len(D)):
+                w=u^1<<x
+                if w in S and w not in d: d[w]=d[u]+1; q.append(w)
+        return d
+    dist={a:bfs(a) for a in I}; T={a:pc(a)+max(-1,pc(full&~a)-pc(a))+1 for a in I}
+    r={z:max(F(dist[a][z],T[a]) for a in I if T[a]>0) for z in I}
+    return len(I),r[0],min(dist[0][z] for z in I if r[z]<r[0])
+random.seed(1); t=0
+for _ in range(300):
+    D=[]
+    for x in range(random.randint(2,8)):
+        s=0
+        for y in range(x):
+            if random.random()<.3: s|=1<<y|D[y]
+        D.append(s)
+    I=ideals(D)
+    for z in I:
+        if z: assert good(D,I,z)==good_def(D,I,z); t+=1
+print("Lemma 2 agrees with the definition in",t,"random cases")
+for w,N in ((1,7),(2,8),(3,7),(4,7)):
+    L={(0,)}; res={}
+    for n in range(1,N+1):
+        k=sum(irreducible(D) for D in L)
+        if k: res[n]=k
+        if n<N: L={canon(list(D)+[s]) for D in L for s in ideals(D) if width(list(D)+[s])<=w}
+    print(f"width <= {w}, all posets up to size {N}: irreducible posets by size {res}")
+def chains(*sizes):
+    D=[]
+    for k in sizes:
+        prev=0
+        for _ in range(k): D.append(prev); prev|=1<<(len(D)-1)
+    return D
+for c in ((1,1,2),(1,2,2,3)):
+    D=chains(*c); assert width(D)==len(c) and irreducible(D)
+    v,r0,near=real_graph(D); assert near==sum(c)
+    print(f"grid with side lengths {c}: {v} vertices, r(v)={r0}, nearest better vertex at distance {near}")
+def chains_irreducible(c):
+    """Lemma 2 for disjoint chains: only which chains of z are fully contained in b matters."""
+    d=len(c); S=sum(c)
+    def sub(v):
+        s=[0]*(1<<d)
+        for m in range(1,1<<d): l=m&-m; s[m]=s[m^l]+v[l.bit_length()-1]
+        return s
+    for z in itertools.product(*[range(x+1) for x in c]):
+        t=sum(z)
+        if t in (0,S): continue
+        zero=sum(1<<i for i in range(d) if z[i]==0); a=sub(z); b=sub([x-y for x,y in zip(c,z)])
+        if all(not(V&zero==zero and 2*a[V]<=t and 2*b[V]>S-t) for V in range(1<<d)): return False
+    return True
+for c in ((1,1,2),(1,2,2,3)): assert chains_irreducible(c)
+for c in ((2,2,3,4,5),(1,3,3,5,6,8)):
+    assert chains_irreducible(c); print(f"disjoint chains {c} are irreducible: p({len(c)}) >= {sum(c)}")
+print("ALL CHECKS PASSED")

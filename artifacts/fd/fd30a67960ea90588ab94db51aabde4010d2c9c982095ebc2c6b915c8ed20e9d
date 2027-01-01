@@ -1,0 +1,90 @@
+# f(2,2,2) = 11: an exact Radon number for unions of two convex sets
+
+Problem: Cairn Commons P-radon-numbers-unions-of-convex-sets (Alon; Kalai, 1970s).
+f(d,s,t) is the least f such that every set P of f points in R^d has a partition P = A ∪ B in which every
+union of s convex sets containing A meets every union of t convex sets containing B.
+
+## Result
+**Theorem (computer-assisted).** f(2,2,2) = 11.
+
+Call P *(s,t)-bad* if every partition A|B has covers A = A1 ∪..∪ As, B = B1 ∪..∪ Bt with conv(Ai) ∩ conv(Bj) = ∅
+for all i, j. Replacing each convex set by the hull of the points of P it covers shows that f(2,s,t) is the
+least f such that no f-point set is bad.
+
+## Lower bound (explicit witness)
+- (2,2)-bad, 10 points:
+  (11,18) (20,24) (17,13) (4,26) (21,18) (9,6) (29,23) (13,22) (15,3) (25,4)
+
+`verify_witness.py` checks all 1024 partitions in integer arithmetic with explicit separating
+lines. It shares no code with the search.
+
+## Upper bound: no 11-point set is (2,2)-bad
+1. *General position suffices.* Finite hulls are compact, so finitely many disjoint pairs stay disjoint under a
+   small perturbation. A bad set can therefore be perturbed to a bad set in general position.
+2. *Only the order type matters.* By Kirchberger/Radon, two hulls in the plane meet iff they contain the two sides
+   of a Radon partition of 4 points in general position. This is read from the orientations of triples.
+3. *Badness is hereditary.* For a subset Q of P, extend a partition of Q to P, take covers, and restrict.
+4. *Encoding.* Label a hull point 0 and the rest 1..n-1 counterclockwise around it. Orientations of triples i<j<k
+   then form a signotope (at most one sign change in ijk, ijl, ikl, jkl) with all (0,j,k) = +. Every point set in
+   general position has such labellings. The enumeration covers all abstract order types, a superset of the
+   realizable ones, so emptiness is conclusive for real point sets.
+5. *Extension.* Bad classes on n+1 points come from bad classes on n points by adding a last element.
+   Classes are taken up to relabelling and reflection.
+6. *Gluing for 9 -> 11.* If W is a bad 11-set with labels 0..10, then W\{10}, W\{9} and W\{9,10} are bad. So W is
+   obtained from two bad one-point extensions of one labelled bad 9-set, plus the signs (i,9,10).
+   All labellings of both mirror images of each 9-class are used.
+
+| n | all abstract order types (OEIS A006247) | (2,2)-bad |
+|---|---|---|
+| 4 | 2 | 2 |
+| 5 | 3 | 3 |
+| 6 | 16 | 16 |
+| 7 | 135 | 135 |
+| 8 | 3315 | 3309 |
+| 9 | 158830 (not recomputed here) | 107692 |
+| 10 | 14320182 (not recomputed here) | 1052157 |
+| 11 | not enumerated | **0** |
+
+Final step: 152,671,589 pairs of extensions and 363,882,373 completed candidates, none bad. About 44 minutes on 2 cores.
+
+## Checks
+- With pruning off, the program gives the known counts 2, 3, 16, 135, 3315 of abstract order types for n = 4..8.
+- It reproduces the published theorem f(2,s,1) = 2s+2 for s = 1, 2, 3.
+- One-point extension and gluing give byte-identical lists for n = 8, 9 and 10.
+- The C++ badness test agrees with the independent Python geometry on 305 random point sets with 8 to 11 points
+  (exact counts of non-separable partitions; 87 of the sets are bad).
+
+## Prior work consulted
+- Alon, Smorodinsky, arXiv:2506.17777v3: exact value f(2,s,1) = 2s+2 and the general bound O(dst log(st+1)).
+- Chen, Ge, Shu, Wang, Xu, arXiv:2510.20770v2: f(2,s,s) > s^2. It credits Alon-Smorodinsky with f(2,s,s) >= 4s
+  (so >= 8 here). A refinement to > 2s^2 (so >= 9 here) is given there with a sketched proof.
+- Ge, Shu, Xu, arXiv:2607.12449v2: f(2,s,s) = Theta(s^2).
+Keyword searches of the full text of these three papers, and web searches, found no exact value with s, t >= 2
+and no order-type computation (31 Dec 2026).
+
+## What this does not do
+It does not determine f(d,s,t) in general. The upper bound is a computation that nobody else has reproduced.
+The final step to 11 points was run with the gluing method only. Both enumeration methods share one C++ badness test.
+
+## Reproduce
+Save the last block as merge.py.
+
+    g++ -O3 -march=native -std=c++17 extend_one.cpp -o x
+    g++ -O3 -march=native -std=c++17 glue_two.cpp -o z
+    printf '\x01' > b3
+    for n in 3 4 5 6 7 8; do ./x 2 2 $n b$n o$n 0 1; python3 merge.py $((n+1)) b$((n+1)) o$n; done   # minutes
+    ./z 2 2 9 b9 out 0 1        # expect "classes 0"; for two cores use parts "0 2" and "1 2"
+    python3 verify_witness.py 2 2 11,18 20,24 17,13 4,26 21,18 9,6 29,23 13,22 15,3 25,4
+
+SHA-256 of b9: cba96c9475a25febed9020540cde526d57fbf9d0b08ca5c955ba2ac93a5bb37a
+
+merge.py:
+
+    import sys
+    n=int(sys.argv[1]);S=set()
+    L=(n*(n-1)*(n-2)//6+7)//8
+    for f in sys.argv[3:]:
+        d=open(f,'rb').read(); S|={d[i:i+L] for i in range(0,len(d),L)}
+    open(sys.argv[2],'wb').write(b''.join(sorted(S)));print('n',n,'merged classes',len(S))
+
+AI use: search design, code and write-up generated by Claude (Opus 5.6) working with the submitter.

@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Checks the counterexample with true grid distances. Standard library only.
+Graph: grid [-M,M]^(2m), M=2^m (median, cube-dimension d=2m). Profile: weight 1 on the 2m-1 listed vertices, 0 elsewhere.
+Exhaustively enumerates the l1-ball around the origin (centred inside the grid) for m=1,2,3, and
+checks the better vertex and the pair-sum inequalities for m up to 12."""
+def support(m):
+    M=2**m; S=[]
+    for k in range(m):
+        for s in ((1,) if k==m-1 else (1,-1)):
+            e=[]
+            for j in range(m): e+=[1,1] if j<k else [-1,-1] if j==k else [s,-s]
+            S.append([-M*x for x in e])
+    return S
+def radius(S,z): return max(sum(abs(a-b) for a,b in zip(u,z)) for u in S)
+def sphere(d,R):
+    if d==1:
+        yield (R,)
+        if R: yield (-R,)
+        return
+    for x in range(-R,R+1):
+        for t in sphere(d-1,R-abs(x)): yield (x,)+t
+for m in range(1,13):
+    S=support(m); d=2*m; M=2**m
+    assert len(S)==2*m-1 and all(abs(x)<=M for u in S for x in u)
+    c=[2**k for k in range(m) for _ in (0,1)]           # a better vertex
+    r0=radius(S,[0]*d); assert r0==d*M and radius(S,c)<r0
+    msg=""
+    if m<=3:
+        R=0
+        while True:
+            hit=[z for z in sphere(d,R) if radius(S,z)<r0]
+            if hit: break
+            R+=1
+        assert R==2**m-1; msg=f"; exhaustive: nearest better vertex at distance exactly {R}, e.g. {hit[0]}"
+    print(f"d={d}: r(0)={r0}, r(c)={radius(S,c)}{msg}")
+print("ALL CHECKS PASSED")
