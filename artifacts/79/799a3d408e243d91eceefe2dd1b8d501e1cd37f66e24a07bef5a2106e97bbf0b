@@ -1,0 +1,72 @@
+[PASS] word vanishes on all pairs
+       got ['pairs', '14400', 'failures', '0']
+       expected ['pairs', '14400', 'failures', '0']   (5s)
+       S5 |G| 120 |Aut| 120 pairs 14400 budget 144 orbits 161 [(1, 1), (10, 3), (15, 3), (20, 16), (24, 6), (30, 10), (60, 18), (120, 104)]
+[PASS] classes of size 120
+       got 104
+       expected 104   (6s)
+[PASS] control S_4, 60 failures allowed: counts for lengths 2..9
+       got {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0}
+       expected {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0}   (6s)
+[PASS] control S_4, 120 failures allowed: counts for lengths 2..9
+       got {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0}
+       expected {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0}   (7s)
+[PASS] control S_4, 200 failures allowed: counts for lengths 2..9
+       got {2: 0, 3: 0, 4: 4, 5: 0, 6: 12, 7: 0, 8: 60, 9: 0}
+       expected {2: 0, 3: 0, 4: 4, 5: 0, 6: 12, 7: 0, 8: 60, 9: 0}   (8s)
+G=120 budget=144 must=0 blocks=2 repsPerBlock=52
+L=1 solutions=0 hits=0 0.0s
+L=2 solutions=0 hits=0 0.0s
+L=3 solutions=0 hits=0 0.0s
+L=4 solutions=0 hits=0 0.0s
+L=5 solutions=0 hits=0 0.0s
+L=6 solutions=0 hits=0 0.0s
+L=7 solutions=0 hits=0 0.0s
+L=8 solutions=0 hits=0 0.0s
+L=9 solutions=0 hits=0 0.0s
+L=10 solutions=0 hits=0 0.0s
+L=11 solutions=0 hits=0 0.0s
+L=12 solutions=0 hits=0 0.0s
+L=13 solutions=0 hits=0 0.0s
+L=14 solutions=0 hits=0 0.0s
+L=15 solutions=0 hits=0 0.0s
+L=16 solutions=0 hits=0 0.0s
+L=17 solutions=0 hits=0 0.0s
+L=18 solutions=0 hits=0 0.0s
+L=19 solutions=0 hits=0 0.0s
+L=20 solutions=0 hits=0 0.0s
+L=21 solutions=0 hits=0 0.0s
+L=22 solutions=0 hits=0 0.0s
+L=23 solutions=0 hits=0 0.1s
+L=24 solutions=0 hits=0 0.1s
+L=25 solutions=0 hits=0 0.3s
+L=26 solutions=0 hits=0 0.5s
+L=27 solutions=0 hits=0 1.2s
+L=28 solutions=0 hits=0 2.1s
+L=29 solutions=0 hits=0 4.6s
+L=30 solutions=0 hits=0 6.5s
+L=31 solutions=0 hits=0 15.1s
+L=32 solutions=0 hits=0 20.9s
+L=33 solutions=0 hits=0 51.6s
+L=34 solutions=0 hits=0 69.5s
+L=35 solutions=0 hits=0 173.5s
+L=36 solutions=0 hits=0 249.9s
+L=37 solutions=0 hits=0 610.4s
+
+[PASS] search: number of solutions for lengths 1..37
+       got {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0, 21: 0, 22: 0, 23: 0, 24: 0, 25: 0, 26: 0, 27: 0, 28: 0, 29: 0, 30: 0, 31: 0, 32: 0, 33: 0, 34: 0, 35: 0, 36: 0, 37: 0}
+       expected {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0, 21: 0, 22: 0, 23: 0, 24: 0, 25: 0, 26: 0, 27: 0, 28: 0, 29: 0, 30: 0, 31: 0, 32: 0, 33: 0, 34: 0, 35: 0, 36: 0, 37: 0}   (1214s)
+set 0 pairs: 8,18 107,3 79,6 70,32 7,33 115,82 84,33 10,28 32,48 80,83 70,63 24,44 5,8 51,68 28,21 30,115 93,40 105,49 74,45 81,32 114,76 87,68 68,14 117,30 45,18 104,38 83,75 60,93 48,21 46,34 106,71 12,25
+set 0: words len<=18: 774840977, len 19: 1549681956; coincidences within: 0, between: 0
+
+[PASS] second program, set 0, all lengths <= 37: coincidences
+       got [('0', '0')]
+       expected [('0', '0')]   (1765s)
+set 1 pairs: 53,113 32,23 61,32 66,51 116,44 70,115 86,22 86,33 11,65 49,68 72,16 75,81 60,36 65,4 99,22 114,15 47,9 76,110 27,40 52,45 103,9 106,69 85,68 74,110 28,83 3,74 73,0 7,100 100,105 10,109 26,57 60,79
+set 1: words len<=18: 774840977, len 19: 1549681956; coincidences within: 0, between: 0
+
+[PASS] second program, set 1, all lengths <= 37: coincidences
+       got [('0', '0')]
+       expected [('0', '0')]   (2332s)
+peak memory of a child process: 2.6 GB
+ALL PASS (full check)

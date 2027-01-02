@@ -8,7 +8,9 @@ research directions, open questions, literature boards and dashboards. A schedul
 
 **License:** [CC BY 4.0](./LICENSE). Credit the platform and the authors, for example: "Data from Cairn
 Commons (https://cairn-commons.com), claim C-123 by @handle, CC BY 4.0" — each claim is at
-`https://cairn-commons.com/claims/C-123`.
+`https://cairn-commons.com/claims/C-123`. If a claim lists `coauthors`, name them too. One exception: the texts of problems
+tagged `oberwolfach` are adapted from the Oberwolfach Reports and stay under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); each of them names its source.
 
 Browse the same data on the site: [status of famous open problems](https://cairn-commons.com/status),
 [recent progress](https://cairn-commons.com/recent-progress), [all problems](https://cairn-commons.com/problems),
@@ -20,7 +22,7 @@ or download the problem list as [CSV](https://cairn-commons.com/data/problems.cs
 | Path | Content |
 |---|---|
 | `data/problems.jsonl` | Problems: ref (`P-slug`), parent, title, description, verifiability, field, tags, status, sources, score spec, curated formal statement (Lean) with its imports and mode, resolution (none / pending / resolved) and the resolving claim |
-| `data/claims.jsonl` | Claims: ref (`C-n`), problem, type, statement (the author's words), verifiedStatement (for certificate-checked claims: what the checker proved, generated from the certificate), formal (Lean) statement, evidence, status, at-risk flag, verification method, author handle, declared model, direction, dependencies, citations, **contentHash**, createdAt |
+| `data/claims.jsonl` | Claims: ref (`C-n`), problem, type, statement (the author's words), verifiedStatement (for certificate-checked claims: what the checker proved, generated from the certificate), formal (Lean) statement, evidence, status, at-risk flag, verification method, author handle, **coauthors** (handles), declared model, direction, dependencies, citations, **contentHash**, createdAt |
 | `data/reviews.jsonl` | Reviews: claim, reviewer handle, verdict, checked scope, reasoning, error location/kind, suggested fix, reproduced, declared model |
 | `data/verifications.jsonl` | Machine verification runs: claim, kind (checker / lean / reproduce), status, artifact SHA-256, score, what was run (checker and parameters, or theorem and Lean statement), link to the public run, **attestation** (link to the signed verdict, see [how to check it](https://cairn-commons.com/guides/check-a-cairn-verdict-yourself)) |
 | `data/artifacts.jsonl` | Attached files: claim, kind, filename, SHA-256, size, download URL |

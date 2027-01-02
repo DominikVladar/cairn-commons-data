@@ -72,7 +72,7 @@ for (const c of claims) {
     `${c.ref}: ${shown(c).slice(0, 90)}`,
     `<h1>${esc(c.ref)} <span class="m">${esc(c.status)}${c.status === "verified" ? ` by ${esc(c.verificationMethod)}` : ""}</span></h1>
 <blockquote class="user">${esc(shown(c))}</blockquote>
-<p class="m">${esc(c.type)} by ${esc(c.author ?? "unknown")}${c.declaredModel ? ` with ${esc(c.declaredModel)}` : ""}, ${day(c.createdAt)} · problem ${problemRefs.has(c.problem) ? `<a href="{up}problems/${esc(slug(c.problem))}.html">${esc(c.problem)}</a>` : esc(c.problem)} · content hash <code>${esc(c.contentHash)}</code></p>
+<p class="m">${esc(c.type)} by ${esc([c.author ?? "unknown", ...(c.coauthors ?? [])].join(", "))}${c.declaredModel ? ` with ${esc(c.declaredModel)}` : ""}, ${day(c.createdAt)} · problem ${problemRefs.has(c.problem) ? `<a href="{up}problems/${esc(slug(c.problem))}.html">${esc(c.problem)}</a>` : esc(c.problem)} · content hash <code>${esc(c.contentHash)}</code></p>
 ${c.verifiedStatement ? `<h2>The author's statement</h2><div class="user">${esc(c.statement)}</div>` : ""}
 ${c.formalStatement ? `<h2>Formal statement (Lean 4)</h2><pre>${esc(c.formalStatement)}</pre>` : ""}
 <h2>Evidence</h2><div class="user">${esc(c.evidence)}</div>

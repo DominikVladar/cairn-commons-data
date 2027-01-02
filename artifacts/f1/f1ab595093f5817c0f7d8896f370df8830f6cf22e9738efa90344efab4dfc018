@@ -1,0 +1,101 @@
+[PASS] word vanishes on all pairs
+       got group order 168 length 34 pairs 28224 failures 0
+       expected group order 168 length 34 pairs 28224 failures 0   (5s)
+       L3 |G| 168 |Aut| 336 pairs 28224 budget 282 orbits 107 [(1, 1), (21, 3), (42, 6), (48, 8), (56, 4), (84, 1), (168, 6), (336, 78)]
+[PASS] number of automorphisms
+       got 336
+       expected 336   (5s)
+[PASS] control S_4: counts for lengths 2..12
+       got {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 4}
+       expected {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 4}   (22s)
+G=168 budget=282 must=78 blocks=1 repsPerBlock=64
+L=1 solutions=0 hits=0 0.0s
+L=2 solutions=0 hits=0 0.0s
+L=3 solutions=0 hits=0 0.0s
+L=4 solutions=0 hits=0 0.0s
+L=5 solutions=0 hits=0 0.0s
+L=6 solutions=0 hits=0 0.0s
+L=7 solutions=0 hits=0 0.0s
+L=8 solutions=0 hits=0 0.0s
+L=9 solutions=0 hits=0 0.0s
+L=10 solutions=0 hits=0 0.0s
+L=11 solutions=0 hits=0 0.0s
+L=12 solutions=0 hits=0 0.0s
+L=13 solutions=0 hits=0 0.0s
+L=14 solutions=0 hits=0 0.0s
+L=15 solutions=0 hits=0 0.0s
+L=16 solutions=0 hits=0 0.0s
+L=17 solutions=0 hits=0 0.0s
+L=18 solutions=0 hits=0 0.0s
+L=19 solutions=0 hits=0 0.0s
+L=20 solutions=0 hits=0 0.0s
+L=21 solutions=0 hits=0 0.0s
+L=22 solutions=0 hits=0 0.0s
+L=23 solutions=0 hits=0 0.1s
+L=24 solutions=0 hits=0 0.1s
+L=25 solutions=0 hits=0 0.2s
+L=26 solutions=0 hits=0 0.3s
+L=27 solutions=0 hits=0 0.7s
+L=28 solutions=0 hits=0 1.1s
+L=29 solutions=0 hits=0 2.8s
+L=30 solutions=0 hits=0 3.7s
+L=31 solutions=0 hits=0 8.8s
+L=32 solutions=0 hits=0 12.4s
+L=33 solutions=0 hits=0 31.5s
+L=34 solutions=136 hits=136 39.6s
+  xYXXXXXXXyxxxYxxxxyXXXXXXXYxxxyxxx fails=0
+  xYXXXXXXXyxxxxYxxxyXXXXXXXYxxxxyxx fails=0
+  xYXXXXyXXXXXXXYXXXyxxxxYxxxxxxxyxx fails=0
+  xYXXXXyXXXYxxxxxxxyXXXXYXXXyxxxxxx fails=0
+  xYXXXyXXXXXXXYXXXXyxxxYxxxxxxxyxxx fails=0
+  xYXXXyXXXXYxxxxxxxyXXXYXXXXyxxxxxx fails=0
+  xYYYXYYYYYYYxYYYYXyyyxyyyyyyyXyyyy fails=0
+  xYYYXYYYYxyyyyyyyXYYYxYYYYXyyyyyyy fails=0
+  xYYYXyyyyxyyyyyyyXyyyxYYYYXYYYYYYY fails=0
+  xYYYXyyyyyyyxYYYYXYYYxyyyyyyyXYYYY fails=0
+  xYYYYXYYYYYYYxYYYXyyyyxyyyyyyyXyyy fails=0
+  xYYYYXYYYxyyyyyyyXYYYYxYYYXyyyyyyy fails=0
+  xYYYYXyyyxyyyyyyyXyyyyxYYYXYYYYYYY fails=0
+  xYYYYXyyyyyyyxYYYXYYYYxyyyyyyyXYYY fails=0
+  xYYYYYYYXYYYYxyyyXyyyyyyyxyyyyXYYY fails=0
+  xYYYYYYYXYYYxyyyyXyyyyyyyxyyyXYYYY fails=0
+  xYYYYYYYXyyyxyyyyXYYYYYYYxyyyXyyyy fails=0
+  xYYYYYYYXyyyyxyyyXYYYYYYYxyyyyXyyy fails=0
+  xYxxxxxxxyxxxYXXXXyXXXXXXXYXXXyxxx fails=0
+  xYxxxxxxxyxxxxYXXXyXXXXXXXYXXXXyxx fails=0
+  xYxxxxyXXXXXXXYxxxyxxxxYXXXXXXXyxx fails=0
+  xYxxxxyXXXYXXXXXXXyXXXXYxxxyxxxxxx fails=0
+  xYxxxyXXXXXXXYxxxxyxxxYXXXXXXXyxxx fails=0
+  xYxxxyXXXXYXXXXXXXyXXXYxxxxyxxxxxx fails=0
+  xxYXXXXXXXyxxxYxxxxyXXXXXXXYxxxyxx fails=0
+  xxYXXXXXXXyxxxxYxxxyXXXXXXXYxxxxyx fails=0
+  xxYXXXXyXXXXXXXYXXXyxxxxYxxxxxxxyx fails=0
+  xxYXXXXyXXXYxxxxxxxyXXXXYXXXyxxxxx fails=0
+  xxYXXXyXXXXXXXYXXXXyxxxYxxxxxxxyxx fails=0
+  xxYXXXyXXXXYxxxxxxxyXXXYXXXXyxxxxx fails=0
+  xxYxxxxxxxyxxxYXXXXyXXXXXXXYXXXyxx fails=0
+  xxYxxxxxxxyxxxxYXXXyXXXXXXXYXXXXyx fails=0
+  xxYxxxxyXXXXXXXYxxxyxxxxYXXXXXXXyx fails=0
+  xxYxxxxyXXXYXXXXXXXyXXXXYxxxyxxxxx fails=0
+  xxYxxxyXXXXXXXYxxxxyxxxYXXXXXXXyxx fails=0
+  xxYxxxyXXXXYXXXXXXXyXXXYxxxxyxxxxx fails=0
+  xxxYXXXXXXXyxxxYxxxxyXXXXXXXYxxxyx fails=0
+  xxxYXXXXXXXyxxxxYxxxyXXXXXXXYxxxxy fails=0
+  xxxYXXXXyXXXXXXXYXXXyxxxxYxxxxxxxy fails=0
+  xxxYXXXXyXXXYxxxxxxxyXXXXYXXXyxxxx fails=0
+
+[PASS] search: number of solutions for lengths 1..34
+       got {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0, 21: 0, 22: 0, 23: 0, 24: 0, 25: 0, 26: 0, 27: 0, 28: 0, 29: 0, 30: 0, 31: 0, 32: 0, 33: 0, 34: 136}
+       expected {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0, 21: 0, 22: 0, 23: 0, 24: 0, 25: 0, 26: 0, 27: 0, 28: 0, 29: 0, 30: 0, 31: 0, 32: 0, 33: 0, 34: 136}   (123s)
+[PASS] all printed length-34 solutions have 0 failures
+       got {'0'}
+       expected {'0'}   (123s)
+group order 168
+words len<=16: 86093441, len 17: 172186884
+coincidences within len<=16: 0 ; len 17 vs len<=16: 0
+
+[PASS] second program, all lengths <= 33: coincidences
+       got [('0', '0')]
+       expected [('0', '0')]   (167s)
+peak memory of a child process: 2.0 GB
+ALL PASS
